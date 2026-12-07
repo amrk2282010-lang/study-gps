@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جمع الإجابات — بوصلة المذاكرة</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>بوصلة المذاكرة</div>
+    <h1>صفحة جمع الإجابات</h1>
+    <p class="lead">دي الصفحة اللي بتجمع إجاباتك انت وزمايلك، عشان الموديل يتدرّب على إجابات حقيقية مش على بيانات محاكاة. جاوب كل الأسئلة، حمّل الملف، وابعته.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="step">1</div>
+    <h2>كودك</h2>
+    <label for="sid">اكتب كود مش اسمك الحقيقي (مثال: s01)</label>
+    <input type="text" id="sid" placeholder="s01">
+    <p class="hint">استخدم نفس الكود كل مرة، عشان النظام يعرف يفصل بين الطلاب. مفيش داعي لأي اسم أو رقم تليفون أو إيميل.</p>
+  </section>
+
+  <section class="card">
+    <div class="step">2</div>
+    <h2>الأسئلة</h2>
+    <p class="hint">60 سؤال في 6 دروس. لو مش متأكد من إجابة، اختار أقرب حاجة، مش تخمين عشوائي.</p>
+    <div id="quiz"></div>
+    <div class="actions">
+      <button id="dl" class="primary">حمّل ملف CSV</button>
+    </div>
+  </section>
+
+  <section class="card hide" id="done">
+    <div class="step">3</div>
+    <h2>تم</h2>
+    <p>الملف اتنزّل على جهازك. ابعته لعمرو، وهو بيحطه في فولدر <code>data</code> ويعيد التدريب بأمر <code>python tools/train_pooled.py</code>.</p>
+    <p class="hint">كل ملف فيه طالب واحد. لما تتجمع ملفات الفصل، بتتحط كلها في ملف واحد وتتسمى <code>demo_responses.csv</code> أو أي اسم تختاره.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p><a href="index.html">رجوع لبوصلة المذاكرة</a></p></div>
+</footer>
+
+<script src="data/questions.js"></script>
+<script>
+(function () {
+  "use strict";
+  var qs = (window.QUESTIONS || {}).questions || [];
+  var ans = {};
+  function $(id) { return document.getElementById(id); }
+
+  var box = $("quiz");
+  qs.forEach(function (q) {
+    var d = document.createElement("div");
+    d.className = "q";
+    var p = document.createElement("p");
+    p.textContent = q.question;
+    d.appendChild(p);
+    ["a", "b", "c", "d"].forEach(function (k) {
+      var lab = document.createElement("label");
+      lab.className = "opt";
+      var inp = document.createElement("input");
+      inp.type = "radio"; inp.name = q.question_id; inp.value = k;
+      inp.addEventListener("change", function () {
+        ans[q.question_id] = k;
+        lab.parentNode.querySelectorAll(".opt").forEach(function (o) { o.classList.remove("sel"); });
+        lab.classList.add("sel");
+      });
+      lab.appendChild(inp);
+      lab.appendChild(document.createTextNode(q["option_" + k]));
+      d.appendChild(lab);
+    });
+    box.appendChild(d);
+  });
+
+  $("dl").addEventListener("click", function () {
+    var sid = ($("sid").value || "").trim() || "anon";
+    var lines = ["student_id,lesson_id,question_id,correct,seconds"];
+    qs.forEach(function (q) {
+      var a = ans[q.question_id];
+      lines.push([sid, q.lesson_id, q.question_id, (a === q.answer ? 1 : 0), ""].join(","));
+    });
+    var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "responses-" + sid + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    $("done").classList.remove("hide");
+  });
+})();
+</script>
+</body>
+</html>

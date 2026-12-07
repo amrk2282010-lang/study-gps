@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوصلة المذاكرة — تذاكر إيه الأول؟</title>
+<meta name="description" content="أداة مجانية في المتصفح: بتقدّر مستواك في كل درس، وبتوزّع الساعات اللي عندك قبل الامتحان على أضعف الدروس الأول.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>بوصلة المذاكرة</div>
+    <h1>تذاكر إيه الأول؟ وإد إيه؟</h1>
+    <p class="lead">قولنا فاضل كام يوم على الامتحان وبتقدر تذاكر كام ساعة في اليوم. جاوب شوية أسئلة قصيرة، والأداة تقولك مستواك في كل درس وتعملك جدول يوم بيوم، بتبدأ فيه بأضعف درس.</p>
+    <ul class="facts">
+      <li>مجانية بالكامل</li>
+      <li>من غير تسجيل ولا إيميل</li>
+      <li>إجاباتك ما بتسيبش جهازك</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="timeCard">
+    <div class="step">1</div>
+    <h2>وقتك قبل الامتحان</h2>
+    <div class="row">
+      <div>
+        <label for="days">فاضل كام يوم؟</label>
+        <input type="number" id="days" min="1" max="60" value="7" inputmode="numeric">
+      </div>
+      <div>
+        <label for="hours">بتقدر تذاكر كام ساعة في اليوم؟</label>
+        <input type="number" id="hours" min="0.5" max="12" step="0.5" value="3" inputmode="decimal">
+      </div>
+    </div>
+    <p class="total">إجمالي الساعات المتاحة: <b id="total">21</b> ساعة.</p>
+
+    <div class="mode">
+      <span class="mode-label">عدد الأسئلة:</span>
+      <label class="chip"><input type="radio" name="mode" value="quick" checked> سريع <small>(3 أسئلة لكل درس)</small></label>
+      <label class="chip"><input type="radio" name="mode" value="full"> كامل <small>(لحد 10، أدق)</small></label>
+    </div>
+
+    <button id="start" class="primary">ابدأ الأسئلة</button>
+    <p class="hint">الأسئلة بتتختار واحدة واحدة على حسب إجاباتك، عشان النظام يعرف نقط ضعفك بأقل عدد أسئلة.</p>
+  </section>
+
+  <section class="card hide" id="quizCard">
+    <div class="step">2</div>
+    <div class="quiz-head">
+      <h2>سؤال سؤال</h2>
+      <span class="counter" id="counter">0 من 6 دروس</span>
+    </div>
+    <div class="progress"><span id="progressFill"></span></div>
+    <div id="quiz"></div>
+  </section>
+
+  <section class="card hide" id="result">
+    <div class="step">3</div>
+    <h2>مستواك في كل درس</h2>
+    <p class="hint">الخط الغامق هو التقدير، والشريط الفاتح حواليه هو المدى المحتمل. كل ما تجاوب أكتر، المدى بيضيق.</p>
+    <div id="mastery"></div>
+  </section>
+
+  <section class="card hide" id="planCard">
+    <div class="step">4</div>
+    <h2>خطتك</h2>
+    <div id="planSummary"></div>
+    <table id="planTable">
+      <thead><tr><th>اليوم</th><th>الدرس</th><th>الساعات</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="actions">
+      <button id="print" class="ghost">اطبع الخطة</button>
+      <button id="again" class="ghost">ابدأ من جديد</button>
+    </div>
+    <div class="note">الخطة دي مساعدة للترتيب، مش وعد بدرجة. اللي بيفرق فعلًا إنك تذاكر كل يوم.</div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>بوصلة المذاكرة — مشروع الطالب عمرو للبرنامج الرئاسي لتأهيل النشء للقيادة. الأداة مجانية، والكود مفتوح.</p>
+    <p class="small"><a href="collect.html">صفحة جمع الإجابات</a> · <a href="https://github.com/USERNAME/study-gps">الكود على GitHub</a></p>
+  </div>
+</footer>
+
+<script src="data/questions.js"></script>
+<script src="data/model.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

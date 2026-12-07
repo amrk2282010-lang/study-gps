@@ -1,0 +1,403 @@
+{
+ "data": {
+  "students": 8,
+  "cases": 48,
+  "k_quiz": 3,
+  "evaluation": "held-out students, first 3 answers per lesson used to estimate, rest used to score",
+  "is_simulated": true
+ },
+ "model_mastery": {
+  "mae": 0.2391,
+  "corr": 0.2755
+ },
+ "baseline_student_average": {
+  "mae": 0.1663,
+  "corr": 0.6005
+ },
+ "cases_detail": [
+  {
+   "student": "s06",
+   "lesson": "quad",
+   "predicted": 0.3388,
+   "observed": 0.25,
+   "baseline": 0.413,
+   "n_rest": 4
+  },
+  {
+   "student": "s06",
+   "lesson": "trig",
+   "predicted": 0.3322,
+   "observed": 0.1429,
+   "baseline": 0.413,
+   "n_rest": 7
+  },
+  {
+   "student": "s06",
+   "lesson": "newton",
+   "predicted": 0.6413,
+   "observed": 0.4,
+   "baseline": 0.413,
+   "n_rest": 5
+  },
+  {
+   "student": "s06",
+   "lesson": "ohm",
+   "predicted": 0.3239,
+   "observed": 0.2,
+   "baseline": 0.413,
+   "n_rest": 5
+  },
+  {
+   "student": "s06",
+   "lesson": "atom",
+   "predicted": 0.884,
+   "observed": 0.5,
+   "baseline": 0.413,
+   "n_rest": 2
+  },
+  {
+   "student": "s06",
+   "lesson": "cell",
+   "predicted": 0.6409,
+   "observed": 0.6,
+   "baseline": 0.413,
+   "n_rest": 5
+  },
+  {
+   "student": "s11",
+   "lesson": "quad",
+   "predicted": 0.6816,
+   "observed": 0.6,
+   "baseline": 0.6304,
+   "n_rest": 5
+  },
+  {
+   "student": "s11",
+   "lesson": "trig",
+   "predicted": 0.6482,
+   "observed": 0.6,
+   "baseline": 0.6304,
+   "n_rest": 5
+  },
+  {
+   "student": "s11",
+   "lesson": "newton",
+   "predicted": 0.3752,
+   "observed": 0.6667,
+   "baseline": 0.6304,
+   "n_rest": 3
+  },
+  {
+   "student": "s11",
+   "lesson": "ohm",
+   "predicted": 0.3406,
+   "observed": 0.5,
+   "baseline": 0.6304,
+   "n_rest": 4
+  },
+  {
+   "student": "s11",
+   "lesson": "atom",
+   "predicted": 0.369,
+   "observed": 0.8,
+   "baseline": 0.6304,
+   "n_rest": 5
+  },
+  {
+   "student": "s11",
+   "lesson": "cell",
+   "predicted": 0.8867,
+   "observed": 0.8333,
+   "baseline": 0.6304,
+   "n_rest": 6
+  },
+  {
+   "student": "s13",
+   "lesson": "quad",
+   "predicted": 0.08,
+   "observed": 0.5,
+   "baseline": 0.2128,
+   "n_rest": 4
+  },
+  {
+   "student": "s13",
+   "lesson": "trig",
+   "predicted": 0.0646,
+   "observed": 0.0,
+   "baseline": 0.2128,
+   "n_rest": 5
+  },
+  {
+   "student": "s13",
+   "lesson": "newton",
+   "predicted": 0.0694,
+   "observed": 0.0,
+   "baseline": 0.2128,
+   "n_rest": 5
+  },
+  {
+   "student": "s13",
+   "lesson": "ohm",
+   "predicted": 0.2536,
+   "observed": 0.1667,
+   "baseline": 0.2128,
+   "n_rest": 6
+  },
+  {
+   "student": "s13",
+   "lesson": "atom",
+   "predicted": 0.2792,
+   "observed": 0.4,
+   "baseline": 0.2128,
+   "n_rest": 5
+  },
+  {
+   "student": "s13",
+   "lesson": "cell",
+   "predicted": 0.594,
+   "observed": 0.25,
+   "baseline": 0.2128,
+   "n_rest": 4
+  },
+  {
+   "student": "s16",
+   "lesson": "quad",
+   "predicted": 0.4364,
+   "observed": 0.0,
+   "baseline": 0.5306,
+   "n_rest": 2
+  },
+  {
+   "student": "s16",
+   "lesson": "trig",
+   "predicted": 0.3407,
+   "observed": 0.8,
+   "baseline": 0.5306,
+   "n_rest": 5
+  },
+  {
+   "student": "s16",
+   "lesson": "newton",
+   "predicted": 0.6479,
+   "observed": 0.5714,
+   "baseline": 0.5306,
+   "n_rest": 7
+  },
+  {
+   "student": "s16",
+   "lesson": "ohm",
+   "predicted": 0.8875,
+   "observed": 0.3333,
+   "baseline": 0.5306,
+   "n_rest": 6
+  },
+  {
+   "student": "s16",
+   "lesson": "atom",
+   "predicted": 0.9065,
+   "observed": 0.3333,
+   "baseline": 0.5306,
+   "n_rest": 6
+  },
+  {
+   "student": "s16",
+   "lesson": "cell",
+   "predicted": 0.4146,
+   "observed": 0.6,
+   "baseline": 0.5306,
+   "n_rest": 5
+  },
+  {
+   "student": "s20",
+   "lesson": "quad",
+   "predicted": 0.6838,
+   "observed": 0.8,
+   "baseline": 0.587,
+   "n_rest": 5
+  },
+  {
+   "student": "s20",
+   "lesson": "trig",
+   "predicted": 0.3246,
+   "observed": 0.3333,
+   "baseline": 0.587,
+   "n_rest": 3
+  },
+  {
+   "student": "s20",
+   "lesson": "newton",
+   "predicted": 0.344,
+   "observed": 0.5,
+   "baseline": 0.587,
+   "n_rest": 4
+  },
+  {
+   "student": "s20",
+   "lesson": "ohm",
+   "predicted": 0.322,
+   "observed": 0.6,
+   "baseline": 0.587,
+   "n_rest": 5
+  },
+  {
+   "student": "s20",
+   "lesson": "atom",
+   "predicted": 0.6584,
+   "observed": 0.5714,
+   "baseline": 0.587,
+   "n_rest": 7
+  },
+  {
+   "student": "s20",
+   "lesson": "cell",
+   "predicted": 0.6275,
+   "observed": 1.0,
+   "baseline": 0.587,
+   "n_rest": 4
+  },
+  {
+   "student": "s22",
+   "lesson": "quad",
+   "predicted": 0.4364,
+   "observed": 0.6667,
+   "baseline": 0.5556,
+   "n_rest": 3
+  },
+  {
+   "student": "s22",
+   "lesson": "trig",
+   "predicted": 0.6498,
+   "observed": 0.5,
+   "baseline": 0.5556,
+   "n_rest": 4
+  },
+  {
+   "student": "s22",
+   "lesson": "newton",
+   "predicted": 0.36,
+   "observed": 0.8333,
+   "baseline": 0.5556,
+   "n_rest": 6
+  },
+  {
+   "student": "s22",
+   "lesson": "ohm",
+   "predicted": 0.3291,
+   "observed": 0.25,
+   "baseline": 0.5556,
+   "n_rest": 4
+  },
+  {
+   "student": "s22",
+   "lesson": "atom",
+   "predicted": 0.8967,
+   "observed": 0.75,
+   "baseline": 0.5556,
+   "n_rest": 4
+  },
+  {
+   "student": "s22",
+   "lesson": "cell",
+   "predicted": 0.1093,
+   "observed": 0.6667,
+   "baseline": 0.5556,
+   "n_rest": 6
+  },
+  {
+   "student": "s31",
+   "lesson": "quad",
+   "predicted": 0.3388,
+   "observed": 0.25,
+   "baseline": 0.4667,
+   "n_rest": 4
+  },
+  {
+   "student": "s31",
+   "lesson": "trig",
+   "predicted": 0.606,
+   "observed": 1.0,
+   "baseline": 0.4667,
+   "n_rest": 3
+  },
+  {
+   "student": "s31",
+   "lesson": "newton",
+   "predicted": 0.9047,
+   "observed": 0.0,
+   "baseline": 0.4667,
+   "n_rest": 4
+  },
+  {
+   "student": "s31",
+   "lesson": "ohm",
+   "predicted": 0.1116,
+   "observed": 0.5,
+   "baseline": 0.4667,
+   "n_rest": 4
+  },
+  {
+   "student": "s31",
+   "lesson": "atom",
+   "predicted": 0.6724,
+   "observed": 0.5,
+   "baseline": 0.4667,
+   "n_rest": 6
+  },
+  {
+   "student": "s31",
+   "lesson": "cell",
+   "predicted": 0.6407,
+   "observed": 0.3333,
+   "baseline": 0.4667,
+   "n_rest": 6
+  },
+  {
+   "student": "s36",
+   "lesson": "quad",
+   "predicted": 0.089,
+   "observed": 0.0,
+   "baseline": 0.3023,
+   "n_rest": 2
+  },
+  {
+   "student": "s36",
+   "lesson": "trig",
+   "predicted": 0.6156,
+   "observed": 0.1429,
+   "baseline": 0.3023,
+   "n_rest": 7
+  },
+  {
+   "student": "s36",
+   "lesson": "newton",
+   "predicted": 0.6017,
+   "observed": 0.4,
+   "baseline": 0.3023,
+   "n_rest": 5
+  },
+  {
+   "student": "s36",
+   "lesson": "ohm",
+   "predicted": 0.4044,
+   "observed": 0.25,
+   "baseline": 0.3023,
+   "n_rest": 4
+  },
+  {
+   "student": "s36",
+   "lesson": "atom",
+   "predicted": 0.3436,
+   "observed": 0.25,
+   "baseline": 0.3023,
+   "n_rest": 4
+  },
+  {
+   "student": "s36",
+   "lesson": "cell",
+   "predicted": 0.3623,
+   "observed": 0.3333,
+   "baseline": 0.3023,
+   "n_rest": 3
+  }
+ ]
+}
