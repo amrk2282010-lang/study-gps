@@ -60,7 +60,7 @@
     var d = document.createElement("div");
     d.className = "q";
     var p = document.createElement("p");
-    p.textContent = q.question;
+    p.textContent = (q.ar || {}).question || "";
     d.appendChild(p);
     ["a", "b", "c", "d"].forEach(function (k) {
       var lab = document.createElement("label");
@@ -73,7 +73,7 @@
         lab.classList.add("sel");
       });
       lab.appendChild(inp);
-      lab.appendChild(document.createTextNode(q["option_" + k]));
+      lab.appendChild(document.createTextNode((q.ar || {})[k] || ""));
       d.appendChild(lab);
     });
     box.appendChild(d);

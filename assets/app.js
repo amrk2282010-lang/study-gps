@@ -5,9 +5,29 @@
 
   var MODEL = window.MODEL;
   var QUESTIONS = window.QUESTIONS;
+  var I18N = window.I18N || { ar: {}, en: {} };
+  var lang = "ar";
+
+  function t(key) {
+    var d = I18N[lang] || {};
+    if (d[key] !== undefined) return d[key];
+    var fallback = (I18N.ar || {})[key];
+    return fallback !== undefined ? fallback : key;
+  }
+  function fmt(key, vars) {
+    return t(key).replace(/\{(\w+)\}/g, function (m, k) {
+      return vars[k] !== undefined ? vars[k] : m;
+    });
+  }
+  function lessonName(L) {
+    if (!L) return "";
+    return lang === "en" ? (L.lesson_name_en || L.lesson_name_ar) : (L.lesson_name_ar || L.lesson_name_en);
+  }
+  function qText(q) { return q[lang] || q.ar; }
+
   if (!MODEL || !QUESTIONS) {
     document.body.insertAdjacentHTML("beforeend",
-      "<p style='padding:18px;color:#b4472e'>ملفات البيانات مش محمّلة. اتأكد إن فولدر data موجود جانب index.html.</p>");
+      "<p style='padding:18px;color:#b4472e'>" + t("dataError") + "</p>");
     return;
   }
 
@@ -117,14 +137,14 @@
 
     var head = document.createElement("div");
     head.className = "qhead";
-    head.innerHTML = "<b>" + L.lesson_name + "</b> · سؤال " + (flow.asked + 1) +
-      " · الدرس ده: " + ((flow.perLesson[L.lesson_id] || 0) + 1);
+    head.innerHTML = "<b>" + lessonName(L) + "</b> · " +
+      fmt("qHeadFmt", { q: flow.asked + 1, k: (flow.perLesson[L.lesson_id] || 0) + 1 });
     box.appendChild(head);
 
     var d = document.createElement("div");
     d.className = "q";
     var p = document.createElement("p");
-    p.textContent = q.question;
+    p.textContent = qText(q).question;
     d.appendChild(p);
 
     ["a", "b", "c", "d"].forEach(function (k) {
@@ -137,13 +157,12 @@
         setTimeout(function () { answer(qid, k); }, 120);
       });
       lab.appendChild(inp);
-      lab.appendChild(document.createTextNode(q["option_" + k]));
+      lab.appendChild(document.createTextNode(qText(q)[k]));
       d.appendChild(lab);
     });
     box.appendChild(d);
 
-    $("counter").textContent = "الدرس " + (flow.idx + 1) + " من " + lessons.length +
-      " · " + flow.asked + " سؤال";
+    $("counter").textContent = fmt("counterFmt", { i: flow.idx + 1, n: lessons.length, q: flow.asked });
     var frac = (flow.idx + ((flow.perLesson[L.lesson_id] || 0) / flow.cap)) / lessons.length;
     $("progressFill").style.width = Math.min(100, Math.round(frac * 100)) + "%";
   }
@@ -174,7 +193,7 @@
 
   function finishQuiz() {
     $("quiz").innerHTML = "";
-    $("counter").textContent = "خلصت: " + flow.asked + " سؤال";
+    $("counter").textContent = fmt("finishFmt", { n: flow.asked });
     $("progressFill").style.width = "100%";
     setTimeout(function () {
       $("quizCard").classList.add("hide");
@@ -202,20 +221,20 @@
       var top = document.createElement("div");
       top.className = "top";
       var name = document.createElement("span");
-      name.textContent = l.lesson_name;
+      name.textContent = lessonName(l);
       var val = document.createElement("span");
-      val.innerHTML = "<b>" + pct + "%</b> <span class='rng'>· بين " + lo + "% و " + hi + "%</span>";
+      val.innerHTML = "<b>" + pct + "%</b> <span class='rng'>" + fmt("rangeFmt", { lo: lo, hi: hi }) + "</span>";
       top.appendChild(name); top.appendChild(val);
 
       var bar = document.createElement("div");
       bar.className = "bar" + (pct < 50 ? " low" : "");
       var band = document.createElement("span");
       band.className = "band";
-      band.style.right = lo + "%";
+      band.style.insetInlineStart = lo + "%";
       band.style.width = Math.max(2, hi - lo) + "%";
       var mark = document.createElement("span");
       mark.className = "mark";
-      mark.style.right = "calc(" + pct + "% - 2px)";
+      mark.style.insetInlineStart = "calc(" + pct + "% - 2px)";
       bar.appendChild(band); bar.appendChild(mark);
 
       wrap.appendChild(top); wrap.appendChild(bar);
@@ -277,13 +296,13 @@
         var take = Math.min(room, left[k].h, perLessonDay);
         take = Math.round(take * 2) / 2;
         if (take <= 0) continue;
-        rows.push({ day: d, name: left[k].lesson.lesson_name, h: take });
+        rows.push({ day: d, name: lessonName(left[k].lesson), h: take });
         left[k].h = Math.round((left[k].h - take) * 2) / 2;
         room = Math.round((room - take) * 2) / 2;
       }
     }
     left.filter(function (x) { return x.h > 0.24; }).forEach(function (x) {
-      rows.push({ day: days, name: x.lesson.lesson_name, h: x.h });
+      rows.push({ day: days, name: lessonName(x.lesson), h: x.h });
     });
 
     var tbody = $("planTable").querySelector("tbody");
@@ -291,11 +310,11 @@
     rows.forEach(function (r) {
       var tr = document.createElement("tr");
       var td1 = document.createElement("td");
-      td1.className = "day"; td1.textContent = "اليوم " + r.day;
+      td1.className = "day"; td1.textContent = fmt("dayCellFmt", { d: r.day });
       var td2 = document.createElement("td");
       td2.textContent = r.name;
       var td3 = document.createElement("td");
-      td3.className = "hours"; td3.textContent = r.h + " ساعة";
+      td3.className = "hours"; td3.textContent = fmt("hoursCellFmt", { h: r.h });
       tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
       tbody.appendChild(tr);
     });
@@ -303,10 +322,8 @@
     var box = $("planSummary");
     box.innerHTML = "";
     var p = document.createElement("p");
-    var txt = "عندك " + total + " ساعة على " + dayWord(days) + ". ";
-    txt += dropped > 0
-      ? "الوقت مش كفاية لكل الدروس، فالخطة مركّزة على أضعف " + nCover + " دروس."
-      : "الخطة بتبدأ بأضعف الدروس، وبترجع للدروس القوية في الآخر.";
+    var txt = fmt("planTotalFmt", { h: total, d: dayWord(days) });
+    txt += dropped > 0 ? fmt("planDroppedFmt", { n: nCover }) : t("planAll");
     p.textContent = txt;
     box.appendChild(p);
 
@@ -314,7 +331,7 @@
     ul.className = "prio";
     ranked.slice(0, 2).forEach(function (l, i) {
       var li = document.createElement("li");
-      li.innerHTML = (i === 0 ? "<b>الأول:</b> " : "بعدها: ") + l.lesson_name;
+      li.innerHTML = (i === 0 ? "<b>" + t("prioFirst") + "</b> " : t("prioNext") + " ") + lessonName(l);
       ul.appendChild(li);
     });
     box.appendChild(ul);
@@ -322,6 +339,7 @@
   }
 
   function dayWord(n) {
+    if (lang === "en") return n === 1 ? "1 day" : n + " days";
     if (n === 1) return "يوم واحد";
     if (n === 2) return "يومين";
     if (n <= 10) return n + " أيام";
@@ -345,18 +363,41 @@
     renderQuestion();
   }
 
+  function applyLang(next) {
+    lang = next === "en" ? "en" : "ar";
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+    document.title = t("title");
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", t("desc"));
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-lang") === lang);
+    });
+    updateTotal();
+    var quizVisible = !$("quizCard").classList.contains("hide");
+    var resultVisible = !$("result").classList.contains("hide");
+    if (quizVisible && !resultVisible && flow.total) { renderQuestion(); }
+    if (resultVisible) { renderMastery(); buildPlan(); }
+  }
+
   function init() {
     $("start").addEventListener("click", startQuiz);
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+    });
     $("days").addEventListener("input", updateTotal);
     $("hours").addEventListener("input", updateTotal);
     $("print").addEventListener("click", function () { window.print(); });
     $("again").addEventListener("click", function () { location.reload(); });
-    updateTotal();
+    applyLang("ar");
     window.APP_READY = true;
   }
 
   /* للاختبار الآلي */
-  window.__app = { state: state, flow: function () { return flow; }, mastery: masteryOfLesson, plan: buildPlan };
+  window.__app = { state: state, flow: function () { return flow; }, mastery: masteryOfLesson, plan: buildPlan, setLang: applyLang, lang: function () { return lang; } };
 
   init();
 })();

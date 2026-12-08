@@ -13,11 +13,12 @@
   --shadow:0 1px 2px rgba(16,34,47,.06),0 8px 24px rgba(16,34,47,.05);
 }
 *{box-sizing:border-box}
+html[dir=ltr] body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
-  direction:rtl;line-height:1.7;font-size:16px;
+  line-height:1.7;font-size:16px;
 }
 .wrap{max-width:880px;margin:0 auto;padding:0 18px}
 
@@ -37,6 +38,12 @@ body{
   display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
   padding:5px 14px;border-radius:999px;font-size:14px;margin-bottom:14px;
 }
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.topbar .badge{margin-bottom:0}
+.lang-switch{display:inline-flex;gap:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px}
+.lang-switch button{background:transparent;color:#fff;border:0;border-radius:999px;padding:4px 13px;font-size:13px;font-weight:600;opacity:.78}
+.lang-switch button:hover{opacity:1}
+.lang-switch button.on{background:rgba(255,255,255,.92);color:var(--accent-dark);opacity:1}
 .hero h1{margin:0 0 10px;font-size:30px;line-height:1.35;font-weight:700}
 .hero .lead{margin:0;max-width:640px;font-size:16px;opacity:.94}
 .facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
@@ -53,7 +60,7 @@ main{padding:22px 0 8px}
 }
 .card h2{margin:0 0 12px;font-size:20px}
 .step{
-  position:absolute;top:18px;left:18px;width:30px;height:30px;border-radius:50%;
+  position:absolute;top:18px;inset-inline-start:18px;width:30px;height:30px;border-radius:50%;
   background:var(--accent-soft);color:var(--accent-dark);font-size:14px;font-weight:700;
   display:flex;align-items:center;justify-content:center;
 }
@@ -95,7 +102,7 @@ button:active{transform:translateY(1px)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 
 /* ---------- quiz ---------- */
-.quiz-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;padding-left:44px}
+.quiz-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;padding-inline-start:44px}
 .quiz-head h2{margin:0}
 .counter{font-size:13.5px;color:var(--muted);white-space:nowrap}
 .progress{height:6px;background:#e8eef2;border-radius:6px;overflow:hidden;margin-bottom:16px}
@@ -127,15 +134,15 @@ button:active{transform:translateY(1px)}
 
 /* ---------- table ---------- */
 table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
-th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:start}
 th{color:var(--muted);font-weight:600;font-size:13.5px;background:#fafcfd}
 tbody tr:last-child td{border-bottom:0}
 td.day{white-space:nowrap;color:var(--muted)}
 td.hours{white-space:nowrap;font-weight:600;color:var(--accent-dark)}
 
 /* ---------- notes ---------- */
-.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:11px 14px;border-radius:10px;font-size:14px;margin-top:16px}
-.note.warn{background:var(--warn-soft);border-right-color:var(--warn)}
+.note{background:var(--accent-soft);border-inline-start:4px solid var(--accent);padding:11px 14px;border-radius:10px;font-size:14px;margin-top:16px}
+.note.warn{background:var(--warn-soft);border-inline-start-color:var(--warn)}
 .prio{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
 .prio li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px}
 .prio li b{color:var(--warn)}
@@ -161,5 +168,5 @@ body.quiz-mode main{padding-top:16px}
 @media (max-width:560px){
   .hero h1{font-size:24px}
   .card{padding:18px 16px}
-  .step{top:14px;left:14px}
+  .step{top:14px;inset-inline-start:14px}
 }

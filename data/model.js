@@ -74,7 +74,8 @@ window.MODEL = {
  "lessons": {
   "quad": {
    "lesson_id": "quad",
-   "lesson_name": "الجبر: المعادلات التربيعية",
+   "lesson_name_ar": "الجبر: المعادلات التربيعية",
+   "lesson_name_en": "Algebra: Quadratic Equations",
    "items": [
     "quad1",
     "quad2",
@@ -91,7 +92,8 @@ window.MODEL = {
   },
   "trig": {
    "lesson_id": "trig",
-   "lesson_name": "حساب المثلثات: النسب الأساسية",
+   "lesson_name_ar": "حساب المثلثات: النسب الأساسية",
+   "lesson_name_en": "Trigonometry: Basic Ratios",
    "items": [
     "trig1",
     "trig2",
@@ -108,7 +110,8 @@ window.MODEL = {
   },
   "newton": {
    "lesson_id": "newton",
-   "lesson_name": "الفيزياء: قوانين نيوتن",
+   "lesson_name_ar": "الفيزياء: قوانين نيوتن",
+   "lesson_name_en": "Physics: Newton's Laws",
    "items": [
     "newton1",
     "newton2",
@@ -125,7 +128,8 @@ window.MODEL = {
   },
   "ohm": {
    "lesson_id": "ohm",
-   "lesson_name": "الفيزياء: قانون أوم",
+   "lesson_name_ar": "الفيزياء: قانون أوم",
+   "lesson_name_en": "Physics: Ohm's Law",
    "items": [
     "ohm1",
     "ohm2",
@@ -142,7 +146,8 @@ window.MODEL = {
   },
   "atom": {
    "lesson_id": "atom",
-   "lesson_name": "الكيمياء: التركيب الذري",
+   "lesson_name_ar": "الكيمياء: التركيب الذري",
+   "lesson_name_en": "Chemistry: Atomic Structure",
    "items": [
     "atom1",
     "atom2",
@@ -159,7 +164,8 @@ window.MODEL = {
   },
   "cell": {
    "lesson_id": "cell",
-   "lesson_name": "الأحياء: الخلية ووظائفها",
+   "lesson_name_ar": "الأحياء: الخلية ووظائفها",
+   "lesson_name_en": "Biology: Cell Structure and Function",
    "items": [
     "cell1",
     "cell2",

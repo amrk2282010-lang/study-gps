@@ -1,62 +1,61 @@
-lesson_id,lesson_name,question_id,question,option_a,option_b,option_c,option_d,answer
-quad,الجبر: المعادلات التربيعية,quad1,حلول المعادلة x² - 5x + 6 = 0 هي:,2 و 3,1 و 6,-2 و -3,2 و -3,a
-quad,الجبر: المعادلات التربيعية,quad2,قيمة المميز b² - 4ac في المعادلة 2x² - 3x + 1 = 0 تساوي:,-1,1,9,17,b
-quad,الجبر: المعادلات التربيعية,quad3,كم حلًا حقيقيًا للمعادلة x² + 4 = 0 ؟,حل واحد,حلان,لا يوجد حل حقيقي,عدد لا نهائي,c
-quad,الجبر: المعادلات التربيعية,quad4,مجموع جذري المعادلة x² - 7x + 10 = 0 يساوي:,-7,10,3,7,d
-quad,الجبر: المعادلات التربيعية,quad5,تحليل المقدار x² - 9 هو:,(x - 3)(x + 3),(x - 3)²,(x + 9)(x - 1),(x - 3)(x - 3),a
-trig,حساب المثلثات: النسب الأساسية,trig1,قيمة sin 30° تساوي:,√3/2,1/2,1,√2/2,b
-trig,حساب المثلثات: النسب الأساسية,trig2,قيمة cos 60° تساوي:,1,√3/2,1/2,0,c
-trig,حساب المثلثات: النسب الأساسية,trig3,قيمة tan 45° تساوي:,0,√3,1/2,1,d
-trig,حساب المثلثات: النسب الأساسية,trig4,في مثلث قائم، sin الزاوية الحادة يساوي:,المقابل ÷ الوتر,الوتر ÷ المقابل,المجاور ÷ الوتر,المقابل ÷ المجاور,a
-trig,حساب المثلثات: النسب الأساسية,trig5,إذا كان sin θ = 3/5 في مثلث قائم، فإن cos θ يساوي:,5/3,4/5,2/5,3/4,b
-newton,الفيزياء: قوانين نيوتن,newton1,وحدة قياس القوة في النظام الدولي هي:,الجول,الواط,النيوتن,الأمبير,c
-newton,الفيزياء: قوانين نيوتن,newton2,قانون نيوتن الثاني ينص على أن القوة المؤثرة على جسم تساوي:,العجلة ÷ الكتلة,الكتلة ÷ العجلة,الكتلة × السرعة,الكتلة × العجلة,d
-newton,الفيزياء: قوانين نيوتن,newton3,جسم كتلته 2 كجم يتحرك بعجلة 3 م/ث²، القوة المؤثرة عليه تساوي:,6 نيوتن,0.66 نيوتن,5 نيوتن,1.5 نيوتن,a
-newton,الفيزياء: قوانين نيوتن,newton4,قانون نيوتن الأول يُعرف أيضًا باسم:,قانون بقاء الطاقة,قانون القصور الذاتي,قانون الجذب العام,قانون الفعل ورد الفعل,b
-newton,الفيزياء: قوانين نيوتن,newton5,إذا كانت القوة المحصلة المؤثرة على جسم صفرًا، فإن الجسم:,يتحرك بعجلة متزايدة,يتوقف فورًا,يبقى ساكنًا أو يتحرك بسرعة ثابتة,يتحرك في مسار دائري,c
-ohm,الفيزياء: قانون أوم,ohm1,قانون أوم يُكتب على الصورة:,V = I ÷ R,I = V × R,R = V × I,V = I × R,d
-ohm,الفيزياء: قانون أوم,ohm2,مقاومة قيمتها 10 أوم وفرق الجهد عليها 20 فولت، شدة التيار تساوي:,2 أمبير,0.5 أمبير,200 أمبير,30 أمبير,a
-ohm,الفيزياء: قانون أوم,ohm3,وحدة قياس المقاومة الكهربية هي:,الأمبير,الأوم,الكولوم,الفولت,b
-ohm,الفيزياء: قانون أوم,ohm4,مقاومتان 2 أوم و 3 أوم موصلتان على التوالي، المقاومة المكافئة تساوي:,0.83 أوم,1.2 أوم,5 أوم,6 أوم,c
-ohm,الفيزياء: قانون أوم,ohm5,مقاومتان 6 أوم و 3 أوم موصلتان على التوازي، المقاومة المكافئة تساوي:,9 أوم,4.5 أوم,18 أوم,2 أوم,d
-atom,الكيمياء: التركيب الذري,atom1,عدد البروتونات في ذرة الأكسجين (عدده الذري 8) يساوي:,8,6,2,16,a
-atom,الكيمياء: التركيب الذري,atom2,شحنة الإلكترون هي:,موجبة أحيانًا وسالبة أحيانًا,سالبة,متعادلة,موجبة,b
-atom,الكيمياء: التركيب الذري,atom3,العدد الذري للعنصر يساوي عدد:,النيوترونات,البروتونات + النيوترونات,البروتونات,الإلكترونات في أغلفة متعددة,c
-atom,الكيمياء: التركيب الذري,atom4,النظائر هي ذرات العنصر نفسه التي تختلف في عدد:,أغلفة الطاقة,الإلكترونات,البروتونات,النيوترونات,d
-atom,الكيمياء: التركيب الذري,atom5,العنصر الذي عدده الذري 11 هو:,الصوديوم,الماغنسيوم,النيون,البوتاسيوم,a
-cell,الأحياء: الخلية ووظائفها,cell1,العضيّ الذي يُسمى مصنع الطاقة في الخلية هو:,النواة,الميتوكوندريا,الرايبوسوم,الفجوة العصارية,b
-cell,الأحياء: الخلية ووظائفها,cell2,الجدار الخلوي يوجد في:,لا شيء منهما,الخلية الحيوانية فقط,الخلية النباتية فقط من بين الاثنين,الاثنتين معًا,c
-cell,الأحياء: الخلية ووظائفها,cell3,الانقسام الميتوزي ينتج:,أمشاجًا,أربع خلايا مختلفة,خليتين مختلفتين وراثيًا,خليتين متطابقتين وراثيًا,d
-cell,الأحياء: الخلية ووظائفها,cell4,عملية البناء الضوئي تحدث في:,البلاستيدات الخضراء,الميتوكوندريا,النواة,الغشاء البلازمي,a
-cell,الأحياء: الخلية ووظائفها,cell5,وظيفة الغشاء البلازمي الأساسية:,صناعة البروتين,تنظيم مرور المواد من وإلى الخلية,تكسير الغذاء لإنتاج طاقة,تخزين المادة الوراثية,b
-quad,الجبر: المعادلات التربيعية,quad6,حلول المعادلة x² - 4x + 4 = 0 هي:,-2 و -2,4 و 1,2 و 2,لا يوجد حل,c
-quad,الجبر: المعادلات التربيعية,quad7,إذا كان مميز المعادلة سالبًا، فعدد الحلول الحقيقية:,حل واحد,حلان,ثلاثة,صفر,d
-quad,الجبر: المعادلات التربيعية,quad8,حلول المعادلة x² - 9 = 0 هي:,3 و -3,9 و -9,3 فقط,81 و -81,a
-quad,الجبر: المعادلات التربيعية,quad9,حاصل ضرب جذري المعادلة x² - 3x - 10 = 0 يساوي:,10,-10,3,-3,b
-quad,الجبر: المعادلات التربيعية,quad10,حلول المعادلة (x + 2)² = 9 هي:,2 و -2,1 و 5,1 و -5,7 و -7,c
-trig,حساب المثلثات: النسب الأساسية,trig6,قيمة tan 30° تساوي:,2,√3,1/2,1/√3,d
-trig,حساب المثلثات: النسب الأساسية,trig7,قيمة sin 90° تساوي:,1,1/2,0,غير معرّفة,a
-trig,حساب المثلثات: النسب الأساسية,trig8,قيمة cos 0° تساوي:,-1,1,0,1/2,b
-trig,حساب المثلثات: النسب الأساسية,trig9,إذا كان tan θ = 1، فإن قياس الزاوية θ الحادة يساوي:,90°,30°,45°,60°,c
-trig,حساب المثلثات: النسب الأساسية,trig10,في مثلث قائم الوتر فيه 10 سم والمقابل للزاوية 6 سم، فإن sin الزاوية يساوي:,4/5,5/4,5/3,3/5,d
-newton,الفيزياء: قوانين نيوتن,newton6,جسم كتلته 5 كجم تؤثر عليه قوة 20 نيوتن، عجلته تساوي:,4 م/ث²,100 م/ث²,0.25 م/ث²,25 م/ث²,a
-newton,الفيزياء: قوانين نيوتن,newton7,وحدة قياس العجلة هي:,م/ث,م/ث²,كجم/م,نيوتن/ث,b
-newton,الفيزياء: قوانين نيوتن,newton8,جسم يتحرك بسرعة ثابتة في خط مستقيم، محصلة القوى المؤثرة عليه:,تزيد بمرور الوقت,تساوي وزنه,تساوي صفرًا,في اتجاه الحركة,c
-newton,الفيزياء: قوانين نيوتن,newton9,وزن جسم كتلته 10 كجم (باعتبار g = 10 م/ث²) يساوي:,10 نيوتن,1 نيوتن,1000 نيوتن,100 نيوتن,d
-newton,الفيزياء: قوانين نيوتن,newton10,قوتا الفعل ورد الفعل تؤثران على:,جسمين مختلفين,نفس النقطة في نفس الجسم,نفس الجسم,جسم ساكن فقط,a
-ohm,الفيزياء: قانون أوم,ohm6,مقاومة 5 أوم يمر بها تيار 3 أمبير، فرق الجهد عليها يساوي:,1.6 فولت,15 فولت,45 فولت,8 فولت,b
-ohm,الفيزياء: قانون أوم,ohm7,مقاومتان 4 أوم و 4 أوم على التوازي، المقاومة المكافئة:,8 أوم,16 أوم,2 أوم,4 أوم,c
-ohm,الفيزياء: قانون أوم,ohm8,وحدة قياس شدة التيار الكهربي هي:,الأوم,الواط,الفولت,الأمبير,d
-ohm,الفيزياء: قانون أوم,ohm9,جهاز يعمل على 220 فولت ويمر به تيار 2 أمبير، قدرته تساوي:,440 واط,222 واط,2200 واط,110 واط,a
-ohm,الفيزياء: قانون أوم,ohm10,مقاومة سلك معدني تزيد عندما:,يزيد مساحة مقطعه,يزيد طوله مع ثبات نوعه ومقطعه,تنخفض درجة حرارته,يقل طوله,b
-atom,الكيمياء: التركيب الذري,atom6,ذرة متعادلة عددها الذري 12، عدد إلكتروناتها يساوي:,6,24,12,0,c
-atom,الكيمياء: التركيب الذري,atom7,أول غلاف طاقة في الذرة يستوعب كحد أقصى:,8 إلكترونات,18 إلكترون,32 إلكترون,2 إلكترون,d
-atom,الكيمياء: التركيب الذري,atom8,الكتلة الذرية تقريبًا تساوي مجموع:,البروتونات والنيوترونات,البروتونات والإلكترونات,الأغلفة,النيوترونات والإلكترونات,a
-atom,الكيمياء: التركيب الذري,atom9,العنصر الذي يوجد في الدورة الثالثة والمجموعة الأولى هو:,الليثيوم,الصوديوم,البوتاسيوم,الماغنسيوم,b
-atom,الكيمياء: التركيب الذري,atom10,الرابطة الأيونية تنشأ عادة بين:,ذرتي هيدروجين,ذرتي أكسجين,فلز ولافلز,لافلزين,c
-cell,الأحياء: الخلية ووظائفها,cell6,وظيفة الرايبوسوم في الخلية هي:,نقل المادة الوراثية,تخزين الماء,تكسير الغذاء لإنتاج طاقة,صناعة البروتين,d
-cell,الأحياء: الخلية ووظائفها,cell7,الانقسام الميوزي ينتج:,أربع خلايا بعدد كروموسومي نصفي,خلية واحدة كبيرة,خليتين متطابقتين,ثماني خلايا,a
-cell,الأحياء: الخلية ووظائفها,cell8,المادة الوراثية DNA توجد أساسًا في:,الجدار الخلوي,النواة,الفجوة العصارية,الغشاء البلازمي,b
-cell,الأحياء: الخلية ووظائفها,cell9,الفجوة العصارية الكبيرة توجد في:,الخلية الحيوانية,لا شيء منهما,الخلية النباتية,الاثنتين معًا,c
-cell,الأحياء: الخلية ووظائفها,cell10,التنفس الخلوي (إنتاج الطاقة) يحدث أساسًا في:,النواة,الجدار الخلوي,البلاستيدات الخضراء,الميتوكوندريا,d
-
+lesson_id,lesson_name_ar,lesson_name_en,question_id,question_ar,question_en,a_ar,b_ar,c_ar,d_ar,a_en,b_en,c_en,d_en,answer
+quad,الجبر: المعادلات التربيعية,Algebra: Quadratic Equations,quad1,حلول المعادلة x² - 5x + 6 = 0 هي:,The solutions of the equation x² - 5x + 6 = 0 are:,2 و 3,1 و 6,-2 و -3,2 و -3,2 and 3,1 and 6,-2 and -3,2 and -3,a
+quad,الجبر: المعادلات التربيعية,Algebra: Quadratic Equations,quad2,قيمة المميز b² - 4ac في المعادلة 2x² - 3x + 1 = 0 تساوي:,The value of the discriminant b² - 4ac in the equation 2x² - 3x + 1 = 0 is:,-1,1,9,17,-1,1,9,17,b
+quad,الجبر: المعادلات التربيعية,Algebra: Quadratic Equations,quad3,كم حلًا حقيقيًا للمعادلة x² + 4 = 0 ؟,How many real solutions does the equation x² + 4 = 0 have?,حل واحد,حلان,لا يوجد حل حقيقي,عدد لا نهائي,One solution,Two solutions,No real solution,Infinitely many,c
+quad,الجبر: المعادلات التربيعية,Algebra: Quadratic Equations,quad4,مجموع جذري المعادلة x² - 7x + 10 = 0 يساوي:,The sum of the roots of the equation x² - 7x + 10 = 0 is:,-7,10,3,7,-7,10,3,7,d
+quad,الجبر: المعادلات التربيعية,Algebra: Quadratic Equations,quad5,تحليل المقدار x² - 9 هو:,The factorization of x² - 9 is:,(x - 3)(x + 3),(x - 3)²,(x + 9)(x - 1),(x - 3)(x - 3),(x - 3)(x + 3),(x - 3)²,(x + 9)(x - 1),(x - 3)(x - 3),a
+trig,حساب المثلثات: النسب الأساسية,Trigonometry: Basic Ratios,trig1,قيمة sin 30° تساوي:,The value of sin 30° is:,√3/2,1/2,1,√2/2,√3/2,1/2,1,√2/2,b
+trig,حساب المثلثات: النسب الأساسية,Trigonometry: Basic Ratios,trig2,قيمة cos 60° تساوي:,The value of cos 60° is:,1,√3/2,1/2,0,1,√3/2,1/2,0,c
+trig,حساب المثلثات: النسب الأساسية,Trigonometry: Basic Ratios,trig3,قيمة tan 45° تساوي:,The value of tan 45° is:,0,√3,1/2,1,0,√3,1/2,1,d
+trig,حساب المثلثات: النسب الأساسية,Trigonometry: Basic Ratios,trig4,في مثلث قائم، sin الزاوية الحادة يساوي:,"In a right triangle, the sine of an acute angle equals:",المقابل ÷ الوتر,الوتر ÷ المقابل,المجاور ÷ الوتر,المقابل ÷ المجاور,opposite ÷ hypotenuse,hypotenuse ÷ opposite,adjacent ÷ hypotenuse,opposite ÷ adjacent,a
+trig,حساب المثلثات: النسب الأساسية,Trigonometry: Basic Ratios,trig5,إذا كان sin θ = 3/5 في مثلث قائم، فإن cos θ يساوي:,"If sin θ = 3/5 in a right triangle, then cos θ equals:",5/3,4/5,2/5,3/4,5/3,4/5,2/5,3/4,b
+newton,الفيزياء: قوانين نيوتن,Physics: Newton's Laws,newton1,وحدة قياس القوة في النظام الدولي هي:,The SI unit of force is:,الجول,الواط,النيوتن,الأمبير,Joule,Watt,Newton,Ampere,c
+newton,الفيزياء: قوانين نيوتن,Physics: Newton's Laws,newton2,قانون نيوتن الثاني ينص على أن القوة المؤثرة على جسم تساوي:,Newton's second law states that the force acting on an object equals:,العجلة ÷ الكتلة,الكتلة ÷ العجلة,الكتلة × السرعة,الكتلة × العجلة,acceleration ÷ mass,mass ÷ acceleration,mass × velocity,mass × acceleration,d
+newton,الفيزياء: قوانين نيوتن,Physics: Newton's Laws,newton3,جسم كتلته 2 كجم يتحرك بعجلة 3 م/ث²، القوة المؤثرة عليه تساوي:,An object of mass 2 kg moves with an acceleration of 3 m/s². The net force on it equals:,6 نيوتن,0.66 نيوتن,5 نيوتن,1.5 نيوتن,6 N,0.66 N,5 N,1.5 N,a
+newton,الفيزياء: قوانين نيوتن,Physics: Newton's Laws,newton4,قانون نيوتن الأول يُعرف أيضًا باسم:,Newton's first law is also known as:,قانون بقاء الطاقة,قانون القصور الذاتي,قانون الجذب العام,قانون الفعل ورد الفعل,the law of conservation of energy,the law of inertia,the law of universal gravitation,the law of action and reaction,b
+newton,الفيزياء: قوانين نيوتن,Physics: Newton's Laws,newton5,إذا كانت القوة المحصلة المؤثرة على جسم صفرًا، فإن الجسم:,"If the net force on an object is zero, the object:",يتحرك بعجلة متزايدة,يتوقف فورًا,يبقى ساكنًا أو يتحرك بسرعة ثابتة,يتحرك في مسار دائري,moves with increasing acceleration,stops immediately,stays at rest or moves at constant velocity,moves in a circular path,c
+ohm,الفيزياء: قانون أوم,Physics: Ohm's Law,ohm1,قانون أوم يُكتب على الصورة:,Ohm's law is written as:,V = I ÷ R,I = V × R,R = V × I,V = I × R,V = I ÷ R,I = V × R,R = V × I,V = I × R,d
+ohm,الفيزياء: قانون أوم,Physics: Ohm's Law,ohm2,مقاومة قيمتها 10 أوم وفرق الجهد عليها 20 فولت، شدة التيار تساوي:,A 10-ohm resistor has a potential difference of 20 V across it. The current equals:,2 أمبير,0.5 أمبير,200 أمبير,30 أمبير,2 A,0.5 A,200 A,30 A,a
+ohm,الفيزياء: قانون أوم,Physics: Ohm's Law,ohm3,وحدة قياس المقاومة الكهربية هي:,The unit of electrical resistance is:,الأمبير,الأوم,الكولوم,الفولت,Ampere,Ohm,Coulomb,Volt,b
+ohm,الفيزياء: قانون أوم,Physics: Ohm's Law,ohm4,مقاومتان 2 أوم و 3 أوم موصلتان على التوالي، المقاومة المكافئة تساوي:,Two resistors of 2 Ω and 3 Ω are connected in series. The equivalent resistance is:,0.83 أوم,1.2 أوم,5 أوم,6 أوم,0.83 Ω,1.2 Ω,5 Ω,6 Ω,c
+ohm,الفيزياء: قانون أوم,Physics: Ohm's Law,ohm5,مقاومتان 6 أوم و 3 أوم موصلتان على التوازي، المقاومة المكافئة تساوي:,Two resistors of 6 Ω and 3 Ω are connected in parallel. The equivalent resistance is:,9 أوم,4.5 أوم,18 أوم,2 أوم,9 Ω,4.5 Ω,18 Ω,2 Ω,d
+atom,الكيمياء: التركيب الذري,Chemistry: Atomic Structure,atom1,عدد البروتونات في ذرة الأكسجين (عدده الذري 8) يساوي:,The number of protons in an oxygen atom (atomic number 8) is:,8,6,2,16,8,6,2,16,a
+atom,الكيمياء: التركيب الذري,Chemistry: Atomic Structure,atom2,شحنة الإلكترون هي:,The charge of an electron is:,موجبة أحيانًا وسالبة أحيانًا,سالبة,متعادلة,موجبة,sometimes positive and sometimes negative,negative,neutral,positive,b
+atom,الكيمياء: التركيب الذري,Chemistry: Atomic Structure,atom3,العدد الذري للعنصر يساوي عدد:,The atomic number of an element equals the number of:,النيوترونات,البروتونات + النيوترونات,البروتونات,الإلكترونات في أغلفة متعددة,neutrons,protons + neutrons,protons,electrons in multiple shells,c
+atom,الكيمياء: التركيب الذري,Chemistry: Atomic Structure,atom4,النظائر هي ذرات العنصر نفسه التي تختلف في عدد:,Isotopes are atoms of the same element that differ in the number of:,أغلفة الطاقة,الإلكترونات,البروتونات,النيوترونات,energy shells,electrons,protons,neutrons,d
+atom,الكيمياء: التركيب الذري,Chemistry: Atomic Structure,atom5,العنصر الذي عدده الذري 11 هو:,The element with atomic number 11 is:,الصوديوم,الماغنسيوم,النيون,البوتاسيوم,Sodium,Magnesium,Neon,Potassium,a
+cell,الأحياء: الخلية ووظائفها,Biology: Cell Structure and Function,cell1,العضيّ الذي يُسمى مصنع الطاقة في الخلية هو:,The organelle called the powerhouse of the cell is:,النواة,الميتوكوندريا,الرايبوسوم,الفجوة العصارية,Nucleus,Mitochondria,Ribosome,Vacuole,b
+cell,الأحياء: الخلية ووظائفها,Biology: Cell Structure and Function,cell2,الجدار الخلوي يوجد في:,The cell wall is found in:,لا شيء منهما,الخلية الحيوانية فقط,الخلية النباتية فقط من بين الاثنين,الاثنتين معًا,neither of them,animal cells only,"plant cells only, of the two",both of them,c
+cell,الأحياء: الخلية ووظائفها,Biology: Cell Structure and Function,cell3,الانقسام الميتوزي ينتج:,Mitosis produces:,أمشاجًا,أربع خلايا مختلفة,خليتين مختلفتين وراثيًا,خليتين متطابقتين وراثيًا,gametes,four different cells,two genetically different cells,two genetically identical cells,d
+cell,الأحياء: الخلية ووظائفها,Biology: Cell Structure and Function,cell4,عملية البناء الضوئي تحدث في:,Photosynthesis takes place in:,البلاستيدات الخضراء,الميتوكوندريا,النواة,الغشاء البلازمي,Chloroplasts,Mitochondria,Nucleus,Cell membrane,a
+cell,الأحياء: الخلية ووظائفها,Biology: Cell Structure and Function,cell5,وظيفة الغشاء البلازمي الأساسية:,The main function of the cell membrane is:,صناعة البروتين,تنظيم مرور المواد من وإلى الخلية,تكسير الغذاء لإنتاج طاقة,تخزين المادة الوراثية,making proteins,regulating what enters and leaves the cell,breaking down food to release energy,storing genetic material,b
+quad,الجبر: المعادلات التربيعية,Algebra: Quadratic Equations,quad6,حلول المعادلة x² - 4x + 4 = 0 هي:,The solutions of the equation x² - 4x + 4 = 0 are:,-2 و -2,4 و 1,2 و 2,لا يوجد حل,-2 and -2,4 and 1,2 and 2,No solution,c
+quad,الجبر: المعادلات التربيعية,Algebra: Quadratic Equations,quad7,إذا كان مميز المعادلة سالبًا، فعدد الحلول الحقيقية:,"If the discriminant of a quadratic equation is negative, the number of real solutions is:",حل واحد,حلان,ثلاثة,صفر,One,Two,Three,Zero,d
+quad,الجبر: المعادلات التربيعية,Algebra: Quadratic Equations,quad8,حلول المعادلة x² - 9 = 0 هي:,The solutions of the equation x² - 9 = 0 are:,3 و -3,9 و -9,3 فقط,81 و -81,3 and -3,9 and -9,3 only,81 and -81,a
+quad,الجبر: المعادلات التربيعية,Algebra: Quadratic Equations,quad9,حاصل ضرب جذري المعادلة x² - 3x - 10 = 0 يساوي:,The product of the roots of the equation x² - 3x - 10 = 0 is:,10,-10,3,-3,10,-10,3,-3,b
+quad,الجبر: المعادلات التربيعية,Algebra: Quadratic Equations,quad10,حلول المعادلة (x + 2)² = 9 هي:,The solutions of the equation (x + 2)² = 9 are:,2 و -2,1 و 5,1 و -5,7 و -7,2 and -2,1 and 5,1 and -5,7 and -7,c
+trig,حساب المثلثات: النسب الأساسية,Trigonometry: Basic Ratios,trig6,قيمة tan 30° تساوي:,The value of tan 30° is:,2,√3,1/2,1/√3,2,√3,1/2,1/√3,d
+trig,حساب المثلثات: النسب الأساسية,Trigonometry: Basic Ratios,trig7,قيمة sin 90° تساوي:,The value of sin 90° is:,1,1/2,0,غير معرّفة,1,1/2,0,undefined,a
+trig,حساب المثلثات: النسب الأساسية,Trigonometry: Basic Ratios,trig8,قيمة cos 0° تساوي:,The value of cos 0° is:,-1,1,0,1/2,-1,1,0,1/2,b
+trig,حساب المثلثات: النسب الأساسية,Trigonometry: Basic Ratios,trig9,إذا كان tan θ = 1، فإن قياس الزاوية θ الحادة يساوي:,"If tan θ = 1, the measure of the acute angle θ is:",90°,30°,45°,60°,90°,30°,45°,60°,c
+trig,حساب المثلثات: النسب الأساسية,Trigonometry: Basic Ratios,trig10,في مثلث قائم الوتر فيه 10 سم والمقابل للزاوية 6 سم، فإن sin الزاوية يساوي:,"In a right triangle with hypotenuse 10 cm and the side opposite the angle 6 cm, the sine of the angle equals:",4/5,5/4,5/3,3/5,4/5,5/4,5/3,3/5,d
+newton,الفيزياء: قوانين نيوتن,Physics: Newton's Laws,newton6,جسم كتلته 5 كجم تؤثر عليه قوة 20 نيوتن، عجلته تساوي:,An object of mass 5 kg is acted on by a force of 20 N. Its acceleration equals:,4 م/ث²,100 م/ث²,0.25 م/ث²,25 م/ث²,4 m/s²,100 m/s²,0.25 m/s²,25 m/s²,a
+newton,الفيزياء: قوانين نيوتن,Physics: Newton's Laws,newton7,وحدة قياس العجلة هي:,The unit of acceleration is:,م/ث,م/ث²,كجم/م,نيوتن/ث,m/s,m/s²,kg/m,N/s,b
+newton,الفيزياء: قوانين نيوتن,Physics: Newton's Laws,newton8,جسم يتحرك بسرعة ثابتة في خط مستقيم، محصلة القوى المؤثرة عليه:,An object moves at constant velocity in a straight line. The net force acting on it:,تزيد بمرور الوقت,تساوي وزنه,تساوي صفرًا,في اتجاه الحركة,increases over time,equals its weight,equals zero,points in the direction of motion,c
+newton,الفيزياء: قوانين نيوتن,Physics: Newton's Laws,newton9,وزن جسم كتلته 10 كجم (باعتبار g = 10 م/ث²) يساوي:,The weight of an object of mass 10 kg (taking g = 10 m/s²) is:,10 نيوتن,1 نيوتن,1000 نيوتن,100 نيوتن,10 N,1 N,1000 N,100 N,d
+newton,الفيزياء: قوانين نيوتن,Physics: Newton's Laws,newton10,قوتا الفعل ورد الفعل تؤثران على:,Action and reaction forces act on:,جسمين مختلفين,نفس النقطة في نفس الجسم,نفس الجسم,جسم ساكن فقط,two different objects,the same point on the same object,the same object,a stationary object only,a
+ohm,الفيزياء: قانون أوم,Physics: Ohm's Law,ohm6,مقاومة 5 أوم يمر بها تيار 3 أمبير، فرق الجهد عليها يساوي:,A 5-ohm resistor carries a current of 3 A. The voltage across it equals:,1.6 فولت,15 فولت,45 فولت,8 فولت,1.6 V,15 V,45 V,8 V,b
+ohm,الفيزياء: قانون أوم,Physics: Ohm's Law,ohm7,مقاومتان 4 أوم و 4 أوم على التوازي، المقاومة المكافئة:,Two resistors of 4 Ω each are connected in parallel. The equivalent resistance is:,8 أوم,16 أوم,2 أوم,4 أوم,8 Ω,16 Ω,2 Ω,4 Ω,c
+ohm,الفيزياء: قانون أوم,Physics: Ohm's Law,ohm8,وحدة قياس شدة التيار الكهربي هي:,The unit of electric current is:,الأوم,الواط,الفولت,الأمبير,Ohm,Watt,Volt,Ampere,d
+ohm,الفيزياء: قانون أوم,Physics: Ohm's Law,ohm9,جهاز يعمل على 220 فولت ويمر به تيار 2 أمبير، قدرته تساوي:,A device runs on 220 V and draws a current of 2 A. Its power equals:,440 واط,222 واط,2200 واط,110 واط,440 W,222 W,2200 W,110 W,a
+ohm,الفيزياء: قانون أوم,Physics: Ohm's Law,ohm10,مقاومة سلك معدني تزيد عندما:,The resistance of a metal wire increases when:,يزيد مساحة مقطعه,يزيد طوله مع ثبات نوعه ومقطعه,تنخفض درجة حرارته,يقل طوله,its cross-sectional area increases,its length increases while its material and cross-section stay the same,its temperature decreases,its length decreases,b
+atom,الكيمياء: التركيب الذري,Chemistry: Atomic Structure,atom6,ذرة متعادلة عددها الذري 12، عدد إلكتروناتها يساوي:,A neutral atom with atomic number 12 has how many electrons?,6,24,12,0,6,24,12,0,c
+atom,الكيمياء: التركيب الذري,Chemistry: Atomic Structure,atom7,أول غلاف طاقة في الذرة يستوعب كحد أقصى:,The first energy shell of an atom holds a maximum of:,8 إلكترونات,18 إلكترون,32 إلكترون,2 إلكترون,8 electrons,18 electrons,32 electrons,2 electrons,d
+atom,الكيمياء: التركيب الذري,Chemistry: Atomic Structure,atom8,الكتلة الذرية تقريبًا تساوي مجموع:,Atomic mass is approximately the sum of:,البروتونات والنيوترونات,البروتونات والإلكترونات,الأغلفة,النيوترونات والإلكترونات,protons and neutrons,protons and electrons,the energy shells,neutrons and electrons,a
+atom,الكيمياء: التركيب الذري,Chemistry: Atomic Structure,atom9,العنصر الذي يوجد في الدورة الثالثة والمجموعة الأولى هو:,"The element in period 3, group 1 is:",الليثيوم,الصوديوم,البوتاسيوم,الماغنسيوم,Lithium,Sodium,Potassium,Magnesium,b
+atom,الكيمياء: التركيب الذري,Chemistry: Atomic Structure,atom10,الرابطة الأيونية تنشأ عادة بين:,An ionic bond usually forms between:,ذرتي هيدروجين,ذرتي أكسجين,فلز ولافلز,لافلزين,two hydrogen atoms,two oxygen atoms,a metal and a nonmetal,two nonmetals,c
+cell,الأحياء: الخلية ووظائفها,Biology: Cell Structure and Function,cell6,وظيفة الرايبوسوم في الخلية هي:,The function of the ribosome in the cell is:,نقل المادة الوراثية,تخزين الماء,تكسير الغذاء لإنتاج طاقة,صناعة البروتين,carrying genetic material,storing water,breaking down food to release energy,making proteins,d
+cell,الأحياء: الخلية ووظائفها,Biology: Cell Structure and Function,cell7,الانقسام الميوزي ينتج:,Meiosis produces:,أربع خلايا بعدد كروموسومي نصفي,خلية واحدة كبيرة,خليتين متطابقتين,ثماني خلايا,four cells with half the chromosome number,one large cell,two identical cells,eight cells,a
+cell,الأحياء: الخلية ووظائفها,Biology: Cell Structure and Function,cell8,المادة الوراثية DNA توجد أساسًا في:,DNA is found mainly in:,الجدار الخلوي,النواة,الفجوة العصارية,الغشاء البلازمي,the cell wall,the nucleus,the vacuole,the cell membrane,b
+cell,الأحياء: الخلية ووظائفها,Biology: Cell Structure and Function,cell9,الفجوة العصارية الكبيرة توجد في:,A large central vacuole is found in:,الخلية الحيوانية,لا شيء منهما,الخلية النباتية,الاثنتين معًا,animal cells,neither of them,plant cells,both of them,c
+cell,الأحياء: الخلية ووظائفها,Biology: Cell Structure and Function,cell10,التنفس الخلوي (إنتاج الطاقة) يحدث أساسًا في:,Cellular respiration (energy production) happens mainly in:,النواة,الجدار الخلوي,البلاستيدات الخضراء,الميتوكوندريا,Nucleus,Cell wall,Chloroplasts,Mitochondria,d

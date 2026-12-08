@@ -12,13 +12,19 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="badge"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-left:6px"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>بوصلة المذاكرة</div>
-    <h1>تذاكر إيه الأول؟ وإد إيه؟</h1>
-    <p class="lead">قولنا فاضل كام يوم على الامتحان وبتقدر تذاكر كام ساعة في اليوم. جاوب شوية أسئلة قصيرة، والأداة تقولك مستواك في كل درس وتعملك جدول يوم بيوم، بتبدأ فيه بأضعف درس.</p>
+    <div class="topbar">
+      <div class="badge"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:6px"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg><span data-i18n="badge">بوصلة المذاكرة</span></div>
+      <div class="lang-switch" role="group" aria-label="Language / اللغة" data-i18n-aria="langLabel">
+        <button type="button" data-lang="ar" class="on">العربية</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+    </div>
+    <h1 data-i18n="h1">تذاكر إيه الأول؟ وإد إيه؟</h1>
+    <p class="lead" data-i18n="lead">قولنا فاضل كام يوم على الامتحان وبتقدر تذاكر كام ساعة في اليوم. جاوب شوية أسئلة قصيرة، والأداة تقولك مستواك في كل درس وتعملك جدول يوم بيوم، بتبدأ فيه بأضعف درس.</p>
     <ul class="facts">
-      <li>مجانية بالكامل</li>
-      <li>من غير تسجيل ولا إيميل</li>
-      <li>إجاباتك ما بتسيبش جهازك</li>
+      <li data-i18n="fact1">مجانية بالكامل</li>
+      <li data-i18n="fact2">من غير تسجيل ولا إيميل</li>
+      <li data-i18n="fact3">إجاباتك ما بتسيبش جهازك</li>
     </ul>
   </div>
 </header>
@@ -27,34 +33,34 @@
 
   <section class="card" id="timeCard">
     <div class="step">1</div>
-    <h2>وقتك قبل الامتحان</h2>
+    <h2 data-i18n="timeTitle">وقتك قبل الامتحان</h2>
     <div class="row">
       <div>
-        <label for="days">فاضل كام يوم؟</label>
+        <label for="days" data-i18n="daysLabel">فاضل كام يوم؟</label>
         <input type="number" id="days" min="1" max="60" value="7" inputmode="numeric">
       </div>
       <div>
-        <label for="hours">بتقدر تذاكر كام ساعة في اليوم؟</label>
+        <label for="hours" data-i18n="hoursLabel">بتقدر تذاكر كام ساعة في اليوم؟</label>
         <input type="number" id="hours" min="0.5" max="12" step="0.5" value="3" inputmode="decimal">
       </div>
     </div>
-    <p class="total">إجمالي الساعات المتاحة: <b id="total">21</b> ساعة.</p>
+    <p class="total" id="totalLine" data-i18n-html="totalHtml">إجمالي الساعات المتاحة: <b id="total">21</b> ساعة.</p>
 
     <div class="mode">
-      <span class="mode-label">عدد الأسئلة:</span>
-      <label class="chip"><input type="radio" name="mode" value="quick" checked> سريع <small>(3 أسئلة لكل درس)</small></label>
-      <label class="chip"><input type="radio" name="mode" value="full"> كامل <small>(لحد 10، أدق)</small></label>
+      <span class="mode-label" data-i18n="modeLabel">عدد الأسئلة:</span>
+      <label class="chip"><input type="radio" name="mode" value="quick" checked> <span data-i18n="quickLabel">سريع</span> <small data-i18n="quickNote">(3 أسئلة لكل درس)</small></label>
+      <label class="chip"><input type="radio" name="mode" value="full"> <span data-i18n="fullLabel">كامل</span> <small data-i18n="fullNote">(لحد 10، أدق)</small></label>
     </div>
 
-    <button id="start" class="primary">ابدأ الأسئلة</button>
-    <p class="hint">الأسئلة بتتختار واحدة واحدة على حسب إجاباتك، عشان النظام يعرف نقط ضعفك بأقل عدد أسئلة.</p>
+    <button id="start" class="primary" data-i18n="start">ابدأ الأسئلة</button>
+    <p class="hint" data-i18n="hintStart">الأسئلة بتتختار واحدة واحدة على حسب إجاباتك، عشان النظام يعرف نقط ضعفك بأقل عدد أسئلة.</p>
   </section>
 
   <section class="card hide" id="quizCard">
     <div class="step">2</div>
     <div class="quiz-head">
-      <h2>سؤال سؤال</h2>
-      <span class="counter" id="counter">0 من 6 دروس</span>
+      <h2 data-i18n="quizTitle">سؤال سؤال</h2>
+      <span class="counter" id="counter"></span>
     </div>
     <div class="progress"><span id="progressFill"></span></div>
     <div id="quiz"></div>
@@ -62,35 +68,36 @@
 
   <section class="card hide" id="result">
     <div class="step">3</div>
-    <h2>مستواك في كل درس</h2>
-    <p class="hint">الخط الغامق هو التقدير، والشريط الفاتح حواليه هو المدى المحتمل. كل ما تجاوب أكتر، المدى بيضيق.</p>
+    <h2 data-i18n="resultTitle">مستواك في كل درس</h2>
+    <p class="hint" data-i18n="resultHint">الخط الغامق هو التقدير، والشريط الفاتح حواليه هو المدى المحتمل. كل ما تجاوب أكتر، المدى بيضيق.</p>
     <div id="mastery"></div>
   </section>
 
   <section class="card hide" id="planCard">
     <div class="step">4</div>
-    <h2>خطتك</h2>
+    <h2 data-i18n="planTitle">خطتك</h2>
     <div id="planSummary"></div>
     <table id="planTable">
-      <thead><tr><th>اليوم</th><th>الدرس</th><th>الساعات</th></tr></thead>
+      <thead><tr><th data-i18n="thDay">اليوم</th><th data-i18n="thLesson">الدرس</th><th data-i18n="thHours">الساعات</th></tr></thead>
       <tbody></tbody>
     </table>
     <div class="actions">
-      <button id="print" class="ghost">اطبع الخطة</button>
-      <button id="again" class="ghost">ابدأ من جديد</button>
+      <button id="print" class="ghost" data-i18n="printBtn">اطبع الخطة</button>
+      <button id="again" class="ghost" data-i18n="againBtn">ابدأ من جديد</button>
     </div>
-    <div class="note">الخطة دي مساعدة للترتيب، مش وعد بدرجة. اللي بيفرق فعلًا إنك تذاكر كل يوم.</div>
+    <div class="note" data-i18n="planNote">الخطة دي مساعدة للترتيب، مش وعد بدرجة. اللي بيفرق فعلًا إنك تذاكر كل يوم.</div>
   </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <p>بوصلة المذاكرة — مشروع الطالب عمرو للبرنامج الرئاسي لتأهيل النشء للقيادة. الأداة مجانية، والكود مفتوح.</p>
-    <p class="small"><a href="collect.html">صفحة جمع الإجابات</a> · <a href="https://github.com/amrk2282010-lang/study-gps">الكود على GitHub</a></p>
+    <p data-i18n="footerText">بوصلة المذاكرة — مشروع الطالب عمرو للبرنامج الرئاسي لتأهيل النشء للقيادة. الأداة مجانية، والكود مفتوح.</p>
+    <p class="small"><a href="collect.html" data-i18n="collectLink">صفحة جمع الإجابات</a> · <a href="https://github.com/amrk2282010-lang/study-gps" data-i18n="codeLink">الكود على GitHub</a></p>
   </div>
 </footer>
 
+<script src="assets/i18n.js"></script>
 <script src="data/questions.js"></script>
 <script src="data/model.js"></script>
 <script src="assets/app.js"></script>
