@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوصلة الفهم — بتقيس فهمك مش إجابتك</title>
+<title>Study GPS</title>
 <meta name="description" content="أداة مجانية في المتصفح: تشرح الدرس بكلامك، والأداة تقيس تغطيتك للنقاط الأساسية، وتطلعلك الناقص بالاسم، وتبني خطة مراجعة على قد وقتك.">
 <meta name="theme-color" content="#0f3d3e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
@@ -56,6 +56,9 @@ a{color:var(--teal-dark)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.98rem;color:var(--teal-dark)}
 .brand .mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(150deg,var(--teal) 0%,var(--indigo) 100%);display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(15,107,98,.9)}
 .brand .mark svg{display:block}
+.brand-text{display:flex;flex-direction:column;line-height:1.3}
+.brand-name{font-weight:700}
+.brand-sub{font-size:.72rem;color:var(--ink-faint);font-weight:500}
 .lang-switch{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .lang-switch button{border:0;background:transparent;font:inherit;font-size:.82rem;padding:5px 13px;border-radius:999px;color:var(--ink-soft);cursor:pointer;transition:.18s}
 .lang-switch button.on{background:var(--teal-dark);color:#fff}
@@ -246,7 +249,7 @@ footer a{color:var(--teal-dark)}
         <span class="mark" aria-hidden="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" fill="#fff" stroke="none"/></svg>
         </span>
-        <span data-i18n="brand">بوصلة الفهم</span>
+        <span class="brand-text"><span class="brand-name" data-i18n="brand">Study GPS</span><span class="brand-sub">بوصلة المذاكرة</span></span>
       </div>
       <div class="lang-switch" role="group" aria-label="Language / اللغة">
         <button type="button" data-lang="ar" class="on">العربية</button>
@@ -372,8 +375,8 @@ footer a{color:var(--teal-dark)}
   </div>
 </footer>
 <script>
-/* بوصلة الفهم — بيانات الدروس التجريبية.
-   Understanding Compass — lesson key-point data (experimental sample content).
+/* Study GPS — بيانات الدروس التجريبية.
+   Study GPS — lesson key-point data (experimental sample content).
    كل نقطة: العنوان + وزن (2 أو 3) + مرادفات عربي/إنجليزي بقوة إشارة s + سؤال تختبر بيه نفسك. */
 
 (typeof window !== "undefined" ? window : globalThis).FAHM_DATA = {
@@ -2031,11 +2034,11 @@ footer a{color:var(--teal-dark)}
         {
           "id": "nahw",
           "ar": "النحو: الجملة الاسمية وكان وأخواتها",
-          "en": "Grammar: nominal sentences and kana and its sisters",
+          "en": "Arabic grammar: nominal sentences and kana and its sisters",
           "points": [
             {
               "ar": "المبتدأ والخبر",
-              "en": "The subject and the predicate",
+              "en": "The subject and the predicate (المبتدأ والخبر)",
               "w": 3,
               "askAr": "إيه المبتدأ والخبر؟ وإيه علامة رفعهما؟",
               "askEn": "What are the subject and the predicate, and what case do they take?",
@@ -2082,7 +2085,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "كان وأخواتها: ترفع الاسم وتنصب الخبر",
-              "en": "Kana and its sisters: they keep the subject nominative and put the predicate in the accusative",
+              "en": "Kana and its sisters: they keep the subject nominative and put the predicate in the accusative (كان وأخواتها: ترفع الاسم وتنصب الخبر)",
               "w": 3,
               "askAr": "إيه اللي بيعمله «كان» في الجملة الاسمية؟",
               "askEn": "What does \"kana\" do to a nominal sentence?",
@@ -2121,7 +2124,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "أخوات كان",
-              "en": "The sisters of kana",
+              "en": "The sisters of kana (أخوات كان)",
               "w": 2,
               "askAr": "اذكر تلات من أخوات كان.",
               "askEn": "Name three of kana's sisters.",
@@ -2180,7 +2183,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "خبر كان شبه الجملة",
-              "en": "The predicate as a phrase",
+              "en": "The predicate as a phrase (خبر كان شبه الجملة)",
               "w": 2,
               "askAr": "إمتى يكون خبر كان شبه جملة؟",
               "askEn": "When is the predicate a prepositional phrase or an adverb?",
@@ -2219,7 +2222,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "تقديم الخبر وتأخيره",
-              "en": "Putting the predicate first or last",
+              "en": "Putting the predicate first or last (تقديم الخبر وتأخيره)",
               "w": 2,
               "askAr": "إمتى بيتقدم الخبر على المبتدأ؟",
               "askEn": "When does the predicate come before the subject?",
@@ -2258,7 +2261,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "إعراب الجملة الاسمية كاملة",
-              "en": "Parsing a whole nominal sentence",
+              "en": "Parsing a whole nominal sentence (إعراب الجملة الاسمية كاملة)",
               "w": 2,
               "askAr": "أعرب: «كان الجو جميلًا».",
               "askEn": "Parse: \"kana al-jawwu jameelan\".",
@@ -2302,11 +2305,11 @@ footer a{color:var(--teal-dark)}
         {
           "id": "imagery",
           "ar": "البلاغة: الصورة الفنية بين التشبيه والاستعارة والكناية",
-          "en": "Rhetoric: imagery through simile, metaphor and metonymy",
+          "en": "Arabic rhetoric: imagery through simile, metaphor and metonymy",
           "points": [
             {
               "ar": "التشبيه وأركانه",
-              "en": "The simile and its parts",
+              "en": "The simile and its parts (التشبيه وأركانه)",
               "w": 3,
               "askAr": "اذكر أركان التشبيه الأربعة بمثال.",
               "askEn": "Name the four parts of a simile with an example.",
@@ -2349,7 +2352,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "التشبيه البليغ",
-              "en": "The eloquent simile",
+              "en": "The eloquent simile (التشبيه البليغ)",
               "w": 2,
               "askAr": "إيه اللي بيتحذف في التشبيه البليغ؟",
               "askEn": "What is dropped in an eloquent simile?",
@@ -2388,7 +2391,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "الاستعارة التصريحية",
-              "en": "The declarative metaphor",
+              "en": "The declarative metaphor (الاستعارة التصريحية)",
               "w": 3,
               "askAr": "إزاي تعرف الاستعارة التصريحية؟",
               "askEn": "How do you recognise a declarative metaphor?",
@@ -2427,7 +2430,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "الاستعارة المكنية",
-              "en": "The implied metaphor",
+              "en": "The implied metaphor (الاستعارة المكنية)",
               "w": 3,
               "askAr": "إيه اللي بيتحذف في الاستعارة المكنية؟",
               "askEn": "What gets dropped in an implied metaphor?",
@@ -2466,7 +2469,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "الكناية",
-              "en": "Metonymy",
+              "en": "Metonymy (الكناية)",
               "w": 3,
               "askAr": "إيه الفرق بين الكناية والاستعارة؟",
               "askEn": "What is the difference between metonymy and metaphor?",
@@ -2513,7 +2516,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "أثر الصورة في المعنى",
-              "en": "What the image adds to the meaning",
+              "en": "What the image adds to the meaning (أثر الصورة في المعنى)",
               "w": 2,
               "askAr": "إيه اللي بتضيفه الصورة الفنية للمعنى؟",
               "askEn": "What does imagery add to the meaning?",
@@ -2557,11 +2560,11 @@ footer a{color:var(--teal-dark)}
         {
           "id": "texts",
           "ar": "النصوص: القراءة والتحليل",
-          "en": "Texts: reading and analysis",
+          "en": "Arabic texts: reading and analysis",
           "points": [
             {
               "ar": "الفكرة الرئيسة",
-              "en": "The main idea",
+              "en": "The main idea (الفكرة الرئيسة)",
               "w": 3,
               "askAr": "إزاي تلاقي الفكرة الرئيسة في نص؟",
               "askEn": "How do you find the main idea of a text?",
@@ -2600,7 +2603,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "الأفكار الفرعية وتفصيلها",
-              "en": "Supporting ideas and details",
+              "en": "Supporting ideas and details (الأفكار الفرعية وتفصيلها)",
               "w": 2,
               "askAr": "إيه علاقة الأفكار الفرعية بالفكرة الرئيسة؟",
               "askEn": "How do supporting ideas relate to the main idea?",
@@ -2643,7 +2646,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "الحجة والدليل",
-              "en": "Argument and evidence",
+              "en": "Argument and evidence (الحجة والدليل)",
               "w": 3,
               "askAr": "إيه الفرق بين رأي الكاتب ودليل يقنع؟",
               "askEn": "What is the difference between the writer's claim and real evidence?",
@@ -2690,7 +2693,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "أسلوب الكاتب: خبري وإنشائي",
-              "en": "The writer's style: declarative and rhetorical",
+              "en": "The writer's style: declarative and rhetorical (أسلوب الكاتب: خبري وإنشائي)",
               "w": 2,
               "askAr": "إيه الفرق بين الأسلوب الخبري والإنشائي؟",
               "askEn": "What is the difference between a declarative and a rhetorical style?",
@@ -2729,7 +2732,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "النقد والتقييم",
-              "en": "Critique and evaluation",
+              "en": "Critique and evaluation (النقد والتقييم)",
               "w": 2,
               "askAr": "إزاي تحكم على نص: إيه اللي يخليه مقنع؟",
               "askEn": "How do you judge a text: what makes it convincing?",
@@ -2772,7 +2775,7 @@ footer a{color:var(--teal-dark)}
             },
             {
               "ar": "تلخيص النص",
-              "en": "Summarising a text",
+              "en": "Summarising a text (تلخيص النص)",
               "w": 2,
               "askAr": "إزاي تلخص نص في خمس جمل؟",
               "askEn": "How do you summarise a text in five sentences?",
@@ -2817,7 +2820,6 @@ footer a{color:var(--teal-dark)}
     }
   ]
 };
-
 if (typeof module !== "undefined" && module.exports) { module.exports = (typeof window !== "undefined" ? window : globalThis).FAHM_DATA; }
 
 </script>
@@ -2834,7 +2836,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = (typeof 
   /* ------------------------------------------------------------------ */
   var T = {
     ar: {
-      brand: 'بوصلة الفهم',
+      brand: 'Study GPS',
       h1: 'بتقيس فهمك، مش إجابتك',
       lead: 'اختار درس، واشرحه بكلامك انت. الأداة تقارن شرحك بالنقاط الأساسية للدرس، تقولك نسبة تغطيتك، وتطلعلك النقاط الناقصة بالاسم، وتبني عليها خطة مراجعة على قد الساعات اللي عندك في الأسبوع.',
       fact1: 'من غير تسجيل ولا مفتاح API',
@@ -2874,7 +2876,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = (typeof 
       exportBtn: 'صدّر الخطة كملف نصي',
       againBtn: 'درس تاني',
       planNote: 'الخطة اقتراح للترتيب، مش وعد بدرجة. اللي بيفرق فعلًا إنك تشرح الدرس بصوت عالي كل يوم.',
-      footerText: 'بوصلة الفهم — مشروع الطالب عمرو للبرنامج الرئاسي لتأهيل النشء للقيادة. أداة مجانية، والكود مفتوح.',
+      footerText: 'Study GPS — مشروع الطالب عمرو للبرنامج الرئاسي لتأهيل النشء للقيادة. أداة مجانية، والكود مفتوح.',
       linkHome: 'بوصلة المذاكرة',
       linkCode: 'الكود على GitHub',
       words: '{n} كلمة',
@@ -2925,7 +2927,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = (typeof 
       expFile: 'bousolat-alfahm-plan.txt'
     },
     en: {
-      brand: 'Understanding Compass',
+      brand: 'Study GPS',
       h1: 'It measures your understanding, not your answer',
       lead: 'Pick a lesson and explain it in your own words. The tool compares your explanation with the lesson key points, shows your coverage, names the gaps, and builds a review plan that fits the hours you have this week.',
       fact1: 'No sign-up, no API key',
@@ -2965,7 +2967,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = (typeof 
       exportBtn: 'Export the plan as a text file',
       againBtn: 'Another lesson',
       planNote: 'The plan is a suggestion for ordering, not a promise of a grade. What moves the needle is explaining the lesson out loud every day.',
-      footerText: 'Understanding Compass — Amr\'s project for the Presidential Program for Qualifying Youth for Leadership. Free tool, open code.',
+      footerText: 'Study GPS — Amr\'s project for the Presidential Program for Qualifying Youth for Leadership. Free tool, open code.',
       linkHome: 'Study Compass',
       linkCode: 'Code on GitHub',
       words: '{n} words',
@@ -3619,7 +3621,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = (typeof 
     document.querySelectorAll('.lang-switch button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-lang') === lang);
     });
-    document.title = lang === 'ar' ? 'بوصلة الفهم — بتقيس فهمك مش إجابتك' : 'Understanding Compass — it measures your understanding';
+    document.title = 'Study GPS';
     renderSubjects();
     renderLessons();
     updateWords();
@@ -3716,4 +3718,4 @@ if (typeof module !== "undefined" && module.exports) { module.exports = (typeof 
 
 </script>
 </body>
-    </html>
+</html>
