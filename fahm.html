@@ -377,387 +377,831 @@ footer a{color:var(--teal-dark)}
    كل نقطة: العنوان + وزن (2 أو 3) + مرادفات عربي/إنجليزي بقوة إشارة s + سؤال تختبر بيه نفسك. */
 
 (typeof window !== "undefined" ? window : globalThis).FAHM_DATA = {
-  version: "0.2.0",
-  note: "sample",
-  subjects: [
+  "version": "0.3.0",
+  "note": "sample",
+  "subjects": [
     {
-      id: "biology",
-      ar: "بيولوجي",
-      en: "Biology",
-      icon: "cell",
-      lessons: [
+      "id": "biology",
+      "ar": "بيولوجي",
+      "en": "Biology",
+      "icon": "cell",
+      "lessons": [
         {
-          id: "cell",
-          ar: "الخلية وتركيبها",
-          en: "The cell and its structure",
-          points: [
+          "id": "cell",
+          "ar": "الخلية وتركيبها",
+          "en": "The cell and its structure",
+          "points": [
             {
-              ar: "الخلية وحدة بناء الكائن الحي",
-              en: "The cell is the unit of life",
-              w: 2,
-              askAr: "ليه بنقول إن الخلية هي وحدة بناء الكائن الحي؟",
-              askEn: "Why is the cell called the basic unit of life?",
-              terms: [
-                { t: "وحدة بناء", s: 1 },
-                { t: "نظرية الخلية", s: 0.95 },
-                { t: "أصغر وحدة", s: 0.9 }
+              "ar": "الخلية وحدة بناء الكائن الحي",
+              "en": "The cell is the unit of life",
+              "w": 2,
+              "askAr": "ليه بنقول إن الخلية هي وحدة بناء الكائن الحي؟",
+              "askEn": "Why is the cell called the basic unit of life?",
+              "terms": [
+                {
+                  "t": "وحدة بناء",
+                  "s": 1
+                },
+                {
+                  "t": "نظرية الخلية",
+                  "s": 0.95
+                },
+                {
+                  "t": "أصغر وحدة",
+                  "s": 0.9
+                }
               ],
-              termsEn: [
-                { t: "basic unit", s: 1 },
-                { t: "cell theory", s: 0.95 },
-                { t: "smallest unit", s: 0.9 }
+              "termsEn": [
+                {
+                  "t": "basic unit",
+                  "s": 1
+                },
+                {
+                  "t": "cell theory",
+                  "s": 0.95
+                },
+                {
+                  "t": "smallest unit",
+                  "s": 0.9
+                }
               ]
             },
             {
-              ar: "الغشاء البلازمي والنفاذية الاختيارية",
-              en: "Plasma membrane and selective permeability",
-              w: 3,
-              askAr: "إزاي الغشاء البلازمي بيسمح بحاجات ويمنع حاجات؟",
-              askEn: "How does the membrane allow some substances through and block others?",
-              terms: [
-                { t: "الغشاء البلازمي", s: 1 },
-                { t: "نفاذية اختيارية", s: 1 },
-                { t: "الانتشار", s: 0.8 },
-                { t: "الخاصية الأسموزية", s: 0.85 },
-                { t: "نقل نشط", s: 0.9 }
+              "ar": "الغشاء البلازمي والنفاذية الاختيارية",
+              "en": "Plasma membrane and selective permeability",
+              "w": 3,
+              "askAr": "إزاي الغشاء البلازمي بيسمح بحاجات ويمنع حاجات؟",
+              "askEn": "How does the membrane allow some substances through and block others?",
+              "terms": [
+                {
+                  "t": "الغشاء البلازمي",
+                  "s": 1
+                },
+                {
+                  "t": "نفاذية اختيارية",
+                  "s": 1
+                },
+                {
+                  "t": "الانتشار",
+                  "s": 0.8
+                },
+                {
+                  "t": "الخاصية الأسموزية",
+                  "s": 0.85
+                },
+                {
+                  "t": "نقل نشط",
+                  "s": 0.9
+                }
               ],
-              termsEn: [
-                { t: "plasma membrane", s: 1 },
-                { t: "selectively permeable", s: 1 },
-                { t: "diffusion", s: 0.8 },
-                { t: "osmosis", s: 0.85 },
-                { t: "active transport", s: 0.9 }
+              "termsEn": [
+                {
+                  "t": "plasma membrane",
+                  "s": 1
+                },
+                {
+                  "t": "selectively permeable",
+                  "s": 1
+                },
+                {
+                  "t": "diffusion",
+                  "s": 0.8
+                },
+                {
+                  "t": "osmosis",
+                  "s": 0.85
+                },
+                {
+                  "t": "active transport",
+                  "s": 0.9
+                }
               ]
             },
             {
-              ar: "النواة والكروموسومات",
-              en: "Nucleus and chromosomes",
-              w: 3,
-              askAr: "إيه اللي جوه النواة ووظيفته؟",
-              askEn: "What is inside the nucleus and what does it do?",
-              terms: [
-                { t: "النواة", s: 0.85 },
-                { t: "الكروموسومات", s: 0.95 },
-                { t: "الحمض النووي", s: 0.9 },
-                { t: "المادة الوراثية", s: 0.95 },
-                { t: "dna", s: 0.85 }
+              "ar": "النواة والكروموسومات",
+              "en": "Nucleus and chromosomes",
+              "w": 3,
+              "askAr": "إيه اللي جوه النواة ووظيفته؟",
+              "askEn": "What is inside the nucleus and what does it do?",
+              "terms": [
+                {
+                  "t": "النواة",
+                  "s": 0.85
+                },
+                {
+                  "t": "الكروموسومات",
+                  "s": 0.95
+                },
+                {
+                  "t": "الحمض النووي",
+                  "s": 0.9
+                },
+                {
+                  "t": "المادة الوراثية",
+                  "s": 0.95
+                },
+                {
+                  "t": "dna",
+                  "s": 0.85
+                }
               ],
-              termsEn: [
-                { t: "nucleus", s: 0.85 },
-                { t: "chromosomes", s: 0.95 },
-                { t: "dna", s: 0.9 },
-                { t: "genetic material", s: 0.95 }
+              "termsEn": [
+                {
+                  "t": "nucleus",
+                  "s": 0.85
+                },
+                {
+                  "t": "chromosomes",
+                  "s": 0.95
+                },
+                {
+                  "t": "dna",
+                  "s": 0.9
+                },
+                {
+                  "t": "genetic material",
+                  "s": 0.95
+                }
               ]
             },
             {
-              ar: "الميتوكوندريا وتوليد الطاقة",
-              en: "Mitochondria and energy release",
-              w: 3,
-              askAr: "إيه اللي بيحصل في الميتوكوندريا بالظبط؟",
-              askEn: "What exactly happens inside the mitochondria?",
-              terms: [
-                { t: "الميتوكوندريا", s: 1 },
-                { t: "التنفس الخلوي", s: 0.95 },
-                { t: "atp", s: 0.9 },
-                { t: "بيت الطاقة", s: 0.85 },
-                { t: "أكسدة الجلوكوز", s: 0.9 }
+              "ar": "الميتوكوندريا وتوليد الطاقة",
+              "en": "Mitochondria and energy release",
+              "w": 3,
+              "askAr": "إيه اللي بيحصل في الميتوكوندريا بالظبط؟",
+              "askEn": "What exactly happens inside the mitochondria?",
+              "terms": [
+                {
+                  "t": "الميتوكوندريا",
+                  "s": 1
+                },
+                {
+                  "t": "التنفس الخلوي",
+                  "s": 0.95
+                },
+                {
+                  "t": "atp",
+                  "s": 0.9
+                },
+                {
+                  "t": "بيت الطاقة",
+                  "s": 0.85
+                },
+                {
+                  "t": "أكسدة الجلوكوز",
+                  "s": 0.9
+                }
               ],
-              termsEn: [
-                { t: "mitochondria", s: 1 },
-                { t: "cellular respiration", s: 0.95 },
-                { t: "atp", s: 0.9 },
-                { t: "powerhouse", s: 0.85 }
+              "termsEn": [
+                {
+                  "t": "mitochondria",
+                  "s": 1
+                },
+                {
+                  "t": "cellular respiration",
+                  "s": 0.95
+                },
+                {
+                  "t": "atp",
+                  "s": 0.9
+                },
+                {
+                  "t": "powerhouse",
+                  "s": 0.85
+                }
               ]
             },
             {
-              ar: "البلاستيدات الخضراء والبناء الضوئي",
-              en: "Chloroplasts and photosynthesis",
-              w: 3,
-              askAr: "إيه اللي محتاجه النبات عشان يعمل غذاءه؟",
-              askEn: "What does a plant need to make its food?",
-              terms: [
-                { t: "البلاستيدات الخضراء", s: 1 },
-                { t: "الكلوروفيل", s: 0.95 },
-                { t: "اليخضور", s: 0.9 },
-                { t: "البناء الضوئي", s: 1 },
-                { t: "ضوء الشمس", s: 0.75 },
-                { t: "ثاني أكسيد الكربون", s: 0.8 }
+              "ar": "البلاستيدات الخضراء والبناء الضوئي",
+              "en": "Chloroplasts and photosynthesis",
+              "w": 3,
+              "askAr": "إيه اللي محتاجه النبات عشان يعمل غذاءه؟",
+              "askEn": "What does a plant need to make its food?",
+              "terms": [
+                {
+                  "t": "البلاستيدات الخضراء",
+                  "s": 1
+                },
+                {
+                  "t": "الكلوروفيل",
+                  "s": 0.95
+                },
+                {
+                  "t": "اليخضور",
+                  "s": 0.9
+                },
+                {
+                  "t": "البناء الضوئي",
+                  "s": 1
+                },
+                {
+                  "t": "ضوء الشمس",
+                  "s": 0.75
+                },
+                {
+                  "t": "ثاني أكسيد الكربون",
+                  "s": 0.8
+                }
               ],
-              termsEn: [
-                { t: "chloroplast", s: 1 },
-                { t: "chlorophyll", s: 0.95 },
-                { t: "photosynthesis", s: 1 },
-                { t: "sunlight", s: 0.75 }
+              "termsEn": [
+                {
+                  "t": "chloroplast",
+                  "s": 1
+                },
+                {
+                  "t": "chlorophyll",
+                  "s": 0.95
+                },
+                {
+                  "t": "photosynthesis",
+                  "s": 1
+                },
+                {
+                  "t": "sunlight",
+                  "s": 0.75
+                }
               ]
             },
             {
-              ar: "الفرق بين الخلية النباتية والحيوانية",
-              en: "Plant vs. animal cells",
-              w: 3,
-              askAr: "إيه الحاجات اللي موجودة في الخلية النباتية ومش موجودة في الحيوانية؟",
-              askEn: "What do plant cells have that animal cells do not?",
-              terms: [
-                { t: "الجدار الخلوي", s: 1 },
-                { t: "الفجوة العصارية", s: 0.9 },
-                { t: "السيتوبلازم", s: 0.7 },
-                { t: "الخلية النباتية والحيوانية", s: 1 },
-                { t: "السنتروسوم", s: 0.8 }
+              "ar": "الفرق بين الخلية النباتية والحيوانية",
+              "en": "Plant vs. animal cells",
+              "w": 3,
+              "askAr": "إيه الحاجات اللي موجودة في الخلية النباتية ومش موجودة في الحيوانية؟",
+              "askEn": "What do plant cells have that animal cells do not?",
+              "terms": [
+                {
+                  "t": "الجدار الخلوي",
+                  "s": 1
+                },
+                {
+                  "t": "الفجوة العصارية",
+                  "s": 0.9
+                },
+                {
+                  "t": "السيتوبلازم",
+                  "s": 0.7
+                },
+                {
+                  "t": "الخلية النباتية والحيوانية",
+                  "s": 1
+                },
+                {
+                  "t": "السنتروسوم",
+                  "s": 0.8
+                }
               ],
-              termsEn: [
-                { t: "cell wall", s: 1 },
-                { t: "vacuole", s: 0.9 },
-                { t: "plant and animal cells", s: 1 },
-                { t: "centriole", s: 0.8 }
+              "termsEn": [
+                {
+                  "t": "cell wall",
+                  "s": 1
+                },
+                {
+                  "t": "vacuole",
+                  "s": 0.9
+                },
+                {
+                  "t": "plant and animal cells",
+                  "s": 1
+                },
+                {
+                  "t": "centriole",
+                  "s": 0.8
+                }
               ]
             }
           ],
-          sampleAr: "الخلية هي وحدة بناء الكائن الحي. وفيها نواة فيها المادة الوراثية والكروموسومات، وغشاء بلازمي بيفصلها عن الوسط. والميتوكوندريا فيها بيحصل التنفس الخلوي وبطلّع طاقة.",
-          sampleEn: "The cell is the basic unit of life. It has a nucleus with the genetic material and chromosomes, and a plasma membrane. Mitochondria carry out cellular respiration and release energy."
+          "sampleAr": "الخلية هي وحدة بناء الكائن الحي. وفيها نواة فيها المادة الوراثية والكروموسومات، وغشاء بلازمي بيفصلها عن الوسط. والميتوكوندريا فيها بيحصل التنفس الخلوي وبطلّع طاقة.",
+          "sampleEn": "The cell is the basic unit of life. It has a nucleus with the genetic material and chromosomes, and a plasma membrane. Mitochondria carry out cellular respiration and release energy."
         },
         {
-          id: "division",
-          ar: "الانقسام الخلوي",
-          en: "Cell division",
-          points: [
+          "id": "division",
+          "ar": "الانقسام الخلوي",
+          "en": "Cell division",
+          "points": [
             {
-              ar: "أهمية الانقسام",
-              en: "Why cells divide",
-              w: 2,
-              askAr: "ليه الخلية محتاجة تنقسم؟",
-              askEn: "Why does a cell need to divide?",
-              terms: [
-                { t: "النمو", s: 0.8 },
-                { t: "تعويض الخلايا", s: 0.95 },
-                { t: "تجديد الأنسجة", s: 0.9 },
-                { t: "تكاثر", s: 0.8 }
+              "ar": "أهمية الانقسام",
+              "en": "Why cells divide",
+              "w": 2,
+              "askAr": "ليه الخلية محتاجة تنقسم؟",
+              "askEn": "Why does a cell need to divide?",
+              "terms": [
+                {
+                  "t": "النمو",
+                  "s": 0.8
+                },
+                {
+                  "t": "تعويض الخلايا",
+                  "s": 0.95
+                },
+                {
+                  "t": "تجديد الأنسجة",
+                  "s": 0.9
+                },
+                {
+                  "t": "تكاثر",
+                  "s": 0.8
+                }
               ],
-              termsEn: [
-                { t: "growth", s: 0.8 },
-                { t: "replace damaged cells", s: 0.95 },
-                { t: "repair", s: 0.85 },
-                { t: "reproduction", s: 0.8 }
+              "termsEn": [
+                {
+                  "t": "growth",
+                  "s": 0.8
+                },
+                {
+                  "t": "replace damaged cells",
+                  "s": 0.95
+                },
+                {
+                  "t": "repair",
+                  "s": 0.85
+                },
+                {
+                  "t": "reproduction",
+                  "s": 0.8
+                }
               ]
             },
             {
-              ar: "الانقسام الميتوزي ومراحله",
-              en: "Mitosis and its stages",
-              w: 3,
-              askAr: "عدّ مراحل الميتوزي بالترتيب.",
-              askEn: "List the stages of mitosis in order.",
-              terms: [
-                { t: "الميتوزي", s: 1 },
-                { t: "الانقسام المتساوي", s: 1 },
-                { t: "الطور التمهيدي", s: 0.9 },
-                { t: "الطور الاستوائي", s: 0.85 },
-                { t: "الطور الانفصالي", s: 0.85 },
-                { t: "الطور النهائي", s: 0.85 }
+              "ar": "الانقسام الميتوزي ومراحله",
+              "en": "Mitosis and its stages",
+              "w": 3,
+              "askAr": "عدّ مراحل الميتوزي بالترتيب.",
+              "askEn": "List the stages of mitosis in order.",
+              "terms": [
+                {
+                  "t": "الميتوزي",
+                  "s": 1
+                },
+                {
+                  "t": "الانقسام المتساوي",
+                  "s": 1
+                },
+                {
+                  "t": "الطور التمهيدي",
+                  "s": 0.9
+                },
+                {
+                  "t": "الطور الاستوائي",
+                  "s": 0.85
+                },
+                {
+                  "t": "الطور الانفصالي",
+                  "s": 0.85
+                },
+                {
+                  "t": "الطور النهائي",
+                  "s": 0.85
+                }
               ],
-              termsEn: [
-                { t: "mitosis", s: 1 },
-                { t: "prophase", s: 0.9 },
-                { t: "metaphase", s: 0.85 },
-                { t: "anaphase", s: 0.85 },
-                { t: "telophase", s: 0.85 }
+              "termsEn": [
+                {
+                  "t": "mitosis",
+                  "s": 1
+                },
+                {
+                  "t": "prophase",
+                  "s": 0.9
+                },
+                {
+                  "t": "metaphase",
+                  "s": 0.85
+                },
+                {
+                  "t": "anaphase",
+                  "s": 0.85
+                },
+                {
+                  "t": "telophase",
+                  "s": 0.85
+                }
               ]
             },
             {
-              ar: "الانقسام الميوزي وتكوين الأمشاج",
-              en: "Meiosis and gamete formation",
-              w: 3,
-              askAr: "كام كروموسوم في الخلية الناتجة من الميوزي؟",
-              askEn: "How many chromosomes end up in each meiosis product?",
-              terms: [
-                { t: "الميوزي", s: 1 },
-                { t: "الانقسام الاختزالي", s: 1 },
-                { t: "الأمشاج", s: 0.9 },
-                { t: "نصف عدد الكروموسومات", s: 1 },
-                { t: "أربع خلايا", s: 0.85 }
+              "ar": "الانقسام الميوزي وتكوين الأمشاج",
+              "en": "Meiosis and gamete formation",
+              "w": 3,
+              "askAr": "كام كروموسوم في الخلية الناتجة من الميوزي؟",
+              "askEn": "How many chromosomes end up in each meiosis product?",
+              "terms": [
+                {
+                  "t": "الميوزي",
+                  "s": 1
+                },
+                {
+                  "t": "الانقسام الاختزالي",
+                  "s": 1
+                },
+                {
+                  "t": "الأمشاج",
+                  "s": 0.9
+                },
+                {
+                  "t": "نصف عدد الكروموسومات",
+                  "s": 1
+                },
+                {
+                  "t": "أربع خلايا",
+                  "s": 0.85
+                }
               ],
-              termsEn: [
-                { t: "meiosis", s: 1 },
-                { t: "gametes", s: 0.9 },
-                { t: "half the chromosomes", s: 1 },
-                { t: "four cells", s: 0.85 }
+              "termsEn": [
+                {
+                  "t": "meiosis",
+                  "s": 1
+                },
+                {
+                  "t": "gametes",
+                  "s": 0.9
+                },
+                {
+                  "t": "half the chromosomes",
+                  "s": 1
+                },
+                {
+                  "t": "four cells",
+                  "s": 0.85
+                }
               ]
             },
             {
-              ar: "الفرق بين الميتوزي والميوزي",
-              en: "Mitosis vs. meiosis",
-              w: 3,
-              askAr: "قارن بين الانقسام المتساوي والاختزالي في عدد الخلايا الناتجة.",
-              askEn: "Compare mitosis and meiosis by the number of cells produced.",
-              terms: [
-                { t: "خليتين", s: 0.85 },
-                { t: "أربع خلايا", s: 0.9 },
-                { t: "الخلايا الجسدية", s: 0.9 },
-                { t: "الخلايا التناسلية", s: 0.9 },
-                { t: "الفرق بين الميتوزي والميوزي", s: 1 }
+              "ar": "الفرق بين الميتوزي والميوزي",
+              "en": "Mitosis vs. meiosis",
+              "w": 3,
+              "askAr": "قارن بين الانقسام المتساوي والاختزالي في عدد الخلايا الناتجة.",
+              "askEn": "Compare mitosis and meiosis by the number of cells produced.",
+              "terms": [
+                {
+                  "t": "خليتين",
+                  "s": 0.85
+                },
+                {
+                  "t": "أربع خلايا",
+                  "s": 0.9
+                },
+                {
+                  "t": "الخلايا الجسدية",
+                  "s": 0.9
+                },
+                {
+                  "t": "الخلايا التناسلية",
+                  "s": 0.9
+                },
+                {
+                  "t": "الفرق بين الميتوزي والميوزي",
+                  "s": 1
+                }
               ],
-              termsEn: [
-                { t: "two cells", s: 0.85 },
-                { t: "four cells", s: 0.9 },
-                { t: "body cells", s: 0.9 },
-                { t: "sex cells", s: 0.9 }
+              "termsEn": [
+                {
+                  "t": "two cells",
+                  "s": 0.85
+                },
+                {
+                  "t": "four cells",
+                  "s": 0.9
+                },
+                {
+                  "t": "body cells",
+                  "s": 0.9
+                },
+                {
+                  "t": "sex cells",
+                  "s": 0.9
+                }
               ]
             },
             {
-              ar: "الكروموسومات المتماثلة والعبور",
-              en: "Homologous chromosomes and crossing over",
-              w: 2,
-              askAr: "إيه فايدة العبور في التنوع الوراثي؟",
-              askEn: "How does crossing over create genetic variation?",
-              terms: [
-                { t: "الكروموسومات المتماثلة", s: 1 },
-                { t: "العبور", s: 0.95 },
-                { t: "تبادل الأجزاء", s: 0.9 },
-                { t: "تنوع وراثي", s: 0.9 }
+              "ar": "الكروموسومات المتماثلة والعبور",
+              "en": "Homologous chromosomes and crossing over",
+              "w": 2,
+              "askAr": "إيه فايدة العبور في التنوع الوراثي؟",
+              "askEn": "How does crossing over create genetic variation?",
+              "terms": [
+                {
+                  "t": "الكروموسومات المتماثلة",
+                  "s": 1
+                },
+                {
+                  "t": "العبور",
+                  "s": 0.95
+                },
+                {
+                  "t": "تبادل الأجزاء",
+                  "s": 0.9
+                },
+                {
+                  "t": "تنوع وراثي",
+                  "s": 0.9
+                }
               ],
-              termsEn: [
-                { t: "homologous chromosomes", s: 1 },
-                { t: "crossing over", s: 0.95 },
-                { t: "genetic variation", s: 0.9 }
+              "termsEn": [
+                {
+                  "t": "homologous chromosomes",
+                  "s": 1
+                },
+                {
+                  "t": "crossing over",
+                  "s": 0.95
+                },
+                {
+                  "t": "genetic variation",
+                  "s": 0.9
+                }
               ]
             },
             {
-              ar: "دورة الخلية والطور البيني",
-              en: "The cell cycle and interphase",
-              w: 2,
-              askAr: "إيه اللي بيحصل في الطور البيني قبل الانقسام؟",
-              askEn: "What happens in interphase before division?",
-              terms: [
-                { t: "دورة الخلية", s: 1 },
-                { t: "الطور البيني", s: 1 },
-                { t: "interphase", s: 0.85 },
-                { t: "مضاعفة الحمض النووي", s: 0.95 }
+              "ar": "دورة الخلية والطور البيني",
+              "en": "The cell cycle and interphase",
+              "w": 2,
+              "askAr": "إيه اللي بيحصل في الطور البيني قبل الانقسام؟",
+              "askEn": "What happens in interphase before division?",
+              "terms": [
+                {
+                  "t": "دورة الخلية",
+                  "s": 1
+                },
+                {
+                  "t": "الطور البيني",
+                  "s": 1
+                },
+                {
+                  "t": "interphase",
+                  "s": 0.85
+                },
+                {
+                  "t": "مضاعفة الحمض النووي",
+                  "s": 0.95
+                }
               ],
-              termsEn: [
-                { t: "cell cycle", s: 1 },
-                { t: "interphase", s: 1 },
-                { t: "dna replication", s: 0.95 }
+              "termsEn": [
+                {
+                  "t": "cell cycle",
+                  "s": 1
+                },
+                {
+                  "t": "interphase",
+                  "s": 1
+                },
+                {
+                  "t": "dna replication",
+                  "s": 0.95
+                }
               ]
             }
           ],
-          sampleAr: "الانقسام الخلوي مهم للنمو وتعويض الخلايا التالفة. والميتوزي بيدي خليتين بنفس عدد الكروموسومات وبحصل في الخلايا الجسدية. والميوزي بيدي أربع خلايا بنصف عدد الكروموسومات.",
-          sampleEn: "Cell division matters for growth and replacing damaged cells. Mitosis gives two cells with the same chromosome number in body cells. Meiosis gives four cells with half the chromosome number."
+          "sampleAr": "الانقسام الخلوي مهم للنمو وتعويض الخلايا التالفة. والميتوزي بيدي خليتين بنفس عدد الكروموسومات وبحصل في الخلايا الجسدية. والميوزي بيدي أربع خلايا بنصف عدد الكروموسومات.",
+          "sampleEn": "Cell division matters for growth and replacing damaged cells. Mitosis gives two cells with the same chromosome number in body cells. Meiosis gives four cells with half the chromosome number."
         },
         {
-          id: "genetics",
-          ar: "الوراثة المندلية",
-          en: "Mendelian genetics",
-          points: [
+          "id": "genetics",
+          "ar": "الوراثة المندلية",
+          "en": "Mendelian genetics",
+          "points": [
             {
-              ar: "مندل وتجاربه على البازلاء",
-              en: "Mendel and his pea experiments",
-              w: 2,
-              askAr: "ليه مندل اختار نبات البازلاء؟",
-              askEn: "Why did Mendel choose pea plants?",
-              terms: [
-                { t: "مندل", s: 0.9 },
-                { t: "البازلاء", s: 0.9 },
-                { t: "تجارب التهجين", s: 0.9 },
-                { t: "صفات متضادة", s: 0.85 }
+              "ar": "مندل وتجاربه على البازلاء",
+              "en": "Mendel and his pea experiments",
+              "w": 2,
+              "askAr": "ليه مندل اختار نبات البازلاء؟",
+              "askEn": "Why did Mendel choose pea plants?",
+              "terms": [
+                {
+                  "t": "مندل",
+                  "s": 0.9
+                },
+                {
+                  "t": "البازلاء",
+                  "s": 0.9
+                },
+                {
+                  "t": "تجارب التهجين",
+                  "s": 0.9
+                },
+                {
+                  "t": "صفات متضادة",
+                  "s": 0.85
+                }
               ],
-              termsEn: [
-                { t: "mendel", s: 0.9 },
-                { t: "pea plants", s: 0.9 },
-                { t: "cross", s: 0.75 }
+              "termsEn": [
+                {
+                  "t": "mendel",
+                  "s": 0.9
+                },
+                {
+                  "t": "pea plants",
+                  "s": 0.9
+                },
+                {
+                  "t": "cross",
+                  "s": 0.75
+                }
               ]
             },
             {
-              ar: "الجين والأليل",
-              en: "Gene and allele",
-              w: 3,
-              askAr: "إيه الفرق بين الجين والأليل؟",
-              askEn: "What is the difference between a gene and an allele?",
-              terms: [
-                { t: "الجين", s: 0.85 },
-                { t: "الأليل", s: 1 },
-                { t: "الصفة الوراثية", s: 0.85 },
-                { t: "شكلين للجين", s: 0.9 }
+              "ar": "الجين والأليل",
+              "en": "Gene and allele",
+              "w": 3,
+              "askAr": "إيه الفرق بين الجين والأليل؟",
+              "askEn": "What is the difference between a gene and an allele?",
+              "terms": [
+                {
+                  "t": "الجين",
+                  "s": 0.85
+                },
+                {
+                  "t": "الأليل",
+                  "s": 1
+                },
+                {
+                  "t": "الصفة الوراثية",
+                  "s": 0.85
+                },
+                {
+                  "t": "شكلين للجين",
+                  "s": 0.9
+                }
               ],
-              termsEn: [
-                { t: "gene", s: 0.85 },
-                { t: "allele", s: 1 },
-                { t: "trait", s: 0.8 }
+              "termsEn": [
+                {
+                  "t": "gene",
+                  "s": 0.85
+                },
+                {
+                  "t": "allele",
+                  "s": 1
+                },
+                {
+                  "t": "trait",
+                  "s": 0.8
+                }
               ]
             },
             {
-              ar: "السائد والمتنحي",
-              en: "Dominant and recessive",
-              w: 3,
-              askAr: "ليه الصفة المتنحية بتظهر لو الأليلين متنحيين بس؟",
-              askEn: "Why does a recessive trait appear only when both alleles are recessive?",
-              terms: [
-                { t: "السائد", s: 0.9 },
-                { t: "المتنحي", s: 0.9 },
-                { t: "سيادة تامة", s: 0.85 },
-                { t: "بيغطي", s: 0.75 }
+              "ar": "السائد والمتنحي",
+              "en": "Dominant and recessive",
+              "w": 3,
+              "askAr": "ليه الصفة المتنحية بتظهر لو الأليلين متنحيين بس؟",
+              "askEn": "Why does a recessive trait appear only when both alleles are recessive?",
+              "terms": [
+                {
+                  "t": "السائد",
+                  "s": 0.9
+                },
+                {
+                  "t": "المتنحي",
+                  "s": 0.9
+                },
+                {
+                  "t": "سيادة تامة",
+                  "s": 0.85
+                },
+                {
+                  "t": "بيغطي",
+                  "s": 0.75
+                }
               ],
-              termsEn: [
-                { t: "dominant", s: 0.9 },
-                { t: "recessive", s: 0.9 },
-                { t: "masks", s: 0.8 }
+              "termsEn": [
+                {
+                  "t": "dominant",
+                  "s": 0.9
+                },
+                {
+                  "t": "recessive",
+                  "s": 0.9
+                },
+                {
+                  "t": "masks",
+                  "s": 0.8
+                }
               ]
             },
             {
-              ar: "الطرز الجينية والمظهرية",
-              en: "Genotype and phenotype",
-              w: 3,
-              askAr: "إيه الفرق بين الطراز الجيني والطراز المظهري؟",
-              askEn: "What is the difference between genotype and phenotype?",
-              terms: [
-                { t: "الطراز الجيني", s: 1 },
-                { t: "الطراز المظهري", s: 1 },
-                { t: "متماثل الجينات", s: 0.9 },
-                { t: "هجين", s: 0.85 },
-                { t: "الشكل الخارجي", s: 0.8 }
+              "ar": "الطرز الجينية والمظهرية",
+              "en": "Genotype and phenotype",
+              "w": 3,
+              "askAr": "إيه الفرق بين الطراز الجيني والطراز المظهري؟",
+              "askEn": "What is the difference between genotype and phenotype?",
+              "terms": [
+                {
+                  "t": "الطراز الجيني",
+                  "s": 1
+                },
+                {
+                  "t": "الطراز المظهري",
+                  "s": 1
+                },
+                {
+                  "t": "متماثل الجينات",
+                  "s": 0.9
+                },
+                {
+                  "t": "هجين",
+                  "s": 0.85
+                },
+                {
+                  "t": "الشكل الخارجي",
+                  "s": 0.8
+                }
               ],
-              termsEn: [
-                { t: "genotype", s: 1 },
-                { t: "phenotype", s: 1 },
-                { t: "homozygous", s: 0.9 },
-                { t: "heterozygous", s: 0.9 }
+              "termsEn": [
+                {
+                  "t": "genotype",
+                  "s": 1
+                },
+                {
+                  "t": "phenotype",
+                  "s": 1
+                },
+                {
+                  "t": "homozygous",
+                  "s": 0.9
+                },
+                {
+                  "t": "heterozygous",
+                  "s": 0.9
+                }
               ]
             },
             {
-              ar: "مربع بانيت",
-              en: "Punnett square",
-              w: 3,
-              askAr: "اعمل مربع بانيت لهجين مع هجين وقول نسبة الطرز المظهرية.",
-              askEn: "Draw a Punnett square for two heterozygotes and state the phenotype ratio.",
-              terms: [
-                { t: "مربع بانيت", s: 1 },
-                { t: "بانيت", s: 0.9 },
-                { t: "نسبة 3 إلى 1", s: 0.9 },
-                { t: "احتمالات النسل", s: 0.85 }
+              "ar": "مربع بانيت",
+              "en": "Punnett square",
+              "w": 3,
+              "askAr": "اعمل مربع بانيت لهجين مع هجين وقول نسبة الطرز المظهرية.",
+              "askEn": "Draw a Punnett square for two heterozygotes and state the phenotype ratio.",
+              "terms": [
+                {
+                  "t": "مربع بانيت",
+                  "s": 1
+                },
+                {
+                  "t": "بانيت",
+                  "s": 0.9
+                },
+                {
+                  "t": "نسبة 3 إلى 1",
+                  "s": 0.9
+                },
+                {
+                  "t": "احتمالات النسل",
+                  "s": 0.85
+                }
               ],
-              termsEn: [
-                { t: "punnett square", s: 1 },
-                { t: "3:1 ratio", s: 0.9 },
-                { t: "offspring probabilities", s: 0.85 }
+              "termsEn": [
+                {
+                  "t": "punnett square",
+                  "s": 1
+                },
+                {
+                  "t": "3:1 ratio",
+                  "s": 0.9
+                },
+                {
+                  "t": "offspring probabilities",
+                  "s": 0.85
+                }
               ]
             },
             {
-              ar: "السيادة غير التامة والسيادة المشتركة",
-              en: "Incomplete and co-dominance",
-              w: 2,
-              askAr: "إيه الفرق بين السيادة غير التامة والسيادة المشتركة؟",
-              askEn: "How do incomplete dominance and co-dominance differ?",
-              terms: [
-                { t: "سيادة غير تامة", s: 1 },
-                { t: "سيادة مشتركة", s: 1 },
-                { t: "لون وردي", s: 0.85 },
-                { t: "ظهور الصفتين", s: 0.85 }
+              "ar": "السيادة غير التامة والسيادة المشتركة",
+              "en": "Incomplete and co-dominance",
+              "w": 2,
+              "askAr": "إيه الفرق بين السيادة غير التامة والسيادة المشتركة؟",
+              "askEn": "How do incomplete dominance and co-dominance differ?",
+              "terms": [
+                {
+                  "t": "سيادة غير تامة",
+                  "s": 1
+                },
+                {
+                  "t": "سيادة مشتركة",
+                  "s": 1
+                },
+                {
+                  "t": "لون وردي",
+                  "s": 0.85
+                },
+                {
+                  "t": "ظهور الصفتين",
+                  "s": 0.85
+                }
               ],
-              termsEn: [
-                { t: "incomplete dominance", s: 1 },
-                { t: "co-dominance", s: 1 },
-                { t: "blended", s: 0.8 }
+              "termsEn": [
+                {
+                  "t": "incomplete dominance",
+                  "s": 1
+                },
+                {
+                  "t": "co-dominance",
+                  "s": 1
+                },
+                {
+                  "t": "blended",
+                  "s": 0.8
+                }
               ]
             }
           ],
-          sampleAr: "مندل درس الوراثة على نبات البازلاء. والجين هو المسؤول عن الصفة، والأليل هو الشكل البديل للجين. والصفة السائدة بتظهر لو موجود أليل واحد سائد، والمتنحية محتاجة أليلين متنحيين.",
-          sampleEn: "Mendel studied inheritance in pea plants. A gene controls a trait and an allele is one form of the gene. A dominant trait shows with one dominant allele, and a recessive trait needs two."
+          "sampleAr": "مندل درس الوراثة على نبات البازلاء. والجين هو المسؤول عن الصفة، والأليل هو الشكل البديل للجين. والصفة السائدة بتظهر لو موجود أليل واحد سائد، والمتنحية محتاجة أليلين متنحيين.",
+          "sampleEn": "Mendel studied inheritance in pea plants. A gene controls a trait and an allele is one form of the gene. A dominant trait shows with one dominant allele, and a recessive trait needs two."
         }
       ]
     },
@@ -768,142 +1212,476 @@ footer a{color:var(--teal-dark)}
       "icon": "math",
       "lessons": [
         {
-          "id": "quadratic",
-          "ar": "حل المعادلات التربيعية",
-          "en": "Solving quadratic equations",
+          "id": "linear",
+          "ar": "حل المعادلات والمتباينات الخطية",
+          "en": "Solving linear equations and inequalities",
           "points": [
             {
-              "ar": "الصورة العامة للمعادلة التربيعية",
-              "en": "Standard form of a quadratic equation",
+              "ar": "حل معادلة خطية بمتغير واحد بالعمليات العكسية",
+              "en": "Solving a one-variable equation with inverse operations",
               "w": 3,
-              "askAr": "إيه شكل المعادلة التربيعية؟ وإيه الشرط على معامل س تربيع؟",
-              "askEn": "What is the standard form, and what condition must the x-squared coefficient meet?",
+              "askAr": "إزاي تعزل المتغير في معادلة زي ٣س + ٥ = ٢٠؟",
+              "askEn": "How do you isolate the variable in 3x + 5 = 20?",
               "terms": [
                 {
-                  "t": "الصورة العامة",
+                  "t": "العمليات العكسية",
+                  "s": 1
+                },
+                {
+                  "t": "نعزل المتغير",
+                  "s": 1
+                },
+                {
+                  "t": "نطرح من الطرفين",
+                  "s": 0.9
+                },
+                {
+                  "t": "نقسم على المعامل",
+                  "s": 0.9
+                },
+                {
+                  "t": "خطوة بخطوة",
+                  "s": 0.7
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "inverse operations",
+                  "s": 1
+                },
+                {
+                  "t": "isolate the variable",
+                  "s": 1
+                },
+                {
+                  "t": "subtract from both sides",
+                  "s": 0.9
+                },
+                {
+                  "t": "divide by the coefficient",
+                  "s": 0.9
+                }
+              ]
+            },
+            {
+              "ar": "المعادلات متعددة الخطوات وتوزيع الأقواس",
+              "en": "Multi-step equations: distributing and combining like terms",
+              "w": 3,
+              "askAr": "حل ٢(س + ٣) = ٤س − ٢ وقول أول خطوة.",
+              "askEn": "Solve 2(x + 3) = 4x - 2 and name the first step.",
+              "terms": [
+                {
+                  "t": "توزيع",
+                  "s": 0.95
+                },
+                {
+                  "t": "الأقواس",
+                  "s": 0.85
+                },
+                {
+                  "t": "حدود متشابهة",
+                  "s": 1
+                },
+                {
+                  "t": "خطوات متعددة",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "distribute",
+                  "s": 0.95
+                },
+                {
+                  "t": "parentheses",
+                  "s": 0.85
+                },
+                {
+                  "t": "like terms",
+                  "s": 1
+                },
+                {
+                  "t": "multi-step",
+                  "s": 0.9
+                }
+              ]
+            },
+            {
+              "ar": "المتغير في الطرفين والحالات الخاصة",
+              "en": "Variables on both sides and special cases",
+              "w": 3,
+              "askAr": "إمتى المعادلة مالهاش حل؟ وإمتى يكون ليها عدد لا نهائي من الحلول؟",
+              "askEn": "When does an equation have no solution, and when does it have infinitely many?",
+              "terms": [
+                {
+                  "t": "المتغير في الطرفين",
+                  "s": 1
+                },
+                {
+                  "t": "لا يوجد حل",
+                  "s": 1
+                },
+                {
+                  "t": "عدد لا نهائي من الحلول",
+                  "s": 1
+                },
+                {
+                  "t": "متطابقة",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "variables on both sides",
+                  "s": 1
+                },
+                {
+                  "t": "no solution",
+                  "s": 1
+                },
+                {
+                  "t": "infinitely many solutions",
+                  "s": 1
+                },
+                {
+                  "t": "identity",
+                  "s": 0.9
+                }
+              ]
+            },
+            {
+              "ar": "حل المتباينات ورسمها على خط الأعداد",
+              "en": "Solving and graphing inequalities on a number line",
+              "w": 3,
+              "askAr": "إمتى نقلب إشارة المتباينة؟ وإيه الفرق بين الدائرة المفتوحة والمغلقة؟",
+              "askEn": "When do you flip the inequality sign, and what is the difference between an open and a closed circle?",
+              "terms": [
+                {
+                  "t": "المتباينة",
+                  "s": 0.95
+                },
+                {
+                  "t": "خط الأعداد",
+                  "s": 0.95
+                },
+                {
+                  "t": "دائرة مفتوحة",
+                  "s": 0.9
+                },
+                {
+                  "t": "دائرة مغلقة",
+                  "s": 0.9
+                },
+                {
+                  "t": "نقلب إشارة المتباينة",
+                  "s": 1
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "inequality",
+                  "s": 0.95
+                },
+                {
+                  "t": "number line",
+                  "s": 0.95
+                },
+                {
+                  "t": "open circle",
+                  "s": 0.9
+                },
+                {
+                  "t": "closed circle",
+                  "s": 0.9
+                },
+                {
+                  "t": "flip the inequality",
+                  "s": 1
+                }
+              ]
+            },
+            {
+              "ar": "المتباينات المركبة (و / أو)",
+              "en": "Compound inequalities (and / or)",
+              "w": 2,
+              "askAr": "إيه الفرق بين متباينة مركبة بـ«و» ومتباينة بـ«أو» في الرسم؟",
+              "askEn": "How do compound inequalities with \"and\" and with \"or\" look different on a graph?",
+              "terms": [
+                {
+                  "t": "المتباينات المركبة",
+                  "s": 1
+                },
+                {
+                  "t": "تقاطع",
+                  "s": 0.9
+                },
+                {
+                  "t": "اتحاد",
+                  "s": 0.9
+                },
+                {
+                  "t": "بين قيمتين",
+                  "s": 0.85
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "compound inequality",
+                  "s": 1
+                },
+                {
+                  "t": "intersection",
+                  "s": 0.9
+                },
+                {
+                  "t": "union",
+                  "s": 0.9
+                },
+                {
+                  "t": "between two values",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "معادلات ومتباينات القيمة المطلقة",
+              "en": "Absolute value equations and inequalities",
+              "w": 2,
+              "askAr": "ليه معادلة القيمة المطلقة ممكن يكون ليها حلين؟",
+              "askEn": "Why can an absolute value equation have two solutions?",
+              "terms": [
+                {
+                  "t": "القيمة المطلقة",
+                  "s": 1
+                },
+                {
+                  "t": "حلين",
+                  "s": 0.9
+                },
+                {
+                  "t": "المسافة من الصفر",
+                  "s": 0.95
+                },
+                {
+                  "t": "حالتين",
                   "s": 0.8
-                },
+                }
+              ],
+              "termsEn": [
                 {
-                  "t": "أ س تربيع",
+                  "t": "absolute value",
                   "s": 1
                 },
                 {
-                  "t": "معامل س تربيع",
+                  "t": "two solutions",
                   "s": 0.9
                 },
                 {
-                  "t": "أ لا تساوي صفر",
+                  "t": "distance from zero",
+                  "s": 0.95
+                },
+                {
+                  "t": "two cases",
+                  "s": 0.8
+                }
+              ]
+            }
+          ],
+          "sampleAr": "بنحل المعادلة الخطية بالعمليات العكسية: نطرح نفس العدد من الطرفين وبعدين نقسم على معامل المتغير عشان نعزل المتغير. وفي المعادلات اللي فيها أقواس بنوزع الأول وبعدين نجمع الحدود المتشابهة. ولما نضرب أو نقسم على عدد سالب في متباينة بنقلب إشارة المتباينة.",
+          "sampleEn": "We solve a linear equation with inverse operations: subtract the same number from both sides, then divide by the coefficient to isolate the variable. With parentheses we distribute first and combine like terms. When we multiply or divide an inequality by a negative number, we flip the inequality sign."
+        },
+        {
+          "id": "quadratic",
+          "ar": "الدوال التربيعية والتحليل",
+          "en": "Quadratic functions and factoring",
+          "points": [
+            {
+              "ar": "الصورة القياسية وخصائص القطع المكافئ",
+              "en": "Standard form and the features of a parabola",
+              "w": 3,
+              "askAr": "إزاي تلاقي رأس المنحنى ومحور التماثل من الصورة القياسية؟",
+              "askEn": "How do you find the vertex and axis of symmetry from standard form?",
+              "terms": [
+                {
+                  "t": "الصورة القياسية",
+                  "s": 0.9
+                },
+                {
+                  "t": "القطع المكافئ",
                   "s": 1
                 },
                 {
-                  "t": "معادلة من الدرجة الثانية",
-                  "s": 0.9
+                  "t": "رأس المنحنى",
+                  "s": 1
+                },
+                {
+                  "t": "محور التماثل",
+                  "s": 1
+                },
+                {
+                  "t": "فتحة لأعلى",
+                  "s": 0.85
                 }
               ],
               "termsEn": [
                 {
                   "t": "standard form",
-                  "s": 0.85
+                  "s": 0.9
                 },
                 {
-                  "t": "ax2 + bx + c = 0",
+                  "t": "parabola",
                   "s": 1
                 },
                 {
-                  "t": "a is not zero",
-                  "s": 0.95
+                  "t": "vertex",
+                  "s": 1
                 },
                 {
-                  "t": "second degree",
+                  "t": "axis of symmetry",
+                  "s": 1
+                },
+                {
+                  "t": "opens upward",
                   "s": 0.85
                 }
               ]
             },
             {
-              "ar": "الحل بالتحليل إلى العوامل",
-              "en": "Solving by factoring",
+              "ar": "التحليل بالعامل المشترك الأكبر وفرق المربعين",
+              "en": "Factoring with the GCF and the difference of squares",
               "w": 3,
-              "askAr": "إزاي تحل معادلة تربيعية بالتحليل؟",
-              "askEn": "How do you solve a quadratic by factoring?",
+              "askAr": "حلّل ٤س تربيع − ٩.",
+              "askEn": "Factor 4x squared minus 9.",
               "terms": [
                 {
-                  "t": "التحليل",
+                  "t": "العامل المشترك الأكبر",
+                  "s": 1
+                },
+                {
+                  "t": "فرق مربعين",
+                  "s": 1
+                },
+                {
+                  "t": "تحليل",
+                  "s": 0.85
+                },
+                {
+                  "t": "قوسين",
+                  "s": 0.7
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "greatest common factor",
+                  "s": 1
+                },
+                {
+                  "t": "difference of squares",
+                  "s": 1
+                },
+                {
+                  "t": "factor",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "تحليل ثلاثي الحدود س تربيع + ب س + ج",
+              "en": "Factoring trinomials of the form x squared + bx + c",
+              "w": 3,
+              "askAr": "إزاي تلاقي عددين يحلّلوا س تربيع + ٧س + ١٢؟",
+              "askEn": "How do you find two numbers that factor x squared + 7x + 12?",
+              "terms": [
+                {
+                  "t": "ثلاثي الحدود",
+                  "s": 1
+                },
+                {
+                  "t": "حاصل ضربهما",
+                  "s": 0.95
+                },
+                {
+                  "t": "مجموعهما",
+                  "s": 0.95
+                },
+                {
+                  "t": "عددين",
+                  "s": 0.8
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "trinomial",
+                  "s": 1
+                },
+                {
+                  "t": "product",
                   "s": 0.9
                 },
+                {
+                  "t": "sum",
+                  "s": 0.9
+                },
+                {
+                  "t": "factor pair",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "قانون الضرب الصفري والحل بالتحليل",
+              "en": "The zero product property and solving by factoring",
+              "w": 3,
+              "askAr": "ليه لازم نخلي المعادلة تساوي صفر قبل التحليل؟",
+              "askEn": "Why must the equation equal zero before factoring?",
+              "terms": [
                 {
                   "t": "قانون الضرب الصفري",
                   "s": 1
                 },
                 {
-                  "t": "حاصل ضرب عاملين يساوي صفر",
+                  "t": "تساوي صفر",
+                  "s": 0.9
+                },
+                {
+                  "t": "الحل بالتحليل",
                   "s": 1
                 },
                 {
-                  "t": "عامل مشترك",
-                  "s": 0.8
+                  "t": "جذور المعادلة",
+                  "s": 0.9
                 }
               ],
               "termsEn": [
-                {
-                  "t": "factoring",
-                  "s": 0.9
-                },
                 {
                   "t": "zero product property",
                   "s": 1
                 },
                 {
-                  "t": "common factor",
-                  "s": 0.8
+                  "t": "set equal to zero",
+                  "s": 0.9
+                },
+                {
+                  "t": "solve by factoring",
+                  "s": 1
+                },
+                {
+                  "t": "roots",
+                  "s": 0.9
                 }
               ]
             },
             {
-              "ar": "الحل بالقانون العام",
-              "en": "The quadratic formula",
+              "ar": "القانون العام والمميز",
+              "en": "The quadratic formula and the discriminant",
               "w": 3,
-              "askAr": "اكتب القانون العام لحل المعادلة التربيعية.",
-              "askEn": "Write the quadratic formula.",
+              "askAr": "المميز بيقولك إيه عن عدد الحلول الحقيقية؟",
+              "askEn": "What does the discriminant tell you about the number of real solutions?",
               "terms": [
                 {
                   "t": "القانون العام",
                   "s": 1
                 },
-                {
-                  "t": "س يساوي سالب ب",
-                  "s": 1
-                },
-                {
-                  "t": "جذر ب تربيع ناقص ٤ أ ج",
-                  "s": 0.95
-                },
-                {
-                  "t": "على ٢ أ",
-                  "s": 0.8
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "quadratic formula",
-                  "s": 1
-                },
-                {
-                  "t": "minus b plus or minus",
-                  "s": 0.95
-                },
-                {
-                  "t": "over 2a",
-                  "s": 0.8
-                }
-              ]
-            },
-            {
-              "ar": "المميز وعدد الحلول",
-              "en": "The discriminant and the number of roots",
-              "w": 3,
-              "askAr": "المميز بيقولك إيه عن عدد الحلول؟",
-              "askEn": "What does the discriminant tell you about the number of roots?",
-              "terms": [
                 {
                   "t": "المميز",
                   "s": 1
@@ -913,15 +1691,7 @@ footer a{color:var(--teal-dark)}
                   "s": 1
                 },
                 {
-                  "t": "حلين حقيقيين مختلفين",
-                  "s": 0.9
-                },
-                {
-                  "t": "حل وحيد",
-                  "s": 0.85
-                },
-                {
-                  "t": "جذرين متساويين",
+                  "t": "حلين حقيقيين",
                   "s": 0.9
                 },
                 {
@@ -931,32 +1701,40 @@ footer a{color:var(--teal-dark)}
               ],
               "termsEn": [
                 {
+                  "t": "quadratic formula",
+                  "s": 1
+                },
+                {
                   "t": "discriminant",
                   "s": 1
                 },
                 {
-                  "t": "two real roots",
+                  "t": "b squared minus 4ac",
+                  "s": 1
+                },
+                {
+                  "t": "two real solutions",
                   "s": 0.9
                 },
                 {
-                  "t": "one repeated root",
-                  "s": 0.85
-                },
-                {
-                  "t": "no real roots",
+                  "t": "no real solution",
                   "s": 0.9
                 }
               ]
             },
             {
-              "ar": "إكمال المربع",
-              "en": "Completing the square",
+              "ar": "إكمال المربع وصورة الرأس",
+              "en": "Completing the square and vertex form",
               "w": 2,
-              "askAr": "إمتى نستخدم إكمال المربع؟",
-              "askEn": "When do you use completing the square?",
+              "askAr": "إزاي تحوّل الدالة لصورة الرأس؟",
+              "askEn": "How do you rewrite the function in vertex form?",
               "terms": [
                 {
                   "t": "إكمال المربع",
+                  "s": 1
+                },
+                {
+                  "t": "صورة الرأس",
                   "s": 1
                 },
                 {
@@ -964,7 +1742,7 @@ footer a{color:var(--teal-dark)}
                   "s": 0.9
                 },
                 {
-                  "t": "نضيف ونطرح نفس المقدار",
+                  "t": "أ س ناقص ه تربيع زائد ك",
                   "s": 0.85
                 }
               ],
@@ -974,575 +1752,273 @@ footer a{color:var(--teal-dark)}
                   "s": 1
                 },
                 {
+                  "t": "vertex form",
+                  "s": 1
+                },
+                {
                   "t": "perfect square",
                   "s": 0.9
                 }
               ]
-            },
-            {
-              "ar": "مجموعة الحل والتحقق",
-              "en": "Solution set and checking",
-              "w": 2,
-              "askAr": "إزاي تتأكد إن الحل صح؟",
-              "askEn": "How do you check your solutions?",
-              "terms": [
-                {
-                  "t": "مجموعة الحل",
-                  "s": 0.95
-                },
-                {
-                  "t": "التحقق بالتعويض",
-                  "s": 1
-                },
-                {
-                  "t": "جذري المعادلة",
-                  "s": 0.9
-                },
-                {
-                  "t": "التعويض في المعادلة الأصلية",
-                  "s": 1
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "solution set",
-                  "s": 0.95
-                },
-                {
-                  "t": "check by substitution",
-                  "s": 1
-                },
-                {
-                  "t": "roots of the equation",
-                  "s": 0.9
-                }
-              ]
             }
           ],
-          "sampleAr": "المعادلة التربيعية صورتها العامة أ س تربيع + ب س + ج = صفر، وشرطها إن أ لا تساوي صفر. وبنحلها بالتحليل أو بالقانون العام، والمميز ب تربيع ناقص ٤ أ ج بيقولنا عدد الحلول.",
-          "sampleEn": "A quadratic equation in standard form is ax2 + bx + c = 0 with a not equal to zero. We solve it by factoring or with the quadratic formula, and the discriminant b2 - 4ac tells us how many roots there are."
+          "sampleAr": "الدالة التربيعية صورتها القياسية أ س تربيع + ب س + ج، ورسمها قطع مكافئ، وبنلاقي رأس المنحنى ومحور التماثل منها. وبنحللها بإخراج العامل المشترك الأكبر أو بفرق مربعين. وبعد التحليل بنستخدم قانون الضرب الصفري عشان نلاقي الحلول.",
+          "sampleEn": "A quadratic function in standard form is ax squared + bx + c, its graph is a parabola, and we read the vertex and axis of symmetry from it. We factor by taking out the greatest common factor or by the difference of squares. Then the zero product property gives the solutions."
         },
         {
-          "id": "vectors",
-          "ar": "المتجهات",
-          "en": "Vectors",
+          "id": "systems",
+          "ar": "حل أنظمة المعادلات",
+          "en": "Solving systems of equations",
           "points": [
             {
-              "ar": "المتجه والفرق بينه وبين الكمية القياسية",
-              "en": "Vectors vs. scalars",
-              "w": 3,
-              "askAr": "إيه الفرق بين كمية متجهة وكمية قياسية؟ ادّي مثال.",
-              "askEn": "What is the difference between a vector and a scalar? Give an example.",
-              "terms": [
-                {
-                  "t": "المتجه",
-                  "s": 0.9
-                },
-                {
-                  "t": "مقدار واتجاه",
-                  "s": 1
-                },
-                {
-                  "t": "كمية قياسية",
-                  "s": 0.85
-                },
-                {
-                  "t": "المسافة كمية قياسية",
-                  "s": 0.9
-                },
-                {
-                  "t": "الإزاحة كمية متجهة",
-                  "s": 0.9
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "vector",
-                  "s": 0.9
-                },
-                {
-                  "t": "magnitude and direction",
-                  "s": 1
-                },
-                {
-                  "t": "scalar",
-                  "s": 0.85
-                }
-              ]
-            },
-            {
-              "ar": "تمثيل المتجه وطوله واتجاهه",
-              "en": "Representing a vector",
+              "ar": "الحل بالرسم البياني ومعنى نقطة التقاطع",
+              "en": "Solving by graphing and what the intersection means",
               "w": 2,
-              "askAr": "إزاي بتمثل متجه؟ وإيه اللي بيحدد طوله؟",
-              "askEn": "How do you draw a vector, and what sets its length?",
+              "askAr": "إيه معنى نقطة تقاطع المستقيمين في نظام معادلات؟",
+              "askEn": "What does the point where two lines cross mean in a system?",
               "terms": [
                 {
-                  "t": "طول المتجه",
-                  "s": 0.95
-                },
-                {
-                  "t": "معيار المتجه",
-                  "s": 0.95
-                },
-                {
-                  "t": "اتجاه المتجه",
+                  "t": "الرسم البياني",
                   "s": 0.9
                 },
                 {
-                  "t": "سهم",
-                  "s": 0.6
-                },
-                {
-                  "t": "مكونات المتجه",
-                  "s": 0.85
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "magnitude of the vector",
-                  "s": 0.95
-                },
-                {
-                  "t": "direction",
-                  "s": 0.85
-                },
-                {
-                  "t": "arrow",
-                  "s": 0.6
-                },
-                {
-                  "t": "components",
-                  "s": 0.8
-                }
-              ]
-            },
-            {
-              "ar": "جمع المتجهات والمحصلة",
-              "en": "Adding vectors and the resultant",
-              "w": 3,
-              "askAr": "إزاي تجمع متجهين هندسيًا؟",
-              "askEn": "How do you add two vectors geometrically?",
-              "terms": [
-                {
-                  "t": "جمع المتجهات",
+                  "t": "نقطة التقاطع",
                   "s": 1
                 },
                 {
-                  "t": "قاعدة المثلث",
-                  "s": 0.95
-                },
-                {
-                  "t": "متوازي الأضلاع",
-                  "s": 0.95
-                },
-                {
-                  "t": "المحصلة",
-                  "s": 0.85
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "adding vectors",
-                  "s": 1
-                },
-                {
-                  "t": "triangle rule",
-                  "s": 0.95
-                },
-                {
-                  "t": "parallelogram rule",
-                  "s": 0.95
-                },
-                {
-                  "t": "resultant",
-                  "s": 0.85
-                }
-              ]
-            },
-            {
-              "ar": "الضرب القياسي",
-              "en": "The dot product",
-              "w": 3,
-              "askAr": "الضرب القياسي بيتحسب إزاي؟ وإيه نوع الناتج؟",
-              "askEn": "How is the dot product computed, and what kind of result does it give?",
-              "terms": [
-                {
-                  "t": "الضرب القياسي",
-                  "s": 1
-                },
-                {
-                  "t": "حاصل الضرب القياسي",
-                  "s": 0.95
-                },
-                {
-                  "t": "جيب تمام الزاوية",
+                  "t": "الحل المشترك",
                   "s": 0.9
                 },
                 {
-                  "t": "عدد قياسي",
-                  "s": 0.85
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "dot product",
-                  "s": 1
-                },
-                {
-                  "t": "cosine of the angle",
-                  "s": 0.9
-                },
-                {
-                  "t": "scalar",
-                  "s": 0.8
-                }
-              ]
-            },
-            {
-              "ar": "تعامد وتوازي المتجهات",
-              "en": "Perpendicular and parallel vectors",
-              "w": 2,
-              "askAr": "إزاي تعرف من الضرب القياسي إن المتجهين متعامدين؟",
-              "askEn": "How does the dot product show two vectors are perpendicular?",
-              "terms": [
-                {
-                  "t": "متعامدان",
-                  "s": 0.95
-                },
-                {
-                  "t": "متوازيان",
-                  "s": 0.95
-                },
-                {
-                  "t": "الضرب القياسي يساوي صفر",
-                  "s": 1
-                },
-                {
-                  "t": "أحدهم مضاعف للآخر",
-                  "s": 0.9
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "perpendicular",
-                  "s": 0.95
-                },
-                {
-                  "t": "parallel",
-                  "s": 0.95
-                },
-                {
-                  "t": "dot product is zero",
-                  "s": 1
-                }
-              ]
-            },
-            {
-              "ar": "تطبيقات المتجهات",
-              "en": "Applications of vectors",
-              "w": 2,
-              "askAr": "فين بنستخدم المتجهات في الفيزياء؟",
-              "askEn": "Where do we use vectors in physics?",
-              "terms": [
-                {
-                  "t": "السرعة المتجهة",
-                  "s": 0.9
-                },
-                {
-                  "t": "القوة",
-                  "s": 0.8
-                },
-                {
-                  "t": "الإزاحة",
-                  "s": 0.8
-                },
-                {
-                  "t": "المجال الكهربي",
-                  "s": 0.75
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "velocity",
-                  "s": 0.9
-                },
-                {
-                  "t": "force",
-                  "s": 0.8
-                },
-                {
-                  "t": "displacement",
-                  "s": 0.8
-                },
-                {
-                  "t": "electric field",
-                  "s": 0.75
-                }
-              ]
-            }
-          ],
-          "sampleAr": "المتجه كمية ليها مقدار واتجاه، زي الإزاحة والسرعة المتجهة. وبنمثله بسهم طوله المقدار واتجاهه اتجاه المتجه. وبنجمع المتجهات بقاعدة المثلث أو قاعدة متوازي الأضلاع.",
-          "sampleEn": "A vector is a quantity with magnitude and direction, like displacement and velocity. We draw it as an arrow whose length is the magnitude. We add vectors with the triangle rule or the parallelogram rule."
-        },
-        {
-          "id": "trig",
-          "ar": "حساب المثلثات",
-          "en": "Trigonometry",
-          "points": [
-            {
-              "ar": "النسب المثلثية في المثلث القائم",
-              "en": "Trigonometric ratios",
-              "w": 3,
-              "askAr": "اكتب النسب المثلثية التلاتة في المثلث القائم.",
-              "askEn": "Write the three trigonometric ratios in a right triangle.",
-              "terms": [
-                {
-                  "t": "الجيب",
-                  "s": 0.9
-                },
-                {
-                  "t": "جيب التمام",
-                  "s": 0.9
-                },
-                {
-                  "t": "الظل",
-                  "s": 0.9
-                },
-                {
-                  "t": "المقابل على الوتر",
-                  "s": 1
-                },
-                {
-                  "t": "المجاور على الوتر",
-                  "s": 1
-                },
-                {
-                  "t": "المقابل على المجاور",
-                  "s": 1
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "sine",
-                  "s": 0.9
-                },
-                {
-                  "t": "cosine",
-                  "s": 0.9
-                },
-                {
-                  "t": "tangent",
-                  "s": 0.9
-                },
-                {
-                  "t": "opposite over hypotenuse",
-                  "s": 1
-                },
-                {
-                  "t": "adjacent over hypotenuse",
-                  "s": 1
-                }
-              ]
-            },
-            {
-              "ar": "الدائرة المثلثية",
-              "en": "The unit circle",
-              "w": 2,
-              "askAr": "إيه فايدة الدائرة المثلثية؟",
-              "askEn": "What is the unit circle useful for?",
-              "terms": [
-                {
-                  "t": "الدائرة المثلثية",
-                  "s": 1
-                },
-                {
-                  "t": "نصف قطرها واحد",
-                  "s": 0.95
-                },
-                {
-                  "t": "الربع الأول",
+                  "t": "نقطتين مستقيمين",
                   "s": 0.7
-                },
-                {
-                  "t": "الزاوية الموجهة",
-                  "s": 0.85
                 }
               ],
               "termsEn": [
                 {
-                  "t": "unit circle",
+                  "t": "graphing",
+                  "s": 0.9
+                },
+                {
+                  "t": "point of intersection",
                   "s": 1
                 },
                 {
-                  "t": "radius of one",
-                  "s": 0.95
-                },
-                {
-                  "t": "directed angle",
-                  "s": 0.8
+                  "t": "common solution",
+                  "s": 0.9
                 }
               ]
             },
             {
-              "ar": "قيم الزوايا الخاصة",
-              "en": "Special angle values",
+              "ar": "طريقة التعويض",
+              "en": "The substitution method",
+              "w": 3,
+              "askAr": "إمتى تكون طريقة التعويض أسهل من الحذف؟",
+              "askEn": "When is substitution easier than elimination?",
+              "terms": [
+                {
+                  "t": "التعويض",
+                  "s": 1
+                },
+                {
+                  "t": "نعوض في المعادلة التانية",
+                  "s": 1
+                },
+                {
+                  "t": "نعزل متغير",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "substitution",
+                  "s": 1
+                },
+                {
+                  "t": "substitute into the other equation",
+                  "s": 1
+                },
+                {
+                  "t": "isolate a variable",
+                  "s": 0.9
+                }
+              ]
+            },
+            {
+              "ar": "طريقة الحذف",
+              "en": "The elimination method",
+              "w": 3,
+              "askAr": "إزاي تحذف متغير واحد بجمع المعادلتين؟",
+              "askEn": "How do you eliminate one variable by adding the equations?",
+              "terms": [
+                {
+                  "t": "الحذف",
+                  "s": 1
+                },
+                {
+                  "t": "نجمع المعادلتين",
+                  "s": 0.95
+                },
+                {
+                  "t": "نضرب في عدد",
+                  "s": 0.9
+                },
+                {
+                  "t": "معاملين متعاكسين",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "elimination",
+                  "s": 1
+                },
+                {
+                  "t": "add the equations",
+                  "s": 0.95
+                },
+                {
+                  "t": "opposite coefficients",
+                  "s": 0.9
+                }
+              ]
+            },
+            {
+              "ar": "عدد الحلول: حل واحد، ولا حل، ولا نهائي",
+              "en": "Number of solutions: one, none, or infinitely many",
+              "w": 3,
+              "askAr": "إزاي تعرف من المعادلتين إن مفيش حل قبل ما تحل؟",
+              "askEn": "How can you tell from the equations that there is no solution before solving?",
+              "terms": [
+                {
+                  "t": "حل واحد",
+                  "s": 0.9
+                },
+                {
+                  "t": "لا يوجد حل",
+                  "s": 0.95
+                },
+                {
+                  "t": "عدد لا نهائي من الحلول",
+                  "s": 0.95
+                },
+                {
+                  "t": "مستقيمان متوازيان",
+                  "s": 0.9
+                },
+                {
+                  "t": "نفس المستقيم",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "one solution",
+                  "s": 0.9
+                },
+                {
+                  "t": "no solution",
+                  "s": 0.95
+                },
+                {
+                  "t": "infinitely many solutions",
+                  "s": 0.95
+                },
+                {
+                  "t": "parallel lines",
+                  "s": 0.9
+                },
+                {
+                  "t": "same line",
+                  "s": 0.9
+                }
+              ]
+            },
+            {
+              "ar": "أنظمة المتباينات ومنطقة الحل",
+              "en": "Systems of inequalities and the solution region",
               "w": 2,
-              "askAr": "إيه قيمة جا ٣٠ وجتا ٦٠؟",
-              "askEn": "What are the sine of 30 and the cosine of 60?",
+              "askAr": "إزاي تحدد منطقة الحل في نظام متباينات؟",
+              "askEn": "How do you find the solution region of a system of inequalities?",
               "terms": [
                 {
-                  "t": "الزوايا الخاصة",
-                  "s": 0.95
-                },
-                {
-                  "t": "30 و 45 و 60",
-                  "s": 0.9
-                },
-                {
-                  "t": "جيب ٣٠",
-                  "s": 0.9
-                },
-                {
-                  "t": "جتا ٦٠",
-                  "s": 0.85
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "special angles",
-                  "s": 0.95
-                },
-                {
-                  "t": "30, 45 and 60",
-                  "s": 0.9
-                },
-                {
-                  "t": "sin 30",
-                  "s": 0.9
-                },
-                {
-                  "t": "cos 60",
-                  "s": 0.85
-                }
-              ]
-            },
-            {
-              "ar": "المتطابقات المثلثية الأساسية",
-              "en": "Basic trigonometric identities",
-              "w": 3,
-              "askAr": "اذكر المتطابقة الأساسية بين جا وجتا.",
-              "askEn": "State the basic identity linking sine and cosine.",
-              "terms": [
-                {
-                  "t": "المتطابقة",
-                  "s": 0.85
-                },
-                {
-                  "t": "جا تربيع زائد جتا تربيع",
+                  "t": "منطقة الحل",
                   "s": 1
                 },
                 {
-                  "t": "يساوي واحد",
+                  "t": "التظليل",
+                  "s": 0.95
+                },
+                {
+                  "t": "منطقة التقاطع",
+                  "s": 0.95
+                },
+                {
+                  "t": "تحت الخط",
                   "s": 0.8
-                },
-                {
-                  "t": "ظا يساوي جا على جتا",
-                  "s": 0.95
                 }
               ],
               "termsEn": [
                 {
-                  "t": "identity",
-                  "s": 0.85
-                },
-                {
-                  "t": "sine squared plus cosine squared",
+                  "t": "solution region",
                   "s": 1
                 },
                 {
-                  "t": "equals one",
-                  "s": 0.8
+                  "t": "shading",
+                  "s": 0.95
                 },
                 {
-                  "t": "tan equals sin over cos",
-                  "s": 0.95
+                  "t": "overlap",
+                  "s": 0.9
                 }
               ]
             },
             {
-              "ar": "قانون الجيب",
-              "en": "The law of sines",
-              "w": 3,
-              "askAr": "إمتى نستخدم قانون الجيب؟",
-              "askEn": "When do we use the law of sines?",
+              "ar": "المسائل الكلامية بأنظمة المعادلات",
+              "en": "Word problems with systems",
+              "w": 2,
+              "askAr": "إزاي تحوّل مسألة كلامية لمعادلتين؟",
+              "askEn": "How do you turn a word problem into two equations?",
               "terms": [
                 {
-                  "t": "قانون الجيب",
+                  "t": "مسألة كلامية",
                   "s": 1
                 },
                 {
-                  "t": "أ على جا أ",
+                  "t": "معادلتين",
                   "s": 0.95
                 },
                 {
-                  "t": "نسبة الضلع لجيب الزاوية المقابلة",
-                  "s": 1
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "law of sines",
-                  "s": 1
-                },
-                {
-                  "t": "a over sin a",
+                  "t": "متغيرين",
                   "s": 0.95
-                }
-              ]
-            },
-            {
-              "ar": "قانون جيب التمام",
-              "en": "The law of cosines",
-              "w": 3,
-              "askAr": "إمتى نستخدم قانون جيب التمام بدل قانون الجيب؟",
-              "askEn": "When do we use the law of cosines instead of the law of sines?",
-              "terms": [
-                {
-                  "t": "قانون جيب التمام",
-                  "s": 1
                 },
                 {
-                  "t": "الضلع المقابل للزاوية",
-                  "s": 0.9
-                },
-                {
-                  "t": "ب تربيع زائد ج تربيع",
-                  "s": 0.9
-                },
-                {
-                  "t": "ناقص ٢ ب ج جتا أ",
+                  "t": "نعرّف المتغيرات",
                   "s": 0.9
                 }
               ],
               "termsEn": [
                 {
-                  "t": "law of cosines",
+                  "t": "word problem",
                   "s": 1
                 },
                 {
-                  "t": "b squared plus c squared",
-                  "s": 0.9
+                  "t": "two equations",
+                  "s": 0.95
                 },
                 {
-                  "t": "minus 2bc cos a",
+                  "t": "two variables",
+                  "s": 0.95
+                },
+                {
+                  "t": "define the variables",
                   "s": 0.9
                 }
               ]
             }
           ],
-          "sampleAr": "في المثلث القائم، جا الزاوية = المقابل على الوتر، وجتا = المجاور على الوتر، وظا = المقابل على المجاور. وفيه متطابقة إن جا تربيع + جتا تربيع = 1.",
-          "sampleEn": "In a right triangle, sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent. Also sine squared plus cosine squared equals 1."
+          "sampleAr": "بنحل نظام المعادلات بالرسم البياني وبنجيب نقطة التقاطع. أو بطريقة التعويض: نعزل متغير من معادلة ونعوض بيه في التانية. ولو المعادلتين متوازيتين يبقى مفيش حل.",
+          "sampleEn": "We solve a system by graphing and reading the point of intersection. Or by substitution: isolate one variable and substitute it into the other equation. If the lines are parallel there is no solution."
         }
       ]
     },
@@ -1553,9 +2029,280 @@ footer a{color:var(--teal-dark)}
       "icon": "book",
       "lessons": [
         {
+          "id": "nahw",
+          "ar": "النحو: الجملة الاسمية وكان وأخواتها",
+          "en": "Grammar: nominal sentences and kana and its sisters",
+          "points": [
+            {
+              "ar": "المبتدأ والخبر",
+              "en": "The subject and the predicate",
+              "w": 3,
+              "askAr": "إيه المبتدأ والخبر؟ وإيه علامة رفعهما؟",
+              "askEn": "What are the subject and the predicate, and what case do they take?",
+              "terms": [
+                {
+                  "t": "المبتدأ",
+                  "s": 1
+                },
+                {
+                  "t": "الخبر",
+                  "s": 1
+                },
+                {
+                  "t": "مرفوع",
+                  "s": 0.95
+                },
+                {
+                  "t": "الضمة",
+                  "s": 0.8
+                },
+                {
+                  "t": "الجملة الاسمية",
+                  "s": 0.95
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "subject",
+                  "s": 0.9
+                },
+                {
+                  "t": "predicate",
+                  "s": 0.9
+                },
+                {
+                  "t": "nominative",
+                  "s": 0.9
+                },
+                {
+                  "t": "nominal sentence",
+                  "s": 0.95
+                }
+              ]
+            },
+            {
+              "ar": "كان وأخواتها: ترفع الاسم وتنصب الخبر",
+              "en": "Kana and its sisters: they keep the subject nominative and put the predicate in the accusative",
+              "w": 3,
+              "askAr": "إيه اللي بيعمله «كان» في الجملة الاسمية؟",
+              "askEn": "What does \"kana\" do to a nominal sentence?",
+              "terms": [
+                {
+                  "t": "كان وأخواتها",
+                  "s": 1
+                },
+                {
+                  "t": "ترفع الاسم",
+                  "s": 1
+                },
+                {
+                  "t": "تنصب الخبر",
+                  "s": 1
+                },
+                {
+                  "t": "الخبر منصوب",
+                  "s": 0.95
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "kana and its sisters",
+                  "s": 1
+                },
+                {
+                  "t": "keeps the subject nominative",
+                  "s": 1
+                },
+                {
+                  "t": "predicate in the accusative",
+                  "s": 1
+                }
+              ]
+            },
+            {
+              "ar": "أخوات كان",
+              "en": "The sisters of kana",
+              "w": 2,
+              "askAr": "اذكر تلات من أخوات كان.",
+              "askEn": "Name three of kana's sisters.",
+              "terms": [
+                {
+                  "t": "أصبح",
+                  "s": 0.9
+                },
+                {
+                  "t": "أضحى",
+                  "s": 0.85
+                },
+                {
+                  "t": "ظل",
+                  "s": 0.85
+                },
+                {
+                  "t": "بات",
+                  "s": 0.85
+                },
+                {
+                  "t": "صار",
+                  "s": 0.9
+                },
+                {
+                  "t": "ليس",
+                  "s": 0.9
+                },
+                {
+                  "t": "أخوات كان",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "asbaha",
+                  "s": 0.85
+                },
+                {
+                  "t": "zalla",
+                  "s": 0.8
+                },
+                {
+                  "t": "sara",
+                  "s": 0.85
+                },
+                {
+                  "t": "laysa",
+                  "s": 0.9
+                },
+                {
+                  "t": "sisters of kana",
+                  "s": 0.9
+                }
+              ]
+            },
+            {
+              "ar": "خبر كان شبه الجملة",
+              "en": "The predicate as a phrase",
+              "w": 2,
+              "askAr": "إمتى يكون خبر كان شبه جملة؟",
+              "askEn": "When is the predicate a prepositional phrase or an adverb?",
+              "terms": [
+                {
+                  "t": "شبه جملة",
+                  "s": 1
+                },
+                {
+                  "t": "جار ومجرور",
+                  "s": 0.95
+                },
+                {
+                  "t": "ظرف",
+                  "s": 0.9
+                },
+                {
+                  "t": "في البيت",
+                  "s": 0.8
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "phrase",
+                  "s": 0.85
+                },
+                {
+                  "t": "prepositional phrase",
+                  "s": 0.95
+                },
+                {
+                  "t": "adverb",
+                  "s": 0.9
+                }
+              ]
+            },
+            {
+              "ar": "تقديم الخبر وتأخيره",
+              "en": "Putting the predicate first or last",
+              "w": 2,
+              "askAr": "إمتى بيتقدم الخبر على المبتدأ؟",
+              "askEn": "When does the predicate come before the subject?",
+              "terms": [
+                {
+                  "t": "تقديم الخبر",
+                  "s": 1
+                },
+                {
+                  "t": "تأخير",
+                  "s": 0.9
+                },
+                {
+                  "t": "شبه جملة في الأول",
+                  "s": 0.9
+                },
+                {
+                  "t": "النكرة",
+                  "s": 0.8
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "predicate first",
+                  "s": 1
+                },
+                {
+                  "t": "indefinite",
+                  "s": 0.8
+                },
+                {
+                  "t": "word order",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "إعراب الجملة الاسمية كاملة",
+              "en": "Parsing a whole nominal sentence",
+              "w": 2,
+              "askAr": "أعرب: «كان الجو جميلًا».",
+              "askEn": "Parse: \"kana al-jawwu jameelan\".",
+              "terms": [
+                {
+                  "t": "إعراب",
+                  "s": 0.95
+                },
+                {
+                  "t": "اسم كان مرفوع",
+                  "s": 1
+                },
+                {
+                  "t": "خبر كان منصوب",
+                  "s": 1
+                },
+                {
+                  "t": "تحليل الجملة",
+                  "s": 0.85
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "parsing",
+                  "s": 0.95
+                },
+                {
+                  "t": "subject of kana",
+                  "s": 1
+                },
+                {
+                  "t": "predicate of kana",
+                  "s": 1
+                }
+              ]
+            }
+          ],
+          "sampleAr": "الجملة الاسمية بتبدأ بمبتدأ وخبر، والاتنين مرفوعين. ولما تدخل «كان» وأخواتها على الجملة الاسمية، الاسم بيفضل مرفوع وبيبقى اسم كان، والخبر بيتنصب وبيبقى خبر كان.",
+          "sampleEn": "A nominal sentence starts with a subject and a predicate, both nominative. When \"kana\" and its sisters enter the sentence, the subject stays nominative and the predicate becomes accusative."
+        },
+        {
           "id": "imagery",
-          "ar": "الصورة البيانية: التشبيه والاستعارة والكناية",
-          "en": "Figurative imagery: simile, metaphor and metonymy",
+          "ar": "البلاغة: الصورة الفنية بين التشبيه والاستعارة والكناية",
+          "en": "Rhetoric: imagery through simile, metaphor and metonymy",
           "points": [
             {
               "ar": "التشبيه وأركانه",
@@ -1601,45 +2348,41 @@ footer a{color:var(--teal-dark)}
               ]
             },
             {
-              "ar": "أنواع التشبيه",
-              "en": "Types of simile",
+              "ar": "التشبيه البليغ",
+              "en": "The eloquent simile",
               "w": 2,
-              "askAr": "إيه الفرق بين التشبيه المرسل والمؤكد والبليغ؟",
-              "askEn": "What separates the plain, the emphatic and the eloquent simile?",
+              "askAr": "إيه اللي بيتحذف في التشبيه البليغ؟",
+              "askEn": "What is dropped in an eloquent simile?",
               "terms": [
-                {
-                  "t": "تشبيه مرسل",
-                  "s": 0.95
-                },
-                {
-                  "t": "تشبيه مؤكد",
-                  "s": 0.95
-                },
-                {
-                  "t": "تشبيه مجمل",
-                  "s": 0.9
-                },
                 {
                   "t": "تشبيه بليغ",
                   "s": 1
                 },
                 {
                   "t": "حذف الأداة ووجه الشبه",
-                  "s": 0.95
+                  "s": 1
+                },
+                {
+                  "t": "تشبيه مرسل",
+                  "s": 0.9
+                },
+                {
+                  "t": "تشبيه مؤكد",
+                  "s": 0.9
                 }
               ],
               "termsEn": [
                 {
-                  "t": "plain simile",
-                  "s": 0.9
-                },
-                {
-                  "t": "emphatic simile",
-                  "s": 0.9
-                },
-                {
                   "t": "eloquent simile",
-                  "s": 0.95
+                  "s": 1
+                },
+                {
+                  "t": "drops the tool and the point",
+                  "s": 1
+                },
+                {
+                  "t": "plain simile",
+                  "s": 0.85
                 }
               ]
             },
@@ -1769,8 +2512,8 @@ footer a{color:var(--teal-dark)}
               ]
             },
             {
-              "ar": "قيمة الصورة الفنية وأثرها",
-              "en": "The value of imagery",
+              "ar": "أثر الصورة في المعنى",
+              "en": "What the image adds to the meaning",
               "w": 2,
               "askAr": "إيه اللي بتضيفه الصورة الفنية للمعنى؟",
               "askEn": "What does imagery add to the meaning?",
@@ -1812,506 +2555,263 @@ footer a{color:var(--teal-dark)}
           "sampleEn": "A simile has the thing described, the image, the tool of comparison and the point of similarity. A declarative metaphor drops the thing described and names the image. An implied metaphor drops the image and keeps a clue."
         },
         {
-          "id": "mamnoo",
-          "ar": "الممنوع من الصرف",
-          "en": "Nouns that take no tanween",
+          "id": "texts",
+          "ar": "النصوص: القراءة والتحليل",
+          "en": "Texts: reading and analysis",
           "points": [
             {
-              "ar": "تعريف الممنوع من الصرف",
-              "en": "What a mamnoo noun is",
+              "ar": "الفكرة الرئيسة",
+              "en": "The main idea",
               "w": 3,
-              "askAr": "إيه علامة إعراب الممنوع من الصرف؟",
-              "askEn": "What case marker does a mamnoo noun take?",
+              "askAr": "إزاي تلاقي الفكرة الرئيسة في نص؟",
+              "askEn": "How do you find the main idea of a text?",
               "terms": [
                 {
-                  "t": "الممنوع من الصرف",
+                  "t": "الفكرة الرئيسة",
                   "s": 1
                 },
                 {
-                  "t": "لا ينون",
-                  "s": 1
+                  "t": "المعنى العام",
+                  "s": 0.9
                 },
                 {
-                  "t": "الجر بالفتحة",
-                  "s": 1
-                },
-                {
-                  "t": "التنوين",
+                  "t": "أول فقرة",
                   "s": 0.8
+                },
+                {
+                  "t": "تلخيص النص",
+                  "s": 0.85
                 }
               ],
               "termsEn": [
                 {
-                  "t": "no tanween",
+                  "t": "main idea",
                   "s": 1
                 },
                 {
-                  "t": "genitive with a fatha",
-                  "s": 1
+                  "t": "overall meaning",
+                  "s": 0.9
                 },
                 {
-                  "t": "tanween",
-                  "s": 0.8
+                  "t": "summarise",
+                  "s": 0.85
                 }
               ]
             },
             {
-              "ar": "العلم المؤنث",
-              "en": "Feminine proper nouns",
+              "ar": "الأفكار الفرعية وتفصيلها",
+              "en": "Supporting ideas and details",
+              "w": 2,
+              "askAr": "إيه علاقة الأفكار الفرعية بالفكرة الرئيسة؟",
+              "askEn": "How do supporting ideas relate to the main idea?",
+              "terms": [
+                {
+                  "t": "الأفكار الفرعية",
+                  "s": 1
+                },
+                {
+                  "t": "تفصيل",
+                  "s": 0.9
+                },
+                {
+                  "t": "أمثلة",
+                  "s": 0.8
+                },
+                {
+                  "t": "تدعم الفكرة",
+                  "s": 0.95
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "supporting ideas",
+                  "s": 1
+                },
+                {
+                  "t": "details",
+                  "s": 0.9
+                },
+                {
+                  "t": "examples",
+                  "s": 0.8
+                },
+                {
+                  "t": "support the main idea",
+                  "s": 0.95
+                }
+              ]
+            },
+            {
+              "ar": "الحجة والدليل",
+              "en": "Argument and evidence",
               "w": 3,
-              "askAr": "ليه فاطمة ومكة ممنوعين من الصرف؟",
-              "askEn": "Why are Fatima and Mecca mamnoo?",
+              "askAr": "إيه الفرق بين رأي الكاتب ودليل يقنع؟",
+              "askEn": "What is the difference between the writer's claim and real evidence?",
               "terms": [
                 {
-                  "t": "العلم المؤنث",
-                  "s": 1
-                },
-                {
-                  "t": "فاطمة",
-                  "s": 0.9
-                },
-                {
-                  "t": "مكة",
-                  "s": 0.85
-                },
-                {
-                  "t": "تاء التأنيث",
-                  "s": 0.9
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "feminine proper noun",
-                  "s": 1
-                },
-                {
-                  "t": "fatima",
-                  "s": 0.9
-                },
-                {
-                  "t": "mecca",
-                  "s": 0.85
-                }
-              ]
-            },
-            {
-              "ar": "صيغة منتهى الجموع",
-              "en": "The ultimate plural pattern",
-              "w": 3,
-              "askAr": "ادّي مثال على صيغة منتهى الجموع.",
-              "askEn": "Give an example of the ultimate plural pattern.",
-              "terms": [
-                {
-                  "t": "صيغة منتهى الجموع",
-                  "s": 1
-                },
-                {
-                  "t": "مفاعل",
+                  "t": "الحجة",
                   "s": 0.95
                 },
                 {
-                  "t": "مفاعيل",
-                  "s": 0.95
-                },
-                {
-                  "t": "مساجد",
-                  "s": 0.85
-                },
-                {
-                  "t": "مصابيح",
-                  "s": 0.85
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "ultimate plural",
+                  "t": "الدليل",
                   "s": 1
                 },
                 {
-                  "t": "mafa'il",
-                  "s": 0.95
-                },
-                {
-                  "t": "masaajid",
-                  "s": 0.85
-                }
-              ]
-            },
-            {
-              "ar": "الوصف على وزن أفعل",
-              "en": "Adjectives on the af'al pattern",
-              "w": 2,
-              "askAr": "إمتى الوصف على وزن أفعل يبقى ممنوع من الصرف؟",
-              "askEn": "When is an af'al-pattern adjective mamnoo?",
-              "terms": [
-                {
-                  "t": "أفعل التفضيل",
-                  "s": 0.95
-                },
-                {
-                  "t": "وزن أفعل",
+                  "t": "الاستشهاد",
                   "s": 0.9
                 },
                 {
-                  "t": "أحمر",
+                  "t": "برهان",
                   "s": 0.85
                 },
                 {
-                  "t": "أفضل",
+                  "t": "رأي",
                   "s": 0.8
                 }
               ],
               "termsEn": [
                 {
-                  "t": "comparative pattern",
+                  "t": "claim",
                   "s": 0.9
                 },
                 {
-                  "t": "af'al pattern",
-                  "s": 0.9
-                },
-                {
-                  "t": "ahmar",
-                  "s": 0.8
-                }
-              ]
-            },
-            {
-              "ar": "العلل: العلمية والعدل والتركيب",
-              "en": "The reasons: properness, deviation and compounding",
-              "w": 2,
-              "askAr": "اذكر علتين من علل منع الصرف.",
-              "askEn": "Name two reasons a noun is mamnoo.",
-              "terms": [
-                {
-                  "t": "العلمية",
-                  "s": 0.9
-                },
-                {
-                  "t": "العدل",
-                  "s": 0.9
-                },
-                {
-                  "t": "التركيب",
-                  "s": 0.85
-                },
-                {
-                  "t": "أحمد",
-                  "s": 0.7
-                },
-                {
-                  "t": "عمر",
-                  "s": 0.7
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "proper noun",
-                  "s": 0.9
-                },
-                {
-                  "t": "deviation",
-                  "s": 0.85
-                },
-                {
-                  "t": "compounding",
-                  "s": 0.85
-                }
-              ]
-            },
-            {
-              "ar": "إعرابه وإضافته أو دخول أل",
-              "en": "Its case markers with idafa or al-",
-              "w": 2,
-              "askAr": "إمتى الممنوع من الصرف يجر بالكسرة؟",
-              "askEn": "When is a mamnoo noun put in the genitive with a kasra?",
-              "terms": [
-                {
-                  "t": "يجر بالكسرة",
+                  "t": "evidence",
                   "s": 1
                 },
                 {
-                  "t": "مضاف",
+                  "t": "quotation",
                   "s": 0.9
                 },
                 {
-                  "t": "دخلت عليه أل",
-                  "s": 0.95
+                  "t": "proof",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "أسلوب الكاتب: خبري وإنشائي",
+              "en": "The writer's style: declarative and rhetorical",
+              "w": 2,
+              "askAr": "إيه الفرق بين الأسلوب الخبري والإنشائي؟",
+              "askEn": "What is the difference between a declarative and a rhetorical style?",
+              "terms": [
+                {
+                  "t": "الأسلوب الخبري",
+                  "s": 1
                 },
                 {
-                  "t": "علامة الجر الفتحة",
+                  "t": "الأسلوب الإنشائي",
+                  "s": 1
+                },
+                {
+                  "t": "أمر ونهي واستفهام",
+                  "s": 0.9
+                },
+                {
+                  "t": "يصحب تصديق",
+                  "s": 0.8
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "declarative",
+                  "s": 1
+                },
+                {
+                  "t": "rhetorical",
+                  "s": 0.9
+                },
+                {
+                  "t": "command and question",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "النقد والتقييم",
+              "en": "Critique and evaluation",
+              "w": 2,
+              "askAr": "إزاي تحكم على نص: إيه اللي يخليه مقنع؟",
+              "askEn": "How do you judge a text: what makes it convincing?",
+              "terms": [
+                {
+                  "t": "النقد",
+                  "s": 0.9
+                },
+                {
+                  "t": "التقييم",
+                  "s": 0.9
+                },
+                {
+                  "t": "مقنع",
+                  "s": 0.9
+                },
+                {
+                  "t": "تماسك النص",
                   "s": 0.9
                 }
               ],
               "termsEn": [
                 {
-                  "t": "kasra",
+                  "t": "critique",
                   "s": 0.9
                 },
                 {
-                  "t": "idafa",
-                  "s": 0.85
+                  "t": "evaluation",
+                  "s": 0.9
                 },
                 {
-                  "t": "with al-",
-                  "s": 0.85
+                  "t": "convincing",
+                  "s": 0.9
+                },
+                {
+                  "t": "coherence",
+                  "s": 0.9
+                }
+              ]
+            },
+            {
+              "ar": "تلخيص النص",
+              "en": "Summarising a text",
+              "w": 2,
+              "askAr": "إزاي تلخص نص في خمس جمل؟",
+              "askEn": "How do you summarise a text in five sentences?",
+              "terms": [
+                {
+                  "t": "التلخيص",
+                  "s": 1
+                },
+                {
+                  "t": "بأسلوبك",
+                  "s": 0.9
+                },
+                {
+                  "t": "من غير رأي شخصي",
+                  "s": 0.9
+                },
+                {
+                  "t": "النقاط الأساسية",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "summary",
+                  "s": 1
+                },
+                {
+                  "t": "in your own words",
+                  "s": 0.9
+                },
+                {
+                  "t": "key points",
+                  "s": 0.9
                 }
               ]
             }
           ],
-          "sampleAr": "الممنوع من الصرف هو الاسم اللي ما بينونش وبيجر بالفتحة. ومنه العلم المؤنث زي فاطمة، وصيغة منتهى الجموع زي مساجد.",
-          "sampleEn": "A mamnoo noun takes no tanween and is put in the genitive with a fatha. Examples are feminine proper nouns like Fatima and the plural pattern like masaajid."
-        },
-        {
-          "id": "ihyaa",
-          "ar": "مدرسة الإحياء والبعث",
-          "en": "The Revival school of poetry",
-          "points": [
-            {
-              "ar": "نشأة المدرسة وظروفها",
-              "en": "How the school began",
-              "w": 2,
-              "askAr": "إمتى ظهرت مدرسة الإحياء والبعث؟",
-              "askEn": "When did the Revival school appear?",
-              "terms": [
-                {
-                  "t": "الإحياء والبعث",
-                  "s": 0.95
-                },
-                {
-                  "t": "الكلاسيكية",
-                  "s": 0.9
-                },
-                {
-                  "t": "القرن التاسع عشر",
-                  "s": 0.85
-                },
-                {
-                  "t": "عصر النهضة",
-                  "s": 0.85
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "revival school",
-                  "s": 0.95
-                },
-                {
-                  "t": "classicism",
-                  "s": 0.9
-                },
-                {
-                  "t": "nineteenth century",
-                  "s": 0.85
-                }
-              ]
-            },
-            {
-              "ar": "البارودي رائد المدرسة",
-              "en": "al-Barudi as its leader",
-              "w": 2,
-              "askAr": "مين رائد مدرسة الإحياء والبعث؟",
-              "askEn": "Who led the Revival school?",
-              "terms": [
-                {
-                  "t": "البارودي",
-                  "s": 1
-                },
-                {
-                  "t": "رائد المدرسة",
-                  "s": 0.9
-                },
-                {
-                  "t": "بعث الشعر العربي",
-                  "s": 1
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "al-barudi",
-                  "s": 1
-                },
-                {
-                  "t": "leader of the school",
-                  "s": 0.9
-                },
-                {
-                  "t": "revived arabic poetry",
-                  "s": 1
-                }
-              ]
-            },
-            {
-              "ar": "المضمون: الأغراض القديمة",
-              "en": "Content: the classical themes",
-              "w": 3,
-              "askAr": "إيه الأغراض الشعرية اللي كتبوا فيها؟",
-              "askEn": "Which classical themes did they write about?",
-              "terms": [
-                {
-                  "t": "الأغراض القديمة",
-                  "s": 1
-                },
-                {
-                  "t": "المدح",
-                  "s": 0.8
-                },
-                {
-                  "t": "الرثاء",
-                  "s": 0.8
-                },
-                {
-                  "t": "الغزل",
-                  "s": 0.8
-                },
-                {
-                  "t": "الحكمة",
-                  "s": 0.8
-                },
-                {
-                  "t": "الفخر",
-                  "s": 0.8
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "classical themes",
-                  "s": 1
-                },
-                {
-                  "t": "praise",
-                  "s": 0.8
-                },
-                {
-                  "t": "elegy",
-                  "s": 0.8
-                },
-                {
-                  "t": "love poetry",
-                  "s": 0.8
-                },
-                {
-                  "t": "wisdom",
-                  "s": 0.8
-                }
-              ]
-            },
-            {
-              "ar": "الأسلوب: الجزالة والمحافظة على اللغة",
-              "en": "Style: vigour and classical language",
-              "w": 3,
-              "askAr": "إيه سمات أسلوب شعراء المدرسة؟",
-              "askEn": "What marks the style of the school's poets?",
-              "terms": [
-                {
-                  "t": "الجزالة",
-                  "s": 1
-                },
-                {
-                  "t": "فصاحة الألفاظ",
-                  "s": 0.95
-                },
-                {
-                  "t": "قوة العبارة",
-                  "s": 0.9
-                },
-                {
-                  "t": "المحافظة على اللغة",
-                  "s": 0.95
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "vigour",
-                  "s": 0.9
-                },
-                {
-                  "t": "classical vocabulary",
-                  "s": 0.9
-                },
-                {
-                  "t": "strong phrasing",
-                  "s": 0.85
-                }
-              ]
-            },
-            {
-              "ar": "الخيال الجزئي",
-              "en": "Partial imagery",
-              "w": 2,
-              "askAr": "إيه نوع الخيال عند شعراء الإحياء؟",
-              "askEn": "What kind of imagery did they use?",
-              "terms": [
-                {
-                  "t": "الخيال الجزئي",
-                  "s": 1
-                },
-                {
-                  "t": "التشبيه",
-                  "s": 0.8
-                },
-                {
-                  "t": "الصورة الجزئية",
-                  "s": 0.9
-                },
-                {
-                  "t": "الخيال الكلي",
-                  "s": 0.6
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "partial imagery",
-                  "s": 1
-                },
-                {
-                  "t": "simile",
-                  "s": 0.8
-                },
-                {
-                  "t": "single image",
-                  "s": 0.85
-                }
-              ]
-            },
-            {
-              "ar": "شعراء المدرسة",
-              "en": "The school's poets",
-              "w": 2,
-              "askAr": "اذكر شاعرين من مدرسة الإحياء.",
-              "askEn": "Name two poets of the Revival school.",
-              "terms": [
-                {
-                  "t": "حافظ إبراهيم",
-                  "s": 1
-                },
-                {
-                  "t": "أحمد شوقي",
-                  "s": 1
-                },
-                {
-                  "t": "أمير الشعراء",
-                  "s": 0.9
-                },
-                {
-                  "t": "شاعر النيل",
-                  "s": 0.9
-                }
-              ],
-              "termsEn": [
-                {
-                  "t": "hafez ibrahim",
-                  "s": 1
-                },
-                {
-                  "t": "ahmed shawqi",
-                  "s": 1
-                }
-              ]
-            }
-          ],
-          "sampleAr": "مدرسة الإحياء والبعث ظهرت في القرن التاسع عشر، ورائدها البارودي اللي بعت الشعر العربي من جديد. واتبعوا الأغراض القديمة زي المدح والرثاء والغزل.",
-          "sampleEn": "The Revival school appeared in the nineteenth century and al-Barudi led it by reviving Arabic poetry. Its poets kept the classical themes such as praise, elegy and love poetry."
+          "sampleAr": "لما نقرا نص، بنحدد الفكرة الرئيسة الأول، وبعدها الأفكار الفرعية اللي بتدعمها. وبنشوف الحجة والدليل اللي الكاتب بيقنع بيه. والأسلوب ممكن يكون خبري أو إنشائي، وفي الآخر بنلخص النص بأسلوبنا.",
+          "sampleEn": "When we read a text we first find the main idea, then the supporting ideas behind it. We look at the claim and the evidence the writer uses. The style may be declarative or rhetorical, and finally we summarise the text in our own words."
         }
       ]
     }
@@ -3216,4 +3716,4 @@ if (typeof module !== "undefined" && module.exports) { module.exports = (typeof 
 
 </script>
 </body>
-           </html>
+    </html>
