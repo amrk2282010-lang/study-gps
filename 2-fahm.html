@@ -1,0 +1,2412 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوصلة الفهم — بتقيس فهمك مش إجابتك</title>
+<meta name="description" content="أداة مجانية في المتصفح: تشرح الدرس بكلامك، والأداة تقيس تغطيتك للنقاط الأساسية، وتطلعلك الناقص بالاسم، وتبني خطة مراجعة على قد وقتك.">
+<meta name="theme-color" content="#0f3d3e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<style>
+:root{
+  --ink:#14212b;
+  --ink-soft:#4b5a66;
+  --ink-faint:#7b8894;
+  --paper:#f5f3ee;
+  --card:#ffffff;
+  --line:#e3ded4;
+  --line-soft:#efeae1;
+  --teal:#0f6b62;
+  --teal-dark:#0a4a44;
+  --indigo:#2b3a8f;
+  --gold:#b8791f;
+  --green:#1c7a4f;
+  --green-bg:#e8f5ee;
+  --amber:#9a6a12;
+  --amber-bg:#fdf2dc;
+  --red:#a63a2c;
+  --red-bg:#fbeae6;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(20,33,43,.05), 0 10px 30px -18px rgba(20,33,43,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 480px at 100% -10%, #e9f0ec 0%, rgba(233,240,236,0) 60%),
+    radial-gradient(900px 420px at 0% 0%, #f7efe1 0%, rgba(247,239,225,0) 55%),
+    var(--paper);
+  color:var(--ink);
+  font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;
+  line-height:1.75;
+  min-height:100vh;
+}
+h1,h2,h3{line-height:1.35;margin:0 0 .4rem;letter-spacing:-.2px}
+p{margin:0 0 .8rem}
+a{color:var(--teal-dark)}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hide{display:none !important}
+
+/* ---------- hero ---------- */
+.hero{padding:26px 0 10px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.98rem;color:var(--teal-dark)}
+.brand .mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(150deg,var(--teal) 0%,var(--indigo) 100%);display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(15,107,98,.9)}
+.brand .mark svg{display:block}
+.lang-switch{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lang-switch button{border:0;background:transparent;font:inherit;font-size:.82rem;padding:5px 13px;border-radius:999px;color:var(--ink-soft);cursor:pointer;transition:.18s}
+.lang-switch button.on{background:var(--teal-dark);color:#fff}
+.hero h1{font-size:clamp(1.7rem,5.4vw,2.5rem);letter-spacing:-.6px}
+.hero .lead{color:var(--ink-soft);font-size:1.02rem;max-width:46rem}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 4px}
+.facts li{font-size:.8rem;color:var(--teal-dark);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+/* ---------- cards ---------- */
+main{padding-bottom:40px}
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:24px 22px 22px;margin:16px 0;
+}
+.card .step{
+  position:absolute;top:-13px;inset-inline-start:20px;
+  width:28px;height:28px;border-radius:9px;background:var(--teal-dark);color:#fff;
+  display:grid;place-items:center;font-size:.85rem;font-weight:700;
+  box-shadow:0 6px 14px -8px rgba(10,74,68,.9);
+}
+.card h2{font-size:1.22rem;margin-bottom:.25rem}
+.hint{color:var(--ink-soft);font-size:.92rem}
+.hint.small{font-size:.82rem;color:var(--ink-faint)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- subjects & lessons ---------- */
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 18px}
+.subject{
+  border:1px solid var(--line);background:#fdfcf9;border-radius:14px;padding:12px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;
+  font:inherit;color:var(--ink);transition:.18s;text-align:center;
+}
+.subject svg{width:24px;height:24px;color:var(--teal)}
+.subject span{font-size:.9rem;font-weight:600}
+.subject .n{font-size:.72rem;color:var(--ink-faint);font-weight:500}
+.subject:hover{border-color:#cfd8d3;transform:translateY(-1px)}
+.subject.on{border-color:var(--teal);background:#f0f7f4;box-shadow:inset 0 0 0 1px var(--teal)}
+.subject.on svg{color:var(--teal-dark)}
+.lessons{display:flex;flex-direction:column;gap:8px}
+.lesson{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;
+  padding:11px 14px;cursor:pointer;background:#fff;transition:.16s;font:inherit;color:inherit;text-align:start;width:100%;
+}
+.lesson:hover{border-color:#cfd8d3;background:#fcfdfb}
+.lesson.on{border-color:var(--teal);background:#f4faf7;box-shadow:inset 0 0 0 1px var(--teal)}
+.lesson .dot{width:18px;height:18px;border-radius:50%;border:2px solid #cfd8d3;flex:0 0 auto;display:grid;place-items:center}
+.lesson.on .dot{border-color:var(--teal);background:var(--teal)}
+.lesson.on .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.lesson .txt{flex:1;min-width:0}
+.lesson .t{font-weight:600;font-size:.97rem}
+.lesson .s{font-size:.78rem;color:var(--ink-faint)}
+
+/* ---------- explanation ---------- */
+.brief{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f7faf8;border:1px solid var(--line-soft);
+  border-radius:13px;padding:10px 13px;margin:12px 0 14px;font-size:.85rem;color:var(--ink-soft);
+}
+.brief b{color:var(--teal-dark);font-weight:700}
+textarea{
+  width:100%;border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:.98rem;
+  line-height:1.9;background:#fdfcf9;color:var(--ink);resize:vertical;min-height:180px;
+}
+textarea:focus{outline:2px solid rgba(15,107,98,.35);outline-offset:1px;border-color:var(--teal)}
+.meta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:9px 0 4px;font-size:.8rem;color:var(--ink-faint)}
+.speak-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+button.mic{
+  display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:9px 16px;font:inherit;font-size:.88rem;font-weight:600;color:var(--teal-dark);cursor:pointer;transition:.16s;
+}
+button.mic:hover{border-color:#c9d4cf;background:#fbfdfc}
+button.mic svg{width:17px;height:17px}
+button.mic.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 0 0 rgba(166,58,44,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(166,58,44,.45)}70%{box-shadow:0 0 0 12px rgba(166,58,44,0)}100%{box-shadow:0 0 0 0 rgba(166,58,44,0)}}
+.mic-status{font-size:.8rem;color:var(--ink-soft)}
+.mic-note{margin:-2px 0 10px}
+.meta-row .spacer{flex:1}
+.link{background:none;border:0;font:inherit;font-size:.8rem;color:var(--teal-dark);cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+button.primary{
+  width:100%;border:0;border-radius:14px;padding:14px 18px;font:inherit;font-weight:700;font-size:1rem;color:#fff;
+  background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal) 55%,#1c7d72 100%);
+  cursor:pointer;box-shadow:0 12px 24px -16px rgba(10,74,68,.95);transition:.16s;margin-top:12px;
+}
+button.primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+button.primary:active{transform:translateY(0)}
+button.ghost{
+  border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 16px;font:inherit;font-size:.9rem;
+  color:var(--ink);cursor:pointer;transition:.16s;
+}
+button.ghost:hover{border-color:#c9d4cf;background:#fbfdfc}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions .ghost{flex:1 1 160px}
+
+/* ---------- result ---------- */
+.score-row{display:flex;align-items:center;gap:18px;margin:14px 0 6px;flex-wrap:wrap}
+.ring{position:relative;width:118px;height:118px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring .bg{stroke:#eee8dd}
+.ring .fg{stroke:url(#grad);stroke-linecap:round;transition:stroke-dashoffset .7s ease}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .val b{font-size:1.55rem;line-height:1;letter-spacing:-1px}
+.ring .val small{display:block;font-size:.66rem;color:var(--ink-faint);margin-top:2px}
+.score-text{flex:1;min-width:180px}
+.score-text .big{font-weight:700;font-size:1.02rem;margin-bottom:2px}
+.score-text p{font-size:.86rem;color:var(--ink-soft);margin:0 0 4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;color:var(--ink-soft);margin:6px 0 14px;border-top:1px solid var(--line-soft);padding-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.points{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+.pt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line-soft);border-radius:12px;padding:11px 13px;background:#fff}
+.pt .ic{width:22px;height:22px;border-radius:7px;flex:0 0 auto;display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:2px}
+.pt.ok{background:var(--green-bg);border-color:#d3ebdd}
+.pt.ok .ic{background:var(--green);color:#fff}
+.pt.part{background:var(--amber-bg);border-color:#f0e0bd}
+.pt.part .ic{background:var(--amber);color:#fff}
+.pt.miss{background:var(--red-bg);border-color:#f3d6cf}
+.pt.miss .ic{background:var(--red);color:#fff}
+.pt .body{flex:1;min-width:0}
+.pt .lbl{display:block;font-size:.92rem;font-weight:600;line-height:1.6}
+.pt .why{display:block;font-size:.78rem;color:var(--ink-soft);margin-top:3px;line-height:1.7}
+.pt .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.tag{font-size:.68rem;border-radius:999px;padding:2px 8px;background:#fff;border:1px solid rgba(0,0,0,.08);color:var(--ink-soft)}
+.tag.w{color:var(--gold);border-color:#efdfc4;background:#fffdf7}
+details.how{margin-top:16px;border-top:1px solid var(--line-soft);padding-top:12px}
+details.how summary{cursor:pointer;font-size:.86rem;font-weight:600;color:var(--teal-dark);list-style:none}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::before{content:"＋";margin-inline-end:7px;font-weight:400}
+details.how[open] summary::before{content:"－"}
+details.how .inner{font-size:.84rem;color:var(--ink-soft);padding:10px 0 0}
+details.how ul{margin:6px 0 0;padding-inline-start:20px}
+details.how li{margin-bottom:4px}
+
+/* ---------- plan ---------- */
+.field{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.field label{font-size:.92rem;font-weight:600}
+.field input{
+  width:110px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit;font-size:1rem;
+  background:#fdfcf9;text-align:center;
+}
+.field input:focus{outline:2px solid rgba(15,107,98,.35);border-color:var(--teal)}
+.plan-sum{background:#f7faf8;border:1px solid var(--line-soft);border-radius:13px;padding:12px 14px;font-size:.88rem;color:var(--ink-soft);margin:14px 0 4px}
+.plan-sum b{color:var(--teal-dark)}
+.plan{list-style:none;padding:0;margin:14px 0 0;position:relative}
+.plan::before{content:"";position:absolute;inset-inline-start:27px;top:8px;bottom:8px;width:2px;background:var(--line-soft)}
+.plan li{position:relative;padding:0 0 14px;display:flex;gap:12px}
+.plan .day{
+  width:56px;flex:0 0 auto;text-align:center;font-size:.7rem;font-weight:700;color:var(--teal-dark);
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 4px;position:relative;z-index:1;line-height:1.3;
+}
+.plan .day b{display:block;font-size:.95rem;line-height:1.2}
+.plan .item{flex:1;min-width:0;background:#fff;border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px}
+.plan .item .t{font-size:.93rem;font-weight:600;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.plan .item .mins{font-size:.72rem;color:var(--teal-dark);background:#eef5f2;border-radius:999px;padding:1px 8px;font-weight:700}
+.plan .item .r{display:block;font-size:.79rem;color:var(--ink-soft);margin-top:3px}
+.plan .item .ask{display:block;font-size:.79rem;color:var(--ink-faint);margin-top:5px;border-top:1px dashed var(--line);padding-top:5px;line-height:1.7}
+.plan .item.kick{background:#fffdf6;border-color:#efe3c6}
+.plan .item.kick .t{color:var(--gold)}
+.plan .item.defer{opacity:.72;border-style:dashed}
+.note{font-size:.79rem;color:var(--ink-faint);margin-top:14px;border-top:1px solid var(--line-soft);padding-top:10px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:22px 0 40px;margin-top:8px}
+footer p{font-size:.82rem;color:var(--ink-faint);margin:0 0 6px}
+footer .small{font-size:.78rem}
+footer a{color:var(--teal-dark)}
+
+@media (max-width:520px){
+  body{font-size:16px}
+  .card{padding:22px 16px 18px;border-radius:16px}
+  .subjects{gap:8px}
+  .subject{padding:10px 6px}
+  .subject span{font-size:.82rem}
+  .ring{width:104px;height:104px}
+  .plan .day{width:48px}
+  .score-row{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" fill="#fff" stroke="none"/></svg>
+        </span>
+        <span data-i18n="brand">بوصلة الفهم</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language / اللغة">
+        <button type="button" data-lang="ar" class="on">العربية</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+    </div>
+    <h1 data-i18n="h1">بتقيس فهمك، مش إجابتك</h1>
+    <p class="lead" data-i18n="lead">اختار درس، واشرحه بكلامك انت. الأداة تقارن شرحك بالنقاط الأساسية للدرس، تقولك نسبة تغطيتك، وتطلعلك النقاط الناقصة بالاسم، وتبني عليها خطة مراجعة على قد الساعات اللي عندك في الأسبوع.</p>
+    <ul class="facts">
+      <li data-i18n="fact1">من غير تسجيل ولا مفتاح API</li>
+      <li data-i18n="fact2">كل الحساب في المتصفح</li>
+      <li data-i18n="fact3">شرحك ما بيسيبش جهازك</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="pickCard">
+    <div class="step">1</div>
+    <h2 data-i18n="pickTitle">اختار المادة والدرس</h2>
+    <p class="hint" data-i18n="pickHint">تلات مواد، وتلات دروس في كل مادة. الدرس اللي تختاره هو اللي هتقيس فهمك فيه.</p>
+    <div class="subjects" id="subjects"></div>
+    <div class="lessons" id="lessons"></div>
+  </section>
+
+  <section class="card hide" id="explainCard">
+    <div class="step">2</div>
+    <h2 data-i18n="explainTitle">اشرح الدرس بكلامك</h2>
+    <p class="hint" data-i18n="explainHint">من غير ما تبص في الكتاب. اكتب زي ما كنت بتشرح لصاحبك: إيه الفكرة، وليه بتحصل، وإيه العلاقة بين الحاجات.</p>
+    <div class="brief" id="lessonBrief"></div>
+    <div class="speak-row">
+      <button type="button" class="mic hide" id="micBtn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg>
+        <span id="micLabel" data-i18n="micStart">اتكلم بدل الكتابة</span>
+      </button>
+      <span class="mic-status" id="micStatus" role="status" aria-live="polite"></span>
+    </div>
+    <p class="hint small mic-note hide" id="micNote" data-i18n="micNote">التعرف على الصوت بيستخدم خدمة المتصفح نفسه، وممكن يحتاج إنترنت. لو مش شغال، اكتب شرحك عادي.</p>
+    <label class="sr-only" for="explain" data-i18n="explainLabel">شرحك للدرس</label>
+    <textarea id="explain" rows="8" data-i18n-placeholder="explainPlaceholder"></textarea>
+    <div class="meta-row">
+      <span id="wordCount">0</span>
+      <span class="spacer"></span>
+      <button type="button" class="link" id="sampleBtn" data-i18n="sampleBtn">املا مثال</button>
+      <button type="button" class="link" id="clearBtn" data-i18n="clearBtn">امسح</button>
+    </div>
+    <button type="button" class="primary" id="analyze" data-i18n="analyzeBtn">حلّل شرحى</button>
+    <p class="hint small" data-i18n="analyzeHint">المطابقة بتتم بقواعد نصية على كلمات الشرح ومرادفاتها، فممكن تفوتها صياغة غريبة. النتيجة مساعدة للمراجعة، مش تصحيح رسمي.</p>
+  </section>
+
+  <section class="card hide" id="resultCard">
+    <div class="step">3</div>
+    <h2 data-i18n="resultTitle">نتيجة الفهم</h2>
+    <div class="score-row">
+      <div class="ring">
+        <svg width="118" height="118" viewBox="0 0 118 118" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0a4a44"/>
+              <stop offset="55%" stop-color="#0f6b62"/>
+              <stop offset="100%" stop-color="#2b3a8f"/>
+            </linearGradient>
+          </defs>
+          <circle class="bg" cx="59" cy="59" r="50" fill="none" stroke-width="10"/>
+          <circle class="fg" id="ringFg" cx="59" cy="59" r="50" fill="none" stroke-width="10" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+        </svg>
+        <div class="val"><div><b id="covPct">0%</b><small data-i18n="coverage">نسبة التغطية</small></div></div>
+      </div>
+      <div class="score-text">
+        <div class="big" id="scoreLine"></div>
+        <p id="scoreSub"></p>
+        <p id="scoreExtra"></p>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--green)"></i><span data-i18n="legOk">مغطاة</span></span>
+      <span><i style="background:var(--amber)"></i><span data-i18n="legPart">جزئية</span></span>
+      <span><i style="background:var(--red)"></i><span data-i18n="legMiss">ناقصة</span></span>
+    </div>
+    <ul class="points" id="pointsList"></ul>
+    <details class="how">
+      <summary data-i18n="howTitle">إزاي الحساب بيشتغل؟</summary>
+      <div class="inner">
+        <p data-i18n="howLead">مفيش نموذج لغوي كبير ولا خدمة مدفوعة. فيه طبقات قواعد بسيطة وشفافة:</p>
+        <ul>
+          <li data-i18n="how1">تطبيع عربي: شيل التشكيل، وتوحيد الهمزات (أ إ آ → ا)، والتاء المربوطة (ة → ه)، والياء (ى → ي)، وتوحيد الأرقام.</li>
+          <li data-i18n="how2">مرادفات لكل نقطة: النقطة بتتغطى لو ظهر أي مرادف من مرادفاتها، مش لازم نفس صياغة الكتاب.</li>
+          <li data-i18n="how3">تغطية جزئية: لو ظهر جزء من المصطلح أو كلماته الأساسية بس، النقطة بتتحسب جزئية مش كاملة.</li>
+          <li data-i18n="how4">وزن لكل نقطة: النقطة الأساسية وزنها ٣ وبتأثر في النسبة أكتر من نقطة وزنها ٢.</li>
+        </ul>
+        <p data-i18n="howNote">النسب تقديرية، والهدف منها ترتيب مراجعتك مش إصدار حكم على مستواك.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="card hide" id="planCard">
+    <div class="step">4</div>
+    <h2 data-i18n="planTitle">خطة على قد وقتك</h2>
+    <p class="hint" data-i18n="planHint">الخطة بتتبني على الفجوات اللي فوق: الناقص الأول، وبعده الجزئي، وكل خطوة مكتوب جنبها ليه اختارها.</p>
+    <div class="field">
+      <label for="hoursWeek" data-i18n="hoursLabel">كام ساعة تقدر تذاكر في الأسبوع؟</label>
+      <input type="number" id="hoursWeek" min="0.5" max="30" step="0.5" value="6" inputmode="decimal">
+    </div>
+    <button type="button" class="primary" id="buildPlan" data-i18n="buildPlanBtn">اعمل الخطة</button>
+    <div id="planOut" class="hide">
+      <div class="plan-sum" id="planSummary"></div>
+      <ol class="plan" id="planList"></ol>
+      <div class="actions">
+        <button type="button" class="ghost" id="exportBtn" data-i18n="exportBtn">صدّر الخطة كملف نصي</button>
+        <button type="button" class="ghost" id="againBtn" data-i18n="againBtn">درس تاني</button>
+      </div>
+      <div class="note" data-i18n="planNote">الخطة اقتراح للترتيب، مش وعد بدرجة. اللي بيفرق فعلًا إنك تشرح الدرس بصوت عالي كل يوم.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="footerText">بوصلة الفهم — مشروع الطالب عمرو للبرنامج الرئاسي لتأهيل النشء للقيادة. أداة مجانية، والكود مفتوح.</p>
+    <p class="small"><a href="index.html" data-i18n="linkHome">بوصلة المذاكرة</a> · <a href="https://github.com/amrk2282010-lang/study-gps" data-i18n="linkCode">الكود على GitHub</a></p>
+  </div>
+</footer>
+<script>
+/* بوصلة الفهم — بيانات الدروس التجريبية.
+   Understanding Compass — lesson key-point data (experimental sample content).
+   كل نقطة: العنوان + وزن (2 أو 3) + مرادفات عربي/إنجليزي بقوة إشارة s + سؤال تختبر بيه نفسك. */
+
+(typeof window !== "undefined" ? window : globalThis).FAHM_DATA = {
+  version: "0.1.0",
+  note: "sample",
+  subjects: [
+    {
+      id: "physics",
+      ar: "الفيزياء",
+      en: "Physics",
+      icon: "atom",
+      lessons: [
+        {
+          id: "motion",
+          ar: "الحركة في خط مستقيم",
+          en: "Motion in a straight line",
+          points: [
+            {
+              ar: "الفرق بين المسافة والإزاحة",
+              en: "Distance vs. displacement",
+              w: 3,
+              askAr: "اشرح الفرق بمثال: مشيت ٣ متر ورجعت لنفس النقطة.",
+              askEn: "Explain with an example: you walk 3 m and return to the same spot.",
+              terms: [
+                { t: "المسافة والإزاحة", s: 1 },
+                { t: "الإزاحة كمية متجهة", s: 0.9 },
+                { t: "المسافة كمية قياسية", s: 0.9 },
+                { t: "اتجاه الإزاحة", s: 0.7 },
+                { t: "كمية متجهة", s: 0.5 },
+                { t: "كمية قياسية", s: 0.5 }
+              ],
+              termsEn: [
+                { t: "distance and displacement", s: 1 },
+                { t: "displacement is a vector", s: 0.9 },
+                { t: "distance is a scalar", s: 0.9 },
+                { t: "scalar", s: 0.45 },
+                { t: "vector", s: 0.45 }
+              ]
+            },
+            {
+              ar: "السرعة المتوسطة = الإزاحة ÷ الزمن",
+              en: "Average velocity = displacement ÷ time",
+              w: 3,
+              askAr: "احسب سرعة متوسطة لقطار قطع ١٢٠ كم في ساعتين.",
+              askEn: "Compute the average velocity of a train covering 120 km in 2 hours.",
+              terms: [
+                { t: "السرعة المتوسطة", s: 0.95 },
+                { t: "الإزاحة على الزمن", s: 1 },
+                { t: "معدل التغير في الإزاحة", s: 1 },
+                { t: "المسافة على الزمن", s: 0.6 },
+                { t: "كمية الحركة", s: 0.4 }
+              ],
+              termsEn: [
+                { t: "average velocity", s: 0.95 },
+                { t: "displacement over time", s: 1 },
+                { t: "rate of change of displacement", s: 1 },
+                { t: "distance over time", s: 0.55 }
+              ]
+            },
+            {
+              ar: "السرعة اللحظية والفرق بينها وبين المتوسطة",
+              en: "Instantaneous vs. average velocity",
+              w: 2,
+              askAr: "إيه الفرق بين قراءة عدّاد العربية وسرعتك المتوسطة في الرحلة؟",
+              askEn: "What is the difference between a car's speedometer reading and average velocity for a trip?",
+              terms: [
+                { t: "السرعة اللحظية", s: 1 },
+                { t: "السرعة في لحظة", s: 0.95 },
+                { t: "عدّاد السرعة", s: 0.8 },
+                { t: "سرعة لحظية", s: 0.95 }
+              ],
+              termsEn: [
+                { t: "instantaneous velocity", s: 1 },
+                { t: "speedometer", s: 0.8 },
+                { t: "at a moment", s: 0.7 }
+              ]
+            },
+            {
+              ar: "التسارع = التغير في السرعة ÷ الزمن",
+              en: "Acceleration = change in velocity ÷ time",
+              w: 3,
+              askAr: "عربية سرعتها زادت من ٥ لـ ١٥ م/ث في ٥ ثواني، احسب تسارعها.",
+              askEn: "A car speeds up from 5 to 15 m/s in 5 s. Find its acceleration.",
+              terms: [
+                { t: "التسارع", s: 0.95 },
+                { t: "التغير في السرعة على الزمن", s: 1 },
+                { t: "معدل التغير في السرعة", s: 1 },
+                { t: "متر لكل ثانية تربيع", s: 0.85 },
+                { t: "م/ث2", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "acceleration", s: 0.95 },
+                { t: "change in velocity over time", s: 1 },
+                { t: "rate of change of velocity", s: 1 },
+                { t: "m/s2", s: 0.8 }
+              ]
+            },
+            {
+              ar: "التسارع المنتظم ومعادلات الحركة",
+              en: "Uniform acceleration and the equations of motion",
+              w: 2,
+              askAr: "امتى نستخدم معادلات الحركة؟ وإيه معنى التسارع المنتظم؟",
+              askEn: "When do we use the equations of motion? What does uniform acceleration mean?",
+              terms: [
+                { t: "تسارع منتظم", s: 1 },
+                { t: "معادلات الحركة", s: 1 },
+                { t: "عجلة منتظمة", s: 0.9 },
+                { t: "تسارع ثابت", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "uniform acceleration", s: 1 },
+                { t: "equations of motion", s: 1 },
+                { t: "constant acceleration", s: 0.9 }
+              ]
+            },
+            {
+              ar: "قراءة التمثيل البياني للحركة",
+              en: "Reading motion graphs",
+              w: 2,
+              askAr: "في منحنى السرعة والزمن، إيه اللي بيمثله الميل والمساحة تحت المنحنى؟",
+              askEn: "On a velocity-time graph, what do the slope and the area under the line represent?",
+              terms: [
+                { t: "التمثيل البياني", s: 0.8 },
+                { t: "منحنى السرعة والزمن", s: 1 },
+                { t: "الميل", s: 0.7 },
+                { t: "المساحة تحت المنحنى", s: 0.95 }
+              ],
+              termsEn: [
+                { t: "velocity-time graph", s: 1 },
+                { t: "slope", s: 0.7 },
+                { t: "area under the curve", s: 0.95 }
+              ]
+            }
+          ],
+          sampleAr: "المسافة هي طول المسار اللي مشيته، أما الإزاحة فهي التغير في الموضع وممكن تكون صفر لو رجعت لنفس النقطة. والسرعة المتوسطة بنحسبها بقسمة الإزاحة على الزمن. والتسارع هو التغير في السرعة على الزمن.",
+          sampleEn: "Distance is the length of the path you moved, while displacement is the change in position and can be zero if you return to the start. Average velocity is displacement over time. Acceleration is the change in velocity over time."
+        },
+        {
+          id: "newton",
+          ar: "قوانين نيوتن للحركة",
+          en: "Newton's laws of motion",
+          points: [
+            {
+              ar: "القانون الأول: القصور الذاتي",
+              en: "First law: inertia",
+              w: 3,
+              askAr: "ليه راكب العربية بيتقدم لقدام لما السواق يفرمل فجأة؟",
+              askEn: "Why does a passenger lean forward when the driver brakes suddenly?",
+              terms: [
+                { t: "القانون الأول", s: 0.9 },
+                { t: "القصور الذاتي", s: 1 },
+                { t: "تستمر في حالتها", s: 0.9 },
+                { t: "قوة محصلة تساوي صفر", s: 0.9 },
+                { t: "الاتزان", s: 0.5 }
+              ],
+              termsEn: [
+                { t: "first law", s: 0.9 },
+                { t: "inertia", s: 1 },
+                { t: "net force is zero", s: 0.9 },
+                { t: "remains at rest or in uniform motion", s: 1 }
+              ]
+            },
+            {
+              ar: "القانون الثاني: القوة = الكتلة × التسارع",
+              en: "Second law: force = mass × acceleration",
+              w: 3,
+              askAr: "لو زوّدت القوة على نفس الكتلة، إيه اللي بيحصل للتسارع؟",
+              askEn: "If you double the force on the same mass, what happens to the acceleration?",
+              terms: [
+                { t: "القانون الثاني", s: 0.9 },
+                { t: "القوة تساوي الكتلة في التسارع", s: 1 },
+                { t: "القوة المؤثرة", s: 0.7 },
+                { t: "الكتلة والتسارع", s: 0.9 },
+                { t: "ق = ك × ت", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "second law", s: 0.9 },
+                { t: "force equals mass times acceleration", s: 1 },
+                { t: "f=ma", s: 1 },
+                { t: "net force", s: 0.7 }
+              ]
+            },
+            {
+              ar: "القانون الثالث: لكل فعل رد فعل",
+              en: "Third law: action and reaction",
+              w: 3,
+              askAr: "ليه الصاروخ بيطلع لفوق وهو بيقذف غاز لتحت؟",
+              askEn: "Why does a rocket rise while it pushes gas downward?",
+              terms: [
+                { t: "القانون الثالث", s: 0.9 },
+                { t: "الفعل ورد الفعل", s: 1 },
+                { t: "رد الفعل", s: 0.95 },
+                { t: "متساويتان في المقدار ومتعاكستان في الاتجاه", s: 1 }
+              ],
+              termsEn: [
+                { t: "third law", s: 0.9 },
+                { t: "action and reaction", s: 1 },
+                { t: "equal and opposite", s: 1 }
+              ]
+            },
+            {
+              ar: "الفرق بين الوزن والكتلة",
+              en: "Weight vs. mass",
+              w: 2,
+              askAr: "إيه اللي بيتغير لو رحت القمر: الوزن ولا الكتلة؟",
+              askEn: "What changes on the Moon: weight or mass?",
+              terms: [
+                { t: "الوزن", s: 0.75 },
+                { t: "الكتلة", s: 0.7 },
+                { t: "عجلة الجاذبية", s: 0.85 },
+                { t: "الوزن قوة", s: 0.95 },
+                { t: "الكتلة مقدار المادة", s: 0.95 }
+              ],
+              termsEn: [
+                { t: "weight", s: 0.75 },
+                { t: "mass", s: 0.7 },
+                { t: "gravity", s: 0.85 },
+                { t: "weight is a force", s: 0.95 }
+              ]
+            },
+            {
+              ar: "قوة الاحتكاك",
+              en: "Friction",
+              w: 2,
+              askAr: "إمتى الاحتكاك بيفيد وإمتى بيضر؟ وإيه اللي بيحدده؟",
+              askEn: "When does friction help and when does it hurt? What sets its size?",
+              terms: [
+                { t: "الاحتكاك", s: 1 },
+                { t: "قوة الاحتكاك", s: 0.95 },
+                { t: "معامل الاحتكاك", s: 0.95 },
+                { t: "خشونة السطح", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "friction", s: 1 },
+                { t: "coefficient of friction", s: 0.95 },
+                { t: "roughness", s: 0.8 }
+              ]
+            },
+            {
+              ar: "المحصلة والقوى المتزنة",
+              en: "Resultant and balanced forces",
+              w: 2,
+              askAr: "قوتين ٦ و ٤ نيوتن على نفس الجسم في اتجاهين متعاكسين، المحصلة كام؟",
+              askEn: "Two forces of 6 N and 4 N act in opposite directions. What is the resultant?",
+              terms: [
+                { t: "المحصلة", s: 0.95 },
+                { t: "القوى المتزنة", s: 1 },
+                { t: "جمع القوى", s: 0.9 },
+                { t: "اتجاهين متعاكسين", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "resultant", s: 0.95 },
+                { t: "balanced forces", s: 1 },
+                { t: "opposite directions", s: 0.85 }
+              ]
+            }
+          ],
+          sampleAr: "القانون الأول بيقول إن الجسم يفضل على حاله لو القوة المحصلة عليه صفر، وده اللي اسمه القصور الذاتي. والقانون الثاني بيقول إن القوة بتساوي الكتلة في التسارع. والاحتكاك قوة بتقاوم الحركة بين السطحين.",
+          sampleEn: "The first law says an object keeps its state when the net force is zero, and that is inertia. The second law says force equals mass times acceleration. Friction is a force that opposes motion between two surfaces."
+        },
+        {
+          id: "energy",
+          ar: "الشغل والطاقة والقدرة",
+          en: "Work, energy and power",
+          points: [
+            {
+              ar: "الشغل = القوة × الإزاحة في اتجاه القوة",
+              en: "Work = force × displacement along the force",
+              w: 3,
+              askAr: "ليه شايل شنطة وواقف مكانك شغلك صفر؟",
+              askEn: "Why is the work you do holding a bag while standing still zero?",
+              terms: [
+                { t: "الشغل", s: 0.9 },
+                { t: "القوة في الإزاحة", s: 1 },
+                { t: "الجول", s: 0.85 },
+                { t: "قوة عمودية على الإزاحة", s: 0.95 }
+              ],
+              termsEn: [
+                { t: "work", s: 0.9 },
+                { t: "force times displacement", s: 1 },
+                { t: "joule", s: 0.85 },
+                { t: "perpendicular", s: 0.8 }
+              ]
+            },
+            {
+              ar: "القدرة = الشغل ÷ الزمن",
+              en: "Power = work ÷ time",
+              w: 2,
+              askAr: "اتنين طلعوا نفس السلم، واحد في دقيقة والتاني في ٣ دقايق. مين قدرته أكبر؟",
+              askEn: "Two people climb the same stairs, one in 1 minute and one in 3. Who has greater power?",
+              terms: [
+                { t: "القدرة", s: 0.95 },
+                { t: "الوات", s: 0.85 },
+                { t: "الشغل على الزمن", s: 1 },
+                { t: "معدل بذل الشغل", s: 1 }
+              ],
+              termsEn: [
+                { t: "power", s: 0.95 },
+                { t: "watt", s: 0.85 },
+                { t: "work over time", s: 1 },
+                { t: "rate of doing work", s: 1 }
+              ]
+            },
+            {
+              ar: "طاقة الحركة",
+              en: "Kinetic energy",
+              w: 3,
+              askAr: "لو السرعة اتضاعفت، طاقة الحركة بتزيد كام مرة؟",
+              askEn: "If the speed doubles, by what factor does kinetic energy change?",
+              terms: [
+                { t: "طاقة الحركة", s: 1 },
+                { t: "الطاقة الحركية", s: 0.95 },
+                { t: "نصف الكتلة في مربع السرعة", s: 1 },
+                { t: "½ ك ع2", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "kinetic energy", s: 1 },
+                { t: "half mass times velocity squared", s: 1 },
+                { t: "1/2mv2", s: 0.9 }
+              ]
+            },
+            {
+              ar: "طاقة الوضع",
+              en: "Potential energy",
+              w: 3,
+              askAr: "كتاب على رف عالي، إيه اللي بيخلي عنده طاقة وضع؟",
+              askEn: "A book on a high shelf: what gives it potential energy?",
+              terms: [
+                { t: "طاقة الوضع", s: 1 },
+                { t: "الطاقة الكامنة", s: 0.95 },
+                { t: "كتلة في عجلة الجاذبية في الارتفاع", s: 1 },
+                { t: "ك ج ع", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "potential energy", s: 1 },
+                { t: "stored energy", s: 0.9 },
+                { t: "mass times gravity times height", s: 1 },
+                { t: "mgh", s: 0.9 }
+              ]
+            },
+            {
+              ar: "قانون حفظ الطاقة",
+              en: "Conservation of energy",
+              w: 3,
+              askAr: "كرة بتقع من ارتفاع، إزاي الطاقة بتتحول من صورة لصورة؟",
+              askEn: "A ball falls: how does the energy change form along the way?",
+              terms: [
+                { t: "حفظ الطاقة", s: 1 },
+                { t: "الطاقة لا تفنى ولا تستحدث", s: 1 },
+                { t: "تحول الطاقة", s: 0.9 },
+                { t: "من صورة لصورة", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "conservation of energy", s: 1 },
+                { t: "energy cannot be created or destroyed", s: 1 },
+                { t: "transforms", s: 0.85 }
+              ]
+            },
+            {
+              ar: "العلاقة بين الشغل والطاقة",
+              en: "Work-energy relation",
+              w: 2,
+              askAr: "الشغل المبذول على جسم بيروح فين؟",
+              askEn: "Where does the work done on an object go?",
+              terms: [
+                { t: "الشغل المبذول يساوي التغير في الطاقة", s: 1 },
+                { t: "التغير في طاقة الحركة", s: 0.95 },
+                { t: "نظرية الشغل والطاقة", s: 1 }
+              ],
+              termsEn: [
+                { t: "work equals the change in kinetic energy", s: 1 },
+                { t: "work-energy theorem", s: 1 }
+              ]
+            }
+          ],
+          sampleAr: "الشغل بيحصل لما قوة تحرك الجسم مسافة، ووحدته الجول. والقدرة هي الشغل على الزمن. وطاقة الحركة بتعتمد على الكتلة والسرعة.",
+          sampleEn: "Work happens when a force moves an object, measured in joules. Power is work over time. Kinetic energy depends on mass and speed."
+        }
+      ]
+    },
+    {
+      id: "chemistry",
+      ar: "الكيمياء",
+      en: "Chemistry",
+      icon: "flask",
+      lessons: [
+        {
+          id: "atom",
+          ar: "التركيب الذري والتوزيع الإلكتروني",
+          en: "Atomic structure and electron configuration",
+          points: [
+            {
+              ar: "مكونات الذرة",
+              en: "Parts of the atom",
+              w: 3,
+              askAr: "فين مكان كل جسيم جوه الذرة وإيه شحنته؟",
+              askEn: "Where does each particle sit in the atom, and what is its charge?",
+              terms: [
+                { t: "البروتون", s: 0.85 },
+                { t: "النيوترون", s: 0.85 },
+                { t: "الإلكترون", s: 0.85 },
+                { t: "النواة", s: 0.75 },
+                { t: "موجبة الشحنة", s: 0.7 },
+                { t: "سالبة الشحنة", s: 0.7 }
+              ],
+              termsEn: [
+                { t: "proton", s: 0.85 },
+                { t: "neutron", s: 0.85 },
+                { t: "electron", s: 0.85 },
+                { t: "nucleus", s: 0.75 }
+              ]
+            },
+            {
+              ar: "العدد الذري والعدد الكتلي",
+              en: "Atomic number and mass number",
+              w: 3,
+              askAr: "العدد الذري بيرتبط بعدد إيه؟ والكتلي؟",
+              askEn: "The atomic number counts what? And the mass number?",
+              terms: [
+                { t: "العدد الذري", s: 1 },
+                { t: "العدد الكتلي", s: 1 },
+                { t: "عدد البروتونات", s: 0.9 },
+                { t: "عدد النيوترونات", s: 0.8 },
+                { t: "بروتونات ونيوترونات", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "atomic number", s: 1 },
+                { t: "mass number", s: 1 },
+                { t: "number of protons", s: 0.9 },
+                { t: "protons plus neutrons", s: 0.9 }
+              ]
+            },
+            {
+              ar: "النظائر",
+              en: "Isotopes",
+              w: 2,
+              askAr: "إيه اللي بيتشابه وإيه اللي بيختلف بين نظيرين لنفس العنصر؟",
+              askEn: "What is the same and what differs between two isotopes of one element?",
+              terms: [
+                { t: "النظائر", s: 1 },
+                { t: "نفس العدد الذري", s: 0.9 },
+                { t: "اختلاف عدد النيوترونات", s: 1 },
+                { t: "نفس عدد البروتونات", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "isotopes", s: 1 },
+                { t: "same atomic number", s: 0.9 },
+                { t: "different number of neutrons", s: 1 }
+              ]
+            },
+            {
+              ar: "مستويات الطاقة والأغلفة",
+              en: "Energy levels and shells",
+              w: 3,
+              askAr: "ليه الإلكترونات بتدور في مستويات مش أي مكان؟",
+              askEn: "Why do electrons occupy distinct levels rather than any distance?",
+              terms: [
+                { t: "مستويات الطاقة", s: 1 },
+                { t: "الأغلفة", s: 0.85 },
+                { t: "المدارات", s: 0.7 },
+                { t: "طاقة محددة", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "energy levels", s: 1 },
+                { t: "shells", s: 0.85 },
+                { t: "orbitals", s: 0.7 }
+              ]
+            },
+            {
+              ar: "التوزيع الإلكتروني (2, 8, 8)",
+              en: "Electron configuration (2, 8, 8)",
+              w: 3,
+              askAr: "اكتب التوزيع الإلكتروني لعنصر عدده الذري ١١.",
+              askEn: "Write the electron configuration of the element with atomic number 11.",
+              terms: [
+                { t: "التوزيع الإلكتروني", s: 1 },
+                { t: "2 8 8", s: 0.9 },
+                { t: "إلكترونات المستوى الأخير", s: 0.9 },
+                { t: "ثمانية إلكترونات", s: 0.75 }
+              ],
+              termsEn: [
+                { t: "electron configuration", s: 1 },
+                { t: "2,8,8", s: 0.9 },
+                { t: "outermost level", s: 0.85 }
+              ]
+            },
+            {
+              ar: "علاقة التوزيع بالجدول الدوري",
+              en: "Configuration and the periodic table",
+              w: 2,
+              askAr: "عدد إلكترونات المستوى الأخير بيحدد مكان العنصر فين؟",
+              askEn: "How does the number of outer electrons place an element in the table?",
+              terms: [
+                { t: "عدد إلكترونات التكافؤ", s: 1 },
+                { t: "المجموعة", s: 0.8 },
+                { t: "الدورة", s: 0.8 },
+                { t: "مستوى الطاقة الأخير", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "valence electrons", s: 1 },
+                { t: "group", s: 0.8 },
+                { t: "period", s: 0.8 }
+              ]
+            }
+          ],
+          sampleAr: "الذرة فيها نواة فيها بروتونات ونيوترونات، وحواليها إلكترونات سالبة. والعدد الذري هو عدد البروتونات، والعدد الكتلي هو مجموع البروتونات والنيوترونات. والإلكترونات بتتوزع على مستويات الطاقة.",
+          sampleEn: "The atom has a nucleus with protons and neutrons, and negative electrons around it. The atomic number is the number of protons, and the mass number is protons plus neutrons. Electrons are arranged in energy levels."
+        },
+        {
+          id: "periodic",
+          ar: "الجدول الدوري والخواص الدورية",
+          en: "The periodic table and periodic properties",
+          points: [
+            {
+              ar: "أساس ترتيب العناصر: العدد الذري",
+              en: "Elements are ordered by atomic number",
+              w: 2,
+              askAr: "ليه العناصر مرتبة بالعدد الذري مش بالكتلة؟",
+              askEn: "Why are elements ordered by atomic number rather than mass?",
+              terms: [
+                { t: "العدد الذري", s: 0.85 },
+                { t: "ترتيب العناصر", s: 0.95 },
+                { t: "مندليف", s: 0.8 },
+                { t: "موزلي", s: 0.8 },
+                { t: "تصاعدي", s: 0.7 }
+              ],
+              termsEn: [
+                { t: "atomic number", s: 0.85 },
+                { t: "increasing order", s: 0.8 },
+                { t: "mendeleev", s: 0.8 },
+                { t: "moseley", s: 0.8 }
+              ]
+            },
+            {
+              ar: "الدورات والمجموعات",
+              en: "Periods and groups",
+              w: 3,
+              askAr: "إيه الفرق بين الدورة والمجموعة؟",
+              askEn: "What is the difference between a period and a group?",
+              terms: [
+                { t: "الدورة", s: 0.85 },
+                { t: "المجموعة", s: 0.85 },
+                { t: "الصف الأفقي", s: 0.95 },
+                { t: "العمود الرأسي", s: 0.95 },
+                { t: "خواص متشابهة", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "period", s: 0.85 },
+                { t: "group", s: 0.85 },
+                { t: "horizontal row", s: 0.95 },
+                { t: "vertical column", s: 0.95 }
+              ]
+            },
+            {
+              ar: "الفلزات واللافلزات وأشباه الفلزات",
+              en: "Metals, non-metals and metalloids",
+              w: 3,
+              askAr: "إيه الفرق في التوصيل واللمعان بين الفلز واللافلز؟",
+              askEn: "How do metals and non-metals differ in conduction and shine?",
+              terms: [
+                { t: "الفلزات", s: 0.9 },
+                { t: "اللافلزات", s: 0.9 },
+                { t: "أشباه الفلزات", s: 0.95 },
+                { t: "توصيل الكهرباء", s: 0.75 },
+                { t: "قابلية الطرق", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "metals", s: 0.9 },
+                { t: "non-metals", s: 0.9 },
+                { t: "metalloids", s: 0.95 },
+                { t: "conduct", s: 0.7 }
+              ]
+            },
+            {
+              ar: "نصف قطر الذرة",
+              en: "Atomic radius",
+              w: 2,
+              askAr: "نصف القطر بيصغر ولا بيكبر لما نمشي في الدورة من الشمال لليمين؟",
+              askEn: "Does atomic radius grow or shrink across a period?",
+              terms: [
+                { t: "نصف القطر", s: 1 },
+                { t: "الحجم الذري", s: 0.85 },
+                { t: "نصف قطر الذرة", s: 1 }
+              ],
+              termsEn: [
+                { t: "atomic radius", s: 1 },
+                { t: "atomic size", s: 0.85 }
+              ]
+            },
+            {
+              ar: "جهد التأين والكهروسالبية",
+              en: "Ionization energy and electronegativity",
+              w: 2,
+              askAr: "إيه اللي بيحصل لجهد التأين كل ما نقرب من الغاز النبيل؟",
+              askEn: "What happens to ionization energy as you approach a noble gas?",
+              terms: [
+                { t: "جهد التأين", s: 0.95 },
+                { t: "الكهروسالبية", s: 1 },
+                { t: "الميل الإلكتروني", s: 0.95 },
+                { t: "جذب الإلكترونات", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "ionization energy", s: 0.95 },
+                { t: "electronegativity", s: 1 },
+                { t: "electron affinity", s: 0.9 }
+              ]
+            },
+            {
+              ar: "خواص المجموعات: القلويات والهالوجينات والغازات النبيلة",
+              en: "Group families: alkali metals, halogens, noble gases",
+              w: 2,
+              askAr: "ليه الغازات النبيلة ما بتتفاعلش؟",
+              askEn: "Why are noble gases unreactive?",
+              terms: [
+                { t: "القلويات", s: 0.85 },
+                { t: "الهالوجينات", s: 0.85 },
+                { t: "الغازات النبيلة", s: 0.9 },
+                { t: "خاملة", s: 0.9 },
+                { t: "مستوى مكتمل", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "alkali metals", s: 0.85 },
+                { t: "halogens", s: 0.85 },
+                { t: "noble gases", s: 0.9 },
+                { t: "inert", s: 0.85 }
+              ]
+            }
+          ],
+          sampleAr: "الجدول الدوري بيرتب العناصر بالعدد الذري. والصف الأفقي اسمه دورة، والعمود الرأسي اسمه مجموعة. وفيه فلزات ولافلزات وأشباه فلزات.",
+          sampleEn: "The periodic table orders elements by atomic number. A horizontal row is a period and a vertical column is a group. There are metals, non-metals and metalloids."
+        },
+        {
+          id: "bonding",
+          ar: "الروابط الكيميائية",
+          en: "Chemical bonding",
+          points: [
+            {
+              ar: "سبب تكوّن الرابطة: الوصول للاستقرار",
+              en: "Why bonds form: reaching stability",
+              w: 2,
+              askAr: "ليه الذرات بتدخل في روابط أصلًا؟",
+              askEn: "Why do atoms bond at all?",
+              terms: [
+                { t: "قاعدة الثمانية", s: 1 },
+                { t: "ثمانية إلكترونات", s: 0.9 },
+                { t: "استقرار", s: 0.85 },
+                { t: "تكوين رابطة", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "octet rule", s: 1 },
+                { t: "eight electrons", s: 0.9 },
+                { t: "stability", s: 0.85 }
+              ]
+            },
+            {
+              ar: "الرابطة الأيونية",
+              en: "Ionic bond",
+              w: 3,
+              askAr: "إزاي بتتكون رابطة أيونية بين فلز ولافلز؟",
+              askEn: "How does an ionic bond form between a metal and a non-metal?",
+              terms: [
+                { t: "الرابطة الأيونية", s: 1 },
+                { t: "انتقال إلكترونات", s: 0.95 },
+                { t: "كاتيون", s: 0.9 },
+                { t: "أنيون", s: 0.9 },
+                { t: "فلز ولا فلز", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "ionic bond", s: 1 },
+                { t: "transfer of electrons", s: 0.95 },
+                { t: "cation", s: 0.9 },
+                { t: "anion", s: 0.9 }
+              ]
+            },
+            {
+              ar: "الرابطة التساهمية",
+              en: "Covalent bond",
+              w: 3,
+              askAr: "إيه الفرق بين رابطة أحادية ورابطة ثنائية؟",
+              askEn: "What is the difference between a single and a double covalent bond?",
+              terms: [
+                { t: "الرابطة التساهمية", s: 1 },
+                { t: "مشاركة إلكترونات", s: 1 },
+                { t: "رابطة أحادية", s: 0.85 },
+                { t: "رابطة ثنائية", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "covalent bond", s: 1 },
+                { t: "sharing electrons", s: 1 },
+                { t: "single bond", s: 0.85 },
+                { t: "double bond", s: 0.85 }
+              ]
+            },
+            {
+              ar: "الرابطة الفلزية",
+              en: "Metallic bond",
+              w: 2,
+              askAr: "ليه الفلزات بتوصل الكهرباء؟",
+              askEn: "Why do metals conduct electricity?",
+              terms: [
+                { t: "الرابطة الفلزية", s: 1 },
+                { t: "بحر الإلكترونات", s: 0.95 },
+                { t: "إلكترونات حرة", s: 0.95 },
+                { t: "توصيل الكهرباء", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "metallic bond", s: 1 },
+                { t: "sea of electrons", s: 0.95 },
+                { t: "free electrons", s: 0.95 }
+              ]
+            },
+            {
+              ar: "القطبية",
+              en: "Polarity",
+              w: 2,
+              askAr: "إمتى الرابطة التساهمية تبقى قطبية؟",
+              askEn: "When is a covalent bond polar?",
+              terms: [
+                { t: "القطبية", s: 1 },
+                { t: "رابطة قطبية", s: 0.95 },
+                { t: "فرق الكهروسالبية", s: 0.95 },
+                { t: "غير قطبية", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "polar", s: 1 },
+                { t: "electronegativity difference", s: 0.95 },
+                { t: "nonpolar", s: 0.8 }
+              ]
+            },
+            {
+              ar: "خواص المركبات الأيونية والتساهمية",
+              en: "Properties of ionic and covalent compounds",
+              w: 2,
+              askAr: "ليه ملح الطعام بيدوب في الماء وبيوصل الكهرباء في المحلول؟",
+              askEn: "Why does salt dissolve in water and conduct in solution?",
+              terms: [
+                { t: "درجة الانصهار", s: 0.85 },
+                { t: "توصيل المحلول", s: 0.9 },
+                { t: "شبكة أيونية", s: 0.95 },
+                { t: "جزيئات", s: 0.7 },
+                { t: "أيونات حرة", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "melting point", s: 0.85 },
+                { t: "conducts in solution", s: 0.9 },
+                { t: "ionic lattice", s: 0.95 },
+                { t: "molecules", s: 0.7 }
+              ]
+            }
+          ],
+          sampleAr: "الذرات بتدخل في روابط عشان توصل للاستقرار وقاعدة الثمانية. والرابطة الأيونية بتحصل بين فلز ولافلز عن طريق انتقال إلكترونات. والرابطة التساهمية بتحصل بالمشاركة بين إلكترونات الذرتين.",
+          sampleEn: "Atoms bond to reach stability and the octet rule. An ionic bond forms between a metal and a non-metal through transfer of electrons. A covalent bond forms by sharing electrons."
+        }
+      ]
+    },
+    {
+      id: "biology",
+      ar: "الأحياء",
+      en: "Biology",
+      icon: "cell",
+      lessons: [
+        {
+          id: "cell",
+          ar: "الخلية وتركيبها",
+          en: "The cell and its structure",
+          points: [
+            {
+              ar: "الخلية وحدة بناء الكائن الحي",
+              en: "The cell is the unit of life",
+              w: 2,
+              askAr: "ليه بنقول إن الخلية هي وحدة بناء الكائن الحي؟",
+              askEn: "Why is the cell called the basic unit of life?",
+              terms: [
+                { t: "وحدة بناء", s: 1 },
+                { t: "نظرية الخلية", s: 0.95 },
+                { t: "أصغر وحدة", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "basic unit", s: 1 },
+                { t: "cell theory", s: 0.95 },
+                { t: "smallest unit", s: 0.9 }
+              ]
+            },
+            {
+              ar: "الغشاء البلازمي والنفاذية الاختيارية",
+              en: "Plasma membrane and selective permeability",
+              w: 3,
+              askAr: "إزاي الغشاء البلازمي بيسمح بحاجات ويمنع حاجات؟",
+              askEn: "How does the membrane allow some substances through and block others?",
+              terms: [
+                { t: "الغشاء البلازمي", s: 1 },
+                { t: "نفاذية اختيارية", s: 1 },
+                { t: "الانتشار", s: 0.8 },
+                { t: "الخاصية الأسموزية", s: 0.85 },
+                { t: "نقل نشط", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "plasma membrane", s: 1 },
+                { t: "selectively permeable", s: 1 },
+                { t: "diffusion", s: 0.8 },
+                { t: "osmosis", s: 0.85 },
+                { t: "active transport", s: 0.9 }
+              ]
+            },
+            {
+              ar: "النواة والكروموسومات",
+              en: "Nucleus and chromosomes",
+              w: 3,
+              askAr: "إيه اللي جوه النواة ووظيفته؟",
+              askEn: "What is inside the nucleus and what does it do?",
+              terms: [
+                { t: "النواة", s: 0.85 },
+                { t: "الكروموسومات", s: 0.95 },
+                { t: "الحمض النووي", s: 0.9 },
+                { t: "المادة الوراثية", s: 0.95 },
+                { t: "dna", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "nucleus", s: 0.85 },
+                { t: "chromosomes", s: 0.95 },
+                { t: "dna", s: 0.9 },
+                { t: "genetic material", s: 0.95 }
+              ]
+            },
+            {
+              ar: "الميتوكوندريا وتوليد الطاقة",
+              en: "Mitochondria and energy release",
+              w: 3,
+              askAr: "إيه اللي بيحصل في الميتوكوندريا بالظبط؟",
+              askEn: "What exactly happens inside the mitochondria?",
+              terms: [
+                { t: "الميتوكوندريا", s: 1 },
+                { t: "التنفس الخلوي", s: 0.95 },
+                { t: "atp", s: 0.9 },
+                { t: "بيت الطاقة", s: 0.85 },
+                { t: "أكسدة الجلوكوز", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "mitochondria", s: 1 },
+                { t: "cellular respiration", s: 0.95 },
+                { t: "atp", s: 0.9 },
+                { t: "powerhouse", s: 0.85 }
+              ]
+            },
+            {
+              ar: "البلاستيدات الخضراء والبناء الضوئي",
+              en: "Chloroplasts and photosynthesis",
+              w: 3,
+              askAr: "إيه اللي محتاجه النبات عشان يعمل غذاءه؟",
+              askEn: "What does a plant need to make its food?",
+              terms: [
+                { t: "البلاستيدات الخضراء", s: 1 },
+                { t: "الكلوروفيل", s: 0.95 },
+                { t: "اليخضور", s: 0.9 },
+                { t: "البناء الضوئي", s: 1 },
+                { t: "ضوء الشمس", s: 0.75 },
+                { t: "ثاني أكسيد الكربون", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "chloroplast", s: 1 },
+                { t: "chlorophyll", s: 0.95 },
+                { t: "photosynthesis", s: 1 },
+                { t: "sunlight", s: 0.75 }
+              ]
+            },
+            {
+              ar: "الفرق بين الخلية النباتية والحيوانية",
+              en: "Plant vs. animal cells",
+              w: 3,
+              askAr: "إيه الحاجات اللي موجودة في الخلية النباتية ومش موجودة في الحيوانية؟",
+              askEn: "What do plant cells have that animal cells do not?",
+              terms: [
+                { t: "الجدار الخلوي", s: 1 },
+                { t: "الفجوة العصارية", s: 0.9 },
+                { t: "السيتوبلازم", s: 0.7 },
+                { t: "الخلية النباتية والحيوانية", s: 1 },
+                { t: "السنتروسوم", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "cell wall", s: 1 },
+                { t: "vacuole", s: 0.9 },
+                { t: "plant and animal cells", s: 1 },
+                { t: "centriole", s: 0.8 }
+              ]
+            }
+          ],
+          sampleAr: "الخلية هي وحدة بناء الكائن الحي. وفيها نواة فيها المادة الوراثية والكروموسومات، وغشاء بلازمي بيفصلها عن الوسط. والميتوكوندريا فيها بيحصل التنفس الخلوي وبطلّع طاقة.",
+          sampleEn: "The cell is the basic unit of life. It has a nucleus with the genetic material and chromosomes, and a plasma membrane. Mitochondria carry out cellular respiration and release energy."
+        },
+        {
+          id: "division",
+          ar: "الانقسام الخلوي",
+          en: "Cell division",
+          points: [
+            {
+              ar: "أهمية الانقسام",
+              en: "Why cells divide",
+              w: 2,
+              askAr: "ليه الخلية محتاجة تنقسم؟",
+              askEn: "Why does a cell need to divide?",
+              terms: [
+                { t: "النمو", s: 0.8 },
+                { t: "تعويض الخلايا", s: 0.95 },
+                { t: "تجديد الأنسجة", s: 0.9 },
+                { t: "تكاثر", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "growth", s: 0.8 },
+                { t: "replace damaged cells", s: 0.95 },
+                { t: "repair", s: 0.85 },
+                { t: "reproduction", s: 0.8 }
+              ]
+            },
+            {
+              ar: "الانقسام الميتوزي ومراحله",
+              en: "Mitosis and its stages",
+              w: 3,
+              askAr: "عدّ مراحل الميتوزي بالترتيب.",
+              askEn: "List the stages of mitosis in order.",
+              terms: [
+                { t: "الميتوزي", s: 1 },
+                { t: "الانقسام المتساوي", s: 1 },
+                { t: "الطور التمهيدي", s: 0.9 },
+                { t: "الطور الاستوائي", s: 0.85 },
+                { t: "الطور الانفصالي", s: 0.85 },
+                { t: "الطور النهائي", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "mitosis", s: 1 },
+                { t: "prophase", s: 0.9 },
+                { t: "metaphase", s: 0.85 },
+                { t: "anaphase", s: 0.85 },
+                { t: "telophase", s: 0.85 }
+              ]
+            },
+            {
+              ar: "الانقسام الميوزي وتكوين الأمشاج",
+              en: "Meiosis and gamete formation",
+              w: 3,
+              askAr: "كام كروموسوم في الخلية الناتجة من الميوزي؟",
+              askEn: "How many chromosomes end up in each meiosis product?",
+              terms: [
+                { t: "الميوزي", s: 1 },
+                { t: "الانقسام الاختزالي", s: 1 },
+                { t: "الأمشاج", s: 0.9 },
+                { t: "نصف عدد الكروموسومات", s: 1 },
+                { t: "أربع خلايا", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "meiosis", s: 1 },
+                { t: "gametes", s: 0.9 },
+                { t: "half the chromosomes", s: 1 },
+                { t: "four cells", s: 0.85 }
+              ]
+            },
+            {
+              ar: "الفرق بين الميتوزي والميوزي",
+              en: "Mitosis vs. meiosis",
+              w: 3,
+              askAr: "قارن بين الانقسام المتساوي والاختزالي في عدد الخلايا الناتجة.",
+              askEn: "Compare mitosis and meiosis by the number of cells produced.",
+              terms: [
+                { t: "خليتين", s: 0.85 },
+                { t: "أربع خلايا", s: 0.9 },
+                { t: "الخلايا الجسدية", s: 0.9 },
+                { t: "الخلايا التناسلية", s: 0.9 },
+                { t: "الفرق بين الميتوزي والميوزي", s: 1 }
+              ],
+              termsEn: [
+                { t: "two cells", s: 0.85 },
+                { t: "four cells", s: 0.9 },
+                { t: "body cells", s: 0.9 },
+                { t: "sex cells", s: 0.9 }
+              ]
+            },
+            {
+              ar: "الكروموسومات المتماثلة والعبور",
+              en: "Homologous chromosomes and crossing over",
+              w: 2,
+              askAr: "إيه فايدة العبور في التنوع الوراثي؟",
+              askEn: "How does crossing over create genetic variation?",
+              terms: [
+                { t: "الكروموسومات المتماثلة", s: 1 },
+                { t: "العبور", s: 0.95 },
+                { t: "تبادل الأجزاء", s: 0.9 },
+                { t: "تنوع وراثي", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "homologous chromosomes", s: 1 },
+                { t: "crossing over", s: 0.95 },
+                { t: "genetic variation", s: 0.9 }
+              ]
+            },
+            {
+              ar: "دورة الخلية والطور البيني",
+              en: "The cell cycle and interphase",
+              w: 2,
+              askAr: "إيه اللي بيحصل في الطور البيني قبل الانقسام؟",
+              askEn: "What happens in interphase before division?",
+              terms: [
+                { t: "دورة الخلية", s: 1 },
+                { t: "الطور البيني", s: 1 },
+                { t: "interphase", s: 0.85 },
+                { t: "مضاعفة الحمض النووي", s: 0.95 }
+              ],
+              termsEn: [
+                { t: "cell cycle", s: 1 },
+                { t: "interphase", s: 1 },
+                { t: "dna replication", s: 0.95 }
+              ]
+            }
+          ],
+          sampleAr: "الانقسام الخلوي مهم للنمو وتعويض الخلايا التالفة. والميتوزي بيدي خليتين بنفس عدد الكروموسومات وبحصل في الخلايا الجسدية. والميوزي بيدي أربع خلايا بنصف عدد الكروموسومات.",
+          sampleEn: "Cell division matters for growth and replacing damaged cells. Mitosis gives two cells with the same chromosome number in body cells. Meiosis gives four cells with half the chromosome number."
+        },
+        {
+          id: "genetics",
+          ar: "الوراثة المندلية",
+          en: "Mendelian genetics",
+          points: [
+            {
+              ar: "مندل وتجاربه على البازلاء",
+              en: "Mendel and his pea experiments",
+              w: 2,
+              askAr: "ليه مندل اختار نبات البازلاء؟",
+              askEn: "Why did Mendel choose pea plants?",
+              terms: [
+                { t: "مندل", s: 0.9 },
+                { t: "البازلاء", s: 0.9 },
+                { t: "تجارب التهجين", s: 0.9 },
+                { t: "صفات متضادة", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "mendel", s: 0.9 },
+                { t: "pea plants", s: 0.9 },
+                { t: "cross", s: 0.75 }
+              ]
+            },
+            {
+              ar: "الجين والأليل",
+              en: "Gene and allele",
+              w: 3,
+              askAr: "إيه الفرق بين الجين والأليل؟",
+              askEn: "What is the difference between a gene and an allele?",
+              terms: [
+                { t: "الجين", s: 0.85 },
+                { t: "الأليل", s: 1 },
+                { t: "الصفة الوراثية", s: 0.85 },
+                { t: "شكلين للجين", s: 0.9 }
+              ],
+              termsEn: [
+                { t: "gene", s: 0.85 },
+                { t: "allele", s: 1 },
+                { t: "trait", s: 0.8 }
+              ]
+            },
+            {
+              ar: "السائد والمتنحي",
+              en: "Dominant and recessive",
+              w: 3,
+              askAr: "ليه الصفة المتنحية بتظهر لو الأليلين متنحيين بس؟",
+              askEn: "Why does a recessive trait appear only when both alleles are recessive?",
+              terms: [
+                { t: "السائد", s: 0.9 },
+                { t: "المتنحي", s: 0.9 },
+                { t: "سيادة تامة", s: 0.85 },
+                { t: "بيغطي", s: 0.75 }
+              ],
+              termsEn: [
+                { t: "dominant", s: 0.9 },
+                { t: "recessive", s: 0.9 },
+                { t: "masks", s: 0.8 }
+              ]
+            },
+            {
+              ar: "الطرز الجينية والمظهرية",
+              en: "Genotype and phenotype",
+              w: 3,
+              askAr: "إيه الفرق بين الطراز الجيني والطراز المظهري؟",
+              askEn: "What is the difference between genotype and phenotype?",
+              terms: [
+                { t: "الطراز الجيني", s: 1 },
+                { t: "الطراز المظهري", s: 1 },
+                { t: "متماثل الجينات", s: 0.9 },
+                { t: "هجين", s: 0.85 },
+                { t: "الشكل الخارجي", s: 0.8 }
+              ],
+              termsEn: [
+                { t: "genotype", s: 1 },
+                { t: "phenotype", s: 1 },
+                { t: "homozygous", s: 0.9 },
+                { t: "heterozygous", s: 0.9 }
+              ]
+            },
+            {
+              ar: "مربع بانيت",
+              en: "Punnett square",
+              w: 3,
+              askAr: "اعمل مربع بانيت لهجين مع هجين وقول نسبة الطرز المظهرية.",
+              askEn: "Draw a Punnett square for two heterozygotes and state the phenotype ratio.",
+              terms: [
+                { t: "مربع بانيت", s: 1 },
+                { t: "بانيت", s: 0.9 },
+                { t: "نسبة 3 إلى 1", s: 0.9 },
+                { t: "احتمالات النسل", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "punnett square", s: 1 },
+                { t: "3:1 ratio", s: 0.9 },
+                { t: "offspring probabilities", s: 0.85 }
+              ]
+            },
+            {
+              ar: "السيادة غير التامة والسيادة المشتركة",
+              en: "Incomplete and co-dominance",
+              w: 2,
+              askAr: "إيه الفرق بين السيادة غير التامة والسيادة المشتركة؟",
+              askEn: "How do incomplete dominance and co-dominance differ?",
+              terms: [
+                { t: "سيادة غير تامة", s: 1 },
+                { t: "سيادة مشتركة", s: 1 },
+                { t: "لون وردي", s: 0.85 },
+                { t: "ظهور الصفتين", s: 0.85 }
+              ],
+              termsEn: [
+                { t: "incomplete dominance", s: 1 },
+                { t: "co-dominance", s: 1 },
+                { t: "blended", s: 0.8 }
+              ]
+            }
+          ],
+          sampleAr: "مندل درس الوراثة على نبات البازلاء. والجين هو المسؤول عن الصفة، والأليل هو الشكل البديل للجين. والصفة السائدة بتظهر لو موجود أليل واحد سائد، والمتنحية محتاجة أليلين متنحيين.",
+          sampleEn: "Mendel studied inheritance in pea plants. A gene controls a trait and an allele is one form of the gene. A dominant trait shows with one dominant allele, and a recessive trait needs two."
+        }
+      ]
+    }
+  ]
+};
+
+if (typeof module !== "undefined" && module.exports) { module.exports = (typeof window !== "undefined" ? window : globalThis).FAHM_DATA; }
+
+</script>
+<script>
+/* بوصلة الفهم — منطق الأداة: تطبيع عربي، مطابقة نصية، حساب التغطية، بناء الخطة، التعرف على الصوت، التصدير.
+   Understanding Compass — Arabic normalisation, rule-based matching, coverage scoring, plan building, speech input, text export. */
+(function () {
+  'use strict';
+
+  var DATA = (typeof window !== 'undefined' && window.FAHM_DATA) ? window.FAHM_DATA : (typeof require === 'function' ? require('./data.js') : null);
+
+  /* ------------------------------------------------------------------ */
+  /* i18n                                                                */
+  /* ------------------------------------------------------------------ */
+  var T = {
+    ar: {
+      brand: 'بوصلة الفهم',
+      h1: 'بتقيس فهمك، مش إجابتك',
+      lead: 'اختار درس، واشرحه بكلامك انت. الأداة تقارن شرحك بالنقاط الأساسية للدرس، تقولك نسبة تغطيتك، وتطلعلك النقاط الناقصة بالاسم، وتبني عليها خطة مراجعة على قد الساعات اللي عندك في الأسبوع.',
+      fact1: 'من غير تسجيل ولا مفتاح API',
+      fact2: 'كل الحساب في المتصفح',
+      fact3: 'شرحك ما بيسيبش جهازك',
+      pickTitle: 'اختار المادة والدرس',
+      pickHint: 'تلات مواد، وتلات دروس في كل مادة. الدرس اللي تختاره هو اللي هتقيس فهمك فيه.',
+      explainTitle: 'اشرح الدرس بكلامك',
+      explainHint: 'من غير ما تبص في الكتاب. اكتب زي ما كنت بتشرح لصاحبك: إيه الفكرة، وليه بتحصل، وإيه العلاقة بين الحاجات.',
+      explainLabel: 'شرحك للدرس',
+      explainPlaceholder: 'اكتب هنا شرحك للدرس بكلامك…',
+      sampleBtn: 'املا مثال',
+      clearBtn: 'امسح',
+      analyzeBtn: 'حلّل شرحى',
+      analyzeHint: 'المطابقة بتتم بقواعد نصية على كلمات الشرح ومرادفاتها، فممكن تفوتها صياغة غريبة. النتيجة مساعدة للمراجعة، مش تصحيح رسمي.',
+      micStart: 'اتكلم بدل الكتابة',
+      micStop: 'إيقاف التسجيل',
+      micListening: 'بيسمع… اتكلم عادي',
+      micNote: 'التعرف على الصوت بيستخدم خدمة المتصفح نفسه، وممكن يحتاج إنترنت. لو مش شغال، اكتب شرحك عادي.',
+      micUnsupported: 'المتصفح ده مش بيدعم التعرف على الصوت. الكتابة شغالة عادي.',
+      resultTitle: 'نتيجة الفهم',
+      coverage: 'نسبة التغطية',
+      legOk: 'مغطاة',
+      legPart: 'جزئية',
+      legMiss: 'ناقصة',
+      howTitle: 'إزاي الحساب بيشتغل؟',
+      howLead: 'مفيش نموذج لغوي كبير ولا خدمة مدفوعة. فيه طبقات قواعد بسيطة وشفافة:',
+      how1: 'تطبيع عربي: شيل التشكيل، وتوحيد الهمزات (أ إ آ → ا)، والتاء المربوطة (ة → ه)، والياء (ى → ي)، وتوحيد الأرقام.',
+      how2: 'مرادفات لكل نقطة: النقطة بتتغطى لو ظهر أي مرادف من مرادفاتها، مش لازم نفس صياغة الكتاب.',
+      how3: 'تغطية جزئية: لو ظهر جزء من المصطلح أو كلماته الأساسية بس، النقطة بتتحسب جزئية مش كاملة.',
+      how4: 'وزن لكل نقطة: النقطة الأساسية وزنها ٣ وبتأثر في النسبة أكتر من نقطة وزنها ٢.',
+      howNote: 'النسب تقديرية، والهدف منها ترتيب مراجعتك مش إصدار حكم على مستواك.',
+      planTitle: 'خطة على قد وقتك',
+      planHint: 'الخطة بتتبني على الفجوات اللي فوق: الناقص الأول، وبعده الجزئي، وكل خطوة مكتوب جنبها ليه اختارها.',
+      hoursLabel: 'كام ساعة تقدر تذاكر في الأسبوع؟',
+      buildPlanBtn: 'اعمل الخطة',
+      exportBtn: 'صدّر الخطة كملف نصي',
+      againBtn: 'درس تاني',
+      planNote: 'الخطة اقتراح للترتيب، مش وعد بدرجة. اللي بيفرق فعلًا إنك تشرح الدرس بصوت عالي كل يوم.',
+      footerText: 'بوصلة الفهم — مشروع الطالب عمرو للبرنامج الرئاسي لتأهيل النشء للقيادة. أداة مجانية، والكود مفتوح.',
+      linkHome: 'بوصلة المذاكرة',
+      linkCode: 'الكود على GitHub',
+      words: '{n} كلمة',
+      wordsShort: 'الشرح قصير — {n} كلمة بس. اكتب أكتر عشان النتيجة تبقى أصدق.',
+      briefFmt: '<b>{subject}</b> · {lesson} · <b>{n}</b> نقطة أساسية',
+      emptyExplain: 'اكتب شرحك الأول، أو دوس «املا مثال» وتعدّل عليه.',
+      scoreOk: 'شرحك غطّى معظم الدرس',
+      scoreMid: 'شرحك غطّى جزء من الدرس',
+      scoreLow: 'لسه محتاج تشرح أساسيات الدرس',
+      scoreSub: 'مغطاة {ok} من {n} · جزئية {part} · ناقصة {miss}',
+      scoreExtra: 'كلماتك: {w} كلمة · الدرس: {lesson}',
+      covLine: 'التغطية {p}%',
+      tagW: 'وزن {w}/3',
+      tagPart: 'تغطية {p}%',
+      ask: 'اختبر نفسك: {ask}',
+      day: 'يوم {d}',
+      mins: '{m} دقايق',
+      reasonMissHigh: 'نقطة أساسية (وزن ٣/٣) ومالهاش ذكر في شرحك',
+      reasonMiss: 'نقطة مهمة ومالهاش ذكر في شرحك',
+      reasonPart: 'غطيتها جزئيًا ({p}%) فمحتاجة تثبيت مش تأسيس',
+      reasonDefer: 'برّه وقتك الحالي — لو لقيت ساعة زيادة ابدأ بيها',
+      reasonKeep: 'غطيتها كاملة — مراجعة سريعة بتحميها من النسيان',
+      stepRewrite: 'إعادة كتابة الشرح كامل من الذاكرة',
+      reasonRewrite: 'عندك وقت زيادة، وإعادة الشرح من الذاكرة أقوى تثبيت من القراءة',
+      stepRewriteAsk: 'اكتب الدرس كله في صفحة واحدة من غير ما تبص، وبعدين قارن بالنقاط اللي فوق.',
+      stepLater: 'مراجعة سريعة بعد يومين',
+      reasonLater: 'المراجعة المتباعدة بتقلل النسيان قبل الامتحان',
+      stepLaterAsk: 'جاوب على سؤالين من أسئلة الدرس من غير مراجعة، وشوف هتفتكر كام نقطة.',
+      spareLine: 'وفاضل عندك {left} دقيقة — تقدر تستخدمها في درس تاني أو ترتاح.',
+      reasonReview: 'تقفل الدرس باختبار سريع على النقط اللي فوق',
+      stepReview: 'اختبار سريع على الدرس كله',
+      stepReviewAsk: 'اقفل الكتاب واشرح الدرس تاني في دقيقتين، وقارن بالنقاط اللي فوق.',
+      planSummary: 'خطتك <b>{used} دقيقة</b> على <b>{days} أيام</b> من أصل <b>{budget} دقيقة</b> في الأسبوع، وفيها {review} دقيقة اختبار في الآخر.',
+      planSummaryShort: 'وقتك أقل من اللي الفجوات محتاجاه، فالأولوية للنقط الأهم. <b>{used} دقيقة</b> على <b>{days} أيام</b>.',
+      planEmpty: 'مفيش فجوات — شرحك غطّى كل النقاط. جرب درس تاني، أو اشرح الدرس ده بالإنجليزي كاختبار زيادة.',
+      exportTitle: 'بوصلة الفهم — خطة مراجعة',
+      expSubject: 'المادة',
+      expLesson: 'الدرس',
+      expDate: 'التاريخ',
+      expCov: 'نسبة التغطية',
+      expCovered: 'نقاط مغطاة',
+      expPartial: 'نقاط جزئية',
+      expMissing: 'نقاط ناقصة',
+      expPlan: 'الخطة',
+      expReason: 'السبب',
+      expAsk: 'اختبر نفسك',
+      expNote: 'المحتوى تجريبي: النقاط الأساسية مكتوبة كنموذج لمنهج الصف الأول الثانوي، والأداة قابلة للتوسع لكل المواد والدروس.',
+      expFile: 'bousolat-alfahm-plan.txt'
+    },
+    en: {
+      brand: 'Understanding Compass',
+      h1: 'It measures your understanding, not your answer',
+      lead: 'Pick a lesson and explain it in your own words. The tool compares your explanation with the lesson key points, shows your coverage, names the gaps, and builds a review plan that fits the hours you have this week.',
+      fact1: 'No sign-up, no API key',
+      fact2: 'All the logic runs in the browser',
+      fact3: 'Your explanation never leaves your device',
+      pickTitle: 'Pick a subject and a lesson',
+      pickHint: 'Three subjects, three lessons each. The lesson you pick is the one being measured.',
+      explainTitle: 'Explain the lesson in your own words',
+      explainHint: 'Without looking at the book. Write it like you are explaining to a friend: the idea, why it happens, and how the pieces connect.',
+      explainLabel: 'Your explanation',
+      explainPlaceholder: 'Write your explanation here…',
+      sampleBtn: 'Fill an example',
+      clearBtn: 'Clear',
+      analyzeBtn: 'Analyse my explanation',
+      analyzeHint: 'Matching is rule-based over the words you use and their synonyms, so unusual phrasing can slip past it. Treat the result as a study aid, not an official grade.',
+      micStart: 'Speak instead of typing',
+      micStop: 'Stop recording',
+      micListening: 'Listening… keep talking',
+      micNote: 'Speech recognition uses your browser\'s own service and may need internet. If it does not work, just type.',
+      micUnsupported: 'This browser does not support speech recognition. Typing works normally.',
+      resultTitle: 'Understanding result',
+      coverage: 'coverage',
+      legOk: 'Covered',
+      legPart: 'Partial',
+      legMiss: 'Missing',
+      howTitle: 'How is it calculated?',
+      howLead: 'No large language model and no paid service. Just a few transparent rule layers:',
+      how1: 'Arabic normalisation: strip diacritics, unify hamza forms (أ إ آ → ا), taa marbuta (ة → ه), yaa (ى → ي), and digits.',
+      how2: 'Synonyms per point: a point counts if any of its synonyms appears, not only the textbook wording.',
+      how3: 'Partial coverage: if only part of a term or its key words appear, the point is partial, not full.',
+      how4: 'Weight per point: a core point weighs 3 and moves the score more than one weighing 2.',
+      howNote: 'Percentages are estimates meant to order your review, not to judge you.',
+      planTitle: 'A plan that fits your time',
+      planHint: 'Built from the gaps above: missing first, then partial, with the reason written next to every step.',
+      hoursLabel: 'How many hours can you study per week?',
+      buildPlanBtn: 'Build the plan',
+      exportBtn: 'Export the plan as a text file',
+      againBtn: 'Another lesson',
+      planNote: 'The plan is a suggestion for ordering, not a promise of a grade. What moves the needle is explaining the lesson out loud every day.',
+      footerText: 'Understanding Compass — Amr\'s project for the Presidential Program for Qualifying Youth for Leadership. Free tool, open code.',
+      linkHome: 'Study Compass',
+      linkCode: 'Code on GitHub',
+      words: '{n} words',
+      wordsShort: 'Short explanation — only {n} words. Write more for a fairer result.',
+      briefFmt: '<b>{subject}</b> · {lesson} · <b>{n}</b> key points',
+      emptyExplain: 'Write your explanation first, or tap "Fill an example" and edit it.',
+      scoreOk: 'Your explanation covered most of the lesson',
+      scoreMid: 'Your explanation covered part of the lesson',
+      scoreLow: 'You still need to explain the basics',
+      scoreSub: '{ok} full points of {n} · {part} partial · {miss} missing',
+      scoreExtra: 'Your words: {w} · Lesson: {lesson}',
+      covLine: 'Coverage {p}%',
+      tagW: 'weight {w}/3',
+      tagPart: 'covered {p}%',
+      ask: 'Test yourself: {ask}',
+      day: 'Day {d}',
+      mins: '{m} min',
+      reasonMissHigh: 'A core point (weight 3/3) with no mention in your explanation',
+      reasonMiss: 'An important point with no mention in your explanation',
+      reasonPart: 'You covered it partially ({p}%), so it needs reinforcing rather than teaching',
+      reasonDefer: 'Outside your current time budget — start here if you find a spare hour',
+      reasonKeep: 'You covered it fully — a quick pass keeps it fresh',
+      stepRewrite: 'Rewrite the full explanation from memory',
+      reasonRewrite: 'You have spare time, and re-explaining from memory sticks better than re-reading',
+      stepRewriteAsk: 'Write the whole lesson on one page without looking, then compare with the points above.',
+      stepLater: 'Short review two days later',
+      reasonLater: 'Spaced review cuts forgetting before the exam',
+      stepLaterAsk: 'Answer two questions from the lesson without revising, and see how many points you recall.',
+      spareLine: '{left} min left over — use them on another lesson, or take the break.',
+      reasonReview: 'Close the lesson with a quick self-test on the points above',
+      stepReview: 'Quick self-test on the whole lesson',
+      stepReviewAsk: 'Close the book and re-explain the lesson in two minutes, then compare with the points above.',
+      planSummary: 'Your plan uses <b>{used} min</b> over <b>{days} days</b> out of <b>{budget} min</b> a week, including {review} min of self-testing.',
+      planSummaryShort: 'Your time is tighter than the gaps need, so the heaviest points come first. <b>{used} min</b> over <b>{days} days</b>.',
+      planEmpty: 'No gaps — your explanation covered every point. Try another lesson, or explain this one in Arabic as an extra test.',
+      exportTitle: 'Understanding Compass — review plan',
+      expSubject: 'Subject',
+      expLesson: 'Lesson',
+      expDate: 'Date',
+      expCov: 'Coverage',
+      expCovered: 'Covered points',
+      expPartial: 'Partial points',
+      expMissing: 'Missing points',
+      expPlan: 'Plan',
+      expReason: 'Why',
+      expAsk: 'Test yourself',
+      expNote: 'Sample content: the key points are a model for the Egyptian grade-10 curriculum and the tool is built to scale to every subject and lesson.',
+      expFile: 'understanding-compass-plan.txt'
+    }
+  };
+
+  var WEEKDAYS = {
+    ar: ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'],
+    en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  };
+
+  function t(key, vars) {
+    var s = (T[state.lang] && T[state.lang][key]) || T.ar[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        s = s.split('{' + k + '}').join(String(vars[k]));
+      });
+    }
+    return s;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Arabic normalisation + matching                                     */
+  /* ------------------------------------------------------------------ */
+  var TASHKEEL = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  var STOP = {};
+  ('من في على عن الى إلى ان أن إن ما لا لم لن هو هي هم انا أنا انت أنت كان كانت هذا هذه ذلك تلك مع بين كل بعض حتى قد لقد او أو ثم لكن بل يا اللي التي الذي الذين وهو وهي كمان برضه كده جدا حيث عند لدى منذ خلال بعد قبل فوق تحت حول اي أي ايه إيه فيه فيها بي به له لها هو ده دي دة كدا'.split(' ')).forEach(function (w) {
+    STOP[normalize(w)] = true;
+  });
+
+  function normalize(s) {
+    if (s === null || s === undefined) return '';
+    s = String(s).toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    s = s.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+    s = s.replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+    s = s.replace(/\u0640/g, '');
+    s = s.replace(TASHKEEL, '');
+    s = s.replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627'); // أ إ آ ٱ -> ا
+    s = s.replace(/\u0649/g, '\u064A');                       // ى -> ي
+    s = s.replace(/\u0629/g, '\u0647');                       // ة -> ه
+    s = s.replace(/\u0624/g, '\u0648');                       // ؤ -> و
+    s = s.replace(/\u0626/g, '\u064A');                       // ئ -> ي
+    s = s.replace(/\u0621/g, '');                             // ء
+    s = s.replace(/[^\p{L}\p{N}\s]/gu, ' ');
+    s = s.replace(/\s+/g, ' ').trim();
+    return s;
+  }
+
+  function tokens(s) {
+    var n = normalize(s);
+    return n ? n.split(' ') : [];
+  }
+
+  function stem(w) {
+    if (!w || w.length <= 3) return w;
+    var p = w, i, before;
+    for (i = 0; i < 2; i++) {
+      before = p;
+      if (/^(وال|بال|كال|فال)/.test(p) && p.length > 6) p = p.slice(3);
+      else if (/^ال/.test(p) && p.length > 4) p = p.slice(2);
+      else if (/^[وبكفل]/.test(p) && p.length > 5) p = p.slice(1);
+      if (p === before) break;
+    }
+    if (/(هات|ات|ون|ين|ها|هم|هن|كم|نا)$/.test(p) && p.length > 5) p = p.replace(/(هات|ات|ون|ين|ها|هم|هن|كم|نا)$/, '');
+    else if (/[هي]$/.test(p) && p.length > 4) p = p.slice(0, -1);
+    return p || w;
+  }
+
+  // how much of one term (a phrase) appears in the text
+  function matchTerm(termToks, textStems, textStemSet) {
+    if (!termToks.length) return 0;
+    var termStems = termToks.map(stem);
+    if (termStems.length === 1) {
+      return textStemSet[termStems[0]] ? 1 : 0;
+    }
+    // ordered window match, allowing small gaps
+    var best = 0;
+    for (var i = 0; i < textStems.length; i++) {
+      var j = 0, k = i, matched = 0, skips = 0;
+      while (j < termStems.length && k < textStems.length) {
+        if (termStems[j] === textStems[k]) { matched++; j++; k++; }
+        else { k++; skips++; if (skips > 1) break; } // allow one small skip inside a phrase
+      }
+      var sc = (matched / termStems.length) * (1 - 0.08 * skips);
+      if (sc > best) best = sc;
+      if (best === 1) break;
+    }
+    // bag-of-words fallback: key words present anywhere
+    var content = termStems.filter(function (s) { return !STOP[s] && s.length > 1; });
+    var bag = 0;
+    if (content.length) {
+      var seen = 0;
+      content.forEach(function (s) { if (textStemSet[s]) seen++; });
+      bag = seen / content.length;
+      if (content.length === 1) bag = Math.min(bag, 0.4); // one generic word is not the term
+    }
+    // short terms mentioned apart from each other still count as a real match
+    var bagFactor = content.length <= 2 ? 0.9 : (content.length === 3 ? 0.6 : 0.5);
+    return Math.max(best, bag * bagFactor);
+  }
+
+  function analyse(lesson, text) {
+    var textToks = tokens(text);
+    var textStems = textToks.map(stem);
+    var set = {};
+    textStems.forEach(function (s) { set[s] = true; });
+
+    var rows = lesson.points.map(function (p) {
+      var all = (p.terms || []).concat(p.termsEn || []);
+      var best = 0;
+      all.forEach(function (term) {
+        var tt = tokens(term.t);
+        if (!tt.length) return;
+        var sc = matchTerm(tt, textStems, set) * (term.s || 1);
+        if (sc > best) best = sc;
+      });
+      best = Math.min(1, best);
+      return {
+        point: p,
+        score: best,
+        status: best >= 0.8 ? 'ok' : (best >= 0.45 ? 'part' : 'miss')
+      };
+    });
+
+    var sumW = 0, got = 0, ok = 0, part = 0, miss = 0;
+    rows.forEach(function (r) {
+      sumW += r.point.w;
+      got += r.point.w * r.score;
+      if (r.status === 'ok') ok++; else if (r.status === 'part') part++; else miss++;
+    });
+
+    return {
+      lesson: lesson,
+      rows: rows,
+      coverage: sumW ? got / sumW : 0,
+      counts: { ok: ok, part: part, miss: miss, total: rows.length },
+      words: textToks.length
+    };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Plan                                                                */
+  /* ------------------------------------------------------------------ */
+  function buildPlan(result, hoursWeek) {
+    var budget = Math.max(30, Math.round((Number(hoursWeek) || 0) * 60));
+    var reviewMin = 15;
+    var gaps = result.rows.filter(function (r) { return r.status !== 'ok'; });
+    gaps.sort(function (a, b) {
+      if (b.point.w !== a.point.w) return b.point.w - a.point.w;
+      return a.score - b.score;
+    });
+
+    var steps = gaps.map(function (g) {
+      var base = g.status === 'miss' ? (18 + g.point.w * 6) : (10 + g.point.w * 4);
+      return { kind: g.status, point: g.point, score: g.score, minutes: base, deferred: false };
+    });
+
+    // spare time goes to a light pass over what was already covered
+    var keep = result.rows.filter(function (r) { return r.status === 'ok'; })
+      .sort(function (a, b) { return b.point.w - a.point.w; });
+    var gapTotal = steps.reduce(function (s, x) { return s + x.minutes; }, 0);
+    var spare = budget - reviewMin - gapTotal;
+    var kept = [];
+    if (spare >= 10) {
+      var slots = Math.floor(spare / 10);
+      keep.slice(0, Math.min(slots, keep.length)).forEach(function (k) {
+        kept.push({ kind: 'keep', point: k.point, score: k.score, minutes: 10, deferred: false });
+      });
+      steps = steps.concat(kept);
+    }
+
+    var total = steps.reduce(function (s, x) { return s + x.minutes; }, 0);
+    // still a lot of spare time: add the two steps that pay off most
+    var spareNow = budget - reviewMin - total;
+    if (spareNow >= 35) {
+      steps.push({ kind: 'extra', minutes: 20, deferred: false, titleKey: 'stepRewrite', reasonKey: 'reasonRewrite', askKey: 'stepRewriteAsk' });
+      spareNow -= 20;
+    }
+    if (spareNow >= 30) {
+      steps.push({ kind: 'extra', minutes: 15, deferred: false, titleKey: 'stepLater', reasonKey: 'reasonLater', askKey: 'stepLaterAsk' });
+      spareNow -= 15;
+    }
+
+    var cap = budget - reviewMin;
+    var deferred = [];
+    if (total > cap && steps.length) {
+      var factor = cap / total;
+      steps.forEach(function (s) {
+        s.minutes = Math.max(10, Math.round((s.minutes * factor) / 5) * 5);
+      });
+      // still too long: push the least important steps out, they stay visible
+      var idx = steps.length - 1;
+      var guard = 0;
+      while (steps.reduce(function (s, x) { return s + x.minutes; }, 0) > cap && idx >= 0 && guard < 40) {
+        var s2 = steps[idx];
+        s2.deferred = true;
+        deferred.unshift(s2);
+        steps.splice(idx, 1);
+        idx--;
+        guard++;
+      }
+      // renumber sequential order
+      steps.forEach(function (s, i) { s.order = i; });
+    }
+
+    var used = steps.reduce(function (s, x) { return s + x.minutes; }, 0);
+    var days = Math.min(7, Math.max(2, Math.ceil(budget / 60)));
+    var perDay = Math.ceil((used + reviewMin) / days / 5) * 5;
+    var day = 1, dayMin = 0;
+
+    function place(minutes) {
+      if (dayMin > 0 && dayMin + minutes > perDay && day < days) { day++; dayMin = 0; }
+      dayMin += minutes;
+      return day;
+    }
+
+    var plan = steps.map(function (s) {
+      var reasonKey;
+      if (s.deferred) reasonKey = 'reasonDefer';
+      else if (s.kind === 'extra') reasonKey = s.reasonKey;
+      else if (s.kind === 'miss') reasonKey = (s.point.w >= 3 ? 'reasonMissHigh' : 'reasonMiss');
+      else if (s.kind === 'keep') reasonKey = 'reasonKeep';
+      else reasonKey = 'reasonPart';
+      return {
+        kind: s.kind,
+        point: s.point,
+        score: s.score,
+        minutes: s.minutes,
+        deferred: s.deferred,
+        titleKey: s.titleKey,
+        askKey: s.askKey,
+        day: s.deferred ? 0 : place(s.minutes),
+        reasonKey: reasonKey,
+        reasonVars: { p: Math.round((s.score || 0) * 100) }
+      };
+    });
+
+    var review = { kind: 'review', minutes: reviewMin, day: place(reviewMin), reasonKey: 'reasonReview' };
+    var studyDays = plan.length ? Math.max.apply(null, plan.map(function (p) { return p.day; })) : 0;
+    studyDays = Math.max(studyDays, review.day);
+
+    return {
+      plan: plan,
+      review: review,
+      deferred: deferred.length,
+      used: used + reviewMin,
+      budget: budget,
+      left: Math.max(0, budget - (used + reviewMin)),
+      days: studyDays,
+      tight: used >= cap
+    };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* state + DOM                                                         */
+  /* ------------------------------------------------------------------ */
+  var state = {
+    lang: 'ar',
+    subjectId: null,
+    lessonId: null,
+    result: null,
+    plan: null,
+    hours: 6
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function subjectOf(id) {
+    return DATA.subjects.filter(function (s) { return s.id === id; })[0];
+  }
+  function lessonOf(subject, id) {
+    return subject.lessons.filter(function (l) { return l.id === id; })[0];
+  }
+
+  function iconFor(name) {
+    var base = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+    if (name === 'atom') return '<svg viewBox="0 0 24 24" ' + base + '><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(120 12 12)"/></svg>';
+    if (name === 'flask') return '<svg viewBox="0 0 24 24" ' + base + '><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.4 17.4A2.3 2.3 0 0 0 7.4 21h9.2a2.3 2.3 0 0 0 2-3.6L13.5 8.2V3"/><path d="M7.6 14.5h8.8"/></svg>';
+    return '<svg viewBox="0 0 24 24" ' + base + '><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>';
+  }
+
+  function renderSubjects() {
+    var host = $('subjects');
+    host.innerHTML = '';
+    DATA.subjects.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'subject' + (state.subjectId === s.id ? ' on' : '');
+      b.setAttribute('aria-pressed', state.subjectId === s.id ? 'true' : 'false');
+      b.innerHTML = iconFor(s.icon) + '<span>' + s[state.lang] + '</span><span class="n">' + s.lessons.length + ' ' + (state.lang === 'ar' ? 'دروس' : 'lessons') + '</span>';
+      b.addEventListener('click', function () {
+        state.subjectId = s.id;
+        state.lessonId = null;
+        renderSubjects();
+        renderLessons();
+        $('explainCard').classList.add('hide');
+        $('resultCard').classList.add('hide');
+        $('planCard').classList.add('hide');
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function renderLessons() {
+    var host = $('lessons');
+    host.innerHTML = '';
+    var s = subjectOf(state.subjectId);
+    if (!s) return;
+    s.lessons.forEach(function (l) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lesson' + (state.lessonId === l.id ? ' on' : '');
+      b.setAttribute('aria-pressed', state.lessonId === l.id ? 'true' : 'false');
+      b.innerHTML = '<span class="dot"></span><span class="txt"><span class="t">' + l[state.lang] + '</span><span class="s">' + l.points.length + ' ' + (state.lang === 'ar' ? 'نقطة أساسية' : 'key points') + '</span></span>';
+      b.addEventListener('click', function () {
+        state.lessonId = l.id;
+        renderLessons();
+        showLesson(l);
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function currentLesson() {
+    var s = subjectOf(state.subjectId);
+    return s ? lessonOf(s, state.lessonId) : null;
+  }
+
+  function showLesson(l) {
+    var s = subjectOf(state.subjectId);
+    $('lessonBrief').innerHTML = t('briefFmt', { subject: s[state.lang], lesson: l[state.lang], n: l.points.length });
+    $('explainCard').classList.remove('hide');
+    $('resultCard').classList.add('hide');
+    $('planCard').classList.add('hide');
+    $('explain').value = '';
+    updateWords();
+    $('explainCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function updateWords() {
+    var n = tokens($('explain').value).length;
+    var txt = t('words', { n: n });
+    if (n > 0 && n < 12) txt += ' · ' + t('wordsShort', { n: n });
+    $('wordCount').textContent = txt;
+  }
+
+  /* ---------- result rendering ---------- */
+  function renderResult(result) {
+    var pct = Math.round(result.coverage * 100);
+    $('covPct').textContent = pct + '%';
+    var C = 2 * Math.PI * 50;
+    $('ringFg').setAttribute('stroke-dasharray', C.toFixed(2));
+    $('ringFg').setAttribute('stroke-dashoffset', (C * (1 - result.coverage)).toFixed(2));
+
+    var head = pct >= 75 ? 'scoreOk' : (pct >= 40 ? 'scoreMid' : 'scoreLow');
+    $('scoreLine').textContent = t(head);
+    $('scoreSub').textContent = t('scoreSub', { ok: result.counts.ok, n: result.counts.total, part: result.counts.part, miss: result.counts.miss });
+    $('scoreExtra').textContent = t('scoreExtra', { w: result.words, lesson: result.lesson[state.lang] });
+
+    var list = $('pointsList');
+    list.innerHTML = '';
+    var order = { miss: 0, part: 1, ok: 2 };
+    result.rows.slice().sort(function (a, b) {
+      if (order[a.status] !== order[b.status]) return order[a.status] - order[b.status];
+      return b.point.w - a.point.w;
+    }).forEach(function (r) {
+      var li = document.createElement('li');
+      li.className = 'pt ' + (r.status === 'ok' ? 'ok' : r.status === 'part' ? 'part' : 'miss');
+      var icon = r.status === 'ok' ? '✓' : r.status === 'part' ? '~' : '✕';
+      var tags = '<span class="tag w">' + t('tagW', { w: r.point.w }) + '</span>';
+      if (r.status === 'part') tags += '<span class="tag">' + t('tagPart', { p: Math.round(r.score * 100) }) + '</span>';
+      li.innerHTML = '<span class="ic">' + icon + '</span><span class="body"><span class="lbl">' + r.point[state.lang] + '</span>' +
+        (r.status !== 'ok' ? '<span class="why">' + t('ask', { ask: r.point[state.lang === 'ar' ? 'askAr' : 'askEn'] }) + '</span>' : '') +
+        '<span class="tags">' + tags + '</span></span>';
+      list.appendChild(li);
+    });
+    $('resultCard').classList.remove('hide');
+  }
+
+  /* ---------- plan rendering ---------- */
+  function renderPlan(result, planData) {
+    var host = $('planList');
+    host.innerHTML = '';
+    if (!planData.plan.length) {
+      $('planSummary').innerHTML = t('planEmpty');
+      $('planOut').classList.remove('hide');
+      return;
+    }
+    var sumKey = planData.tight ? 'planSummaryShort' : 'planSummary';
+    var sumHtml = t(sumKey, {
+      used: planData.used, days: planData.days, budget: planData.budget,
+      review: planData.review.minutes, left: planData.left
+    });
+    if (!planData.tight && planData.left >= 45) sumHtml += ' ' + t('spareLine', { left: planData.left });
+    $('planSummary').innerHTML = sumHtml;
+
+    var items = planData.plan.map(function (p) {
+      return {
+        day: p.day, kind: p.kind, minutes: p.minutes, deferred: p.deferred,
+        reason: t(p.reasonKey, p.reasonVars),
+        title: p.point ? p.point[state.lang] : t(p.titleKey),
+        ask: p.point ? p.point[state.lang === 'ar' ? 'askAr' : 'askEn'] : t(p.askKey)
+      };
+    });
+    items.push({ day: planData.review.day, kind: 'review', minutes: planData.review.minutes, reason: t('reasonReview'), title: t('stepReview'), ask: t('stepReviewAsk') });
+    items.sort(function (a, b) { return (a.deferred ? 99 : a.day) - (b.deferred ? 99 : b.day); });
+
+    var todayIdx = new Date().getDay();
+    items.forEach(function (it) {
+      var li = document.createElement('li');
+      var dayName = '';
+      if (!it.deferred && it.day) {
+        dayName = WEEKDAYS[state.lang][(todayIdx + it.day - 1) % 7];
+      }
+      li.innerHTML = '<span class="day">' + (it.deferred ? '—' : '<b>' + it.day + '</b>' + dayName) + '</span>' +
+        '<span class="item' + (it.kind === 'review' ? ' kick' : '') + (it.deferred ? ' defer' : '') + '">' +
+        '<span class="t">' + it.title + ' <span class="mins">' + t('mins', { m: it.minutes }) + '</span></span>' +
+        '<span class="r">' + it.reason + '</span>' +
+        '<span class="ask">' + t('ask', { ask: it.ask }) + '</span>' +
+        '</span>';
+      host.appendChild(li);
+    });
+    $('planOut').classList.remove('hide');
+  }
+
+  /* ---------- export ---------- */
+  function planText(result, planData) {
+    var L = state.lang;
+    var s = subjectOf(state.subjectId);
+    var l = result.lesson;
+    var lines = [];
+    var d = new Date();
+    var dateStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    lines.push('=== ' + t('exportTitle') + ' ===');
+    lines.push(t('expDate') + ': ' + dateStr);
+    lines.push(t('expSubject') + ': ' + s[L]);
+    lines.push(t('expLesson') + ': ' + l[L]);
+    lines.push(t('expCov') + ': ' + Math.round(result.coverage * 100) + '%  (' + t('scoreSub', { ok: result.counts.ok, n: result.counts.total, part: result.counts.part, miss: result.counts.miss }) + ')');
+    lines.push('');
+    function group(status, label) {
+      var rows = result.rows.filter(function (r) { return r.status === status; });
+      if (!rows.length) return;
+      lines.push(label + ':');
+      rows.forEach(function (r) {
+        lines.push('  - ' + r.point[L] + '  [' + t('tagW', { w: r.point.w }) + ']' + (status === 'part' ? ' (' + Math.round(r.score * 100) + '%)' : ''));
+      });
+      lines.push('');
+    }
+    group('miss', t('expMissing'));
+    group('part', t('expPartial'));
+    group('ok', t('expCovered'));
+
+    lines.push(t('expPlan') + ':');
+    if (planData && planData.plan.length) {
+      var items = planData.plan.map(function (p) {
+        return {
+          day: p.day, deferred: p.deferred, minutes: p.minutes,
+          title: p.point ? p.point[L] : t(p.titleKey),
+          reason: t(p.reasonKey, p.reasonVars),
+          ask: p.point ? p.point[L === 'ar' ? 'askAr' : 'askEn'] : t(p.askKey)
+        };
+      });
+      items.push({ day: planData.review.day, minutes: planData.review.minutes, title: t('stepReview'), reason: t('reasonReview'), ask: t('stepReviewAsk') });
+      items.sort(function (a, b) { return (a.deferred ? 99 : a.day) - (b.deferred ? 99 : b.day); });
+      var todayIdx = new Date().getDay();
+      items.forEach(function (it) {
+        var when = it.deferred ? '—' : (t('day', { d: it.day }) + ' (' + WEEKDAYS[L][(todayIdx + it.day - 1) % 7] + ')');
+        lines.push('  ' + when + ' · ' + t('mins', { m: it.minutes }) + ' · ' + it.title);
+        lines.push('    ' + t('expReason') + ': ' + it.reason);
+        lines.push('    ' + t('expAsk') + ': ' + it.ask);
+      });
+      lines.push('');
+      lines.push(planData.tight ? t('planSummaryShort', { used: planData.used, days: planData.days, budget: planData.budget }) : t('planSummary', { used: planData.used, days: planData.days, budget: planData.budget, review: planData.review.minutes, left: planData.left }).replace(/<\/?b>/g, ''));
+    } else {
+      lines.push('  ' + t('planEmpty'));
+    }
+    lines.push('');
+    lines.push(t('expNote'));
+    return lines.join('\n');
+  }
+
+  function download(name, text) {
+    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+
+  /* ---------- speech ---------- */
+  var speech = { supported: false, rec: null, listening: false, stopped: false, restarts: 0 };
+
+  function initSpeech() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var btn = $('micBtn');
+    if (!SR) {
+      btn.classList.add('hide');
+      $('micNote').classList.add('hide');
+      $('micStatus').textContent = t('micUnsupported');
+      return;
+    }
+    speech.supported = true;
+    btn.classList.remove('hide');
+    $('micNote').classList.remove('hide');
+
+    var rec = new SR();
+    rec.lang = state.lang === 'ar' ? 'ar-EG' : 'en-US';
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+
+    rec.onstart = function () {
+      speech.listening = true;
+      speech.stopped = false;
+      btn.classList.add('on');
+      btn.setAttribute('aria-pressed', 'true');
+      $('micLabel').textContent = t('micStop');
+      $('micStatus').textContent = t('micListening');
+    };
+
+    rec.onresult = function (ev) {
+      var finalTxt = '';
+      var interim = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var r = ev.results[i];
+        if (r.isFinal) finalTxt += r[0].transcript;
+        else interim += r[0].transcript;
+      }
+      if (finalTxt) {
+        var ta = $('explain');
+        var v = ta.value.replace(/\s+$/, '');
+        ta.value = (v ? v + ' ' : '') + finalTxt.trim() + ' ';
+        updateWords();
+      }
+      $('micStatus').textContent = interim ? interim.trim() : t('micListening');
+    };
+
+    rec.onerror = function (ev) {
+      var code = ev && ev.error;
+      speech.stopped = true;
+      var msg = {
+        'not-allowed': state.lang === 'ar' ? 'الميكروفون مش مسموح. اسمح للموقع يستخدمه من إعدادات المتصفح.' : 'Microphone blocked. Allow it in the browser settings.',
+        'service-not-allowed': state.lang === 'ar' ? 'خدمة التعرف مش متاحة على الجهاز ده.' : 'The speech service is not allowed here.',
+        'no-speech': state.lang === 'ar' ? 'مسمعتش حاجة — جرب تاني.' : 'No speech detected — try again.',
+        'network': state.lang === 'ar' ? 'التعرف محتاج إنترنت، وممكن يكون مش متاح دلوقتي. اكتب عادي.' : 'Recognition needs internet and may be unavailable. Just type.',
+        'audio-capture': state.lang === 'ar' ? 'مفيش ميكروفون متاح.' : 'No microphone available.',
+        'aborted': state.lang === 'ar' ? 'التسجيل وقف.' : 'Recording stopped.'
+      }[code] || (state.lang === 'ar' ? 'حصلت مشكلة في التسجيل. اكتب عادي.' : 'Recording failed. Just type.');
+      $('micStatus').textContent = msg;
+    };
+
+    rec.onend = function () {
+      // browsers stop after a silence; restart while the student is still recording
+      if (!speech.stopped && speech.listening && speech.restarts < 6) {
+        speech.restarts++;
+        try { rec.start(); return; } catch (e) {}
+      }
+      speech.listening = false;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-pressed', 'false');
+      $('micLabel').textContent = t('micStart');
+      if ($('micStatus').textContent === t('micListening')) $('micStatus').textContent = '';
+    };
+
+    speech.rec = rec;
+
+    btn.addEventListener('click', function () {
+      if (speech.listening) {
+        speech.stopped = true;
+        try { rec.stop(); } catch (e) {}
+        speech.listening = false;
+        btn.classList.remove('on');
+        btn.setAttribute('aria-pressed', 'false');
+        $('micLabel').textContent = t('micStart');
+        $('micStatus').textContent = '';
+        return;
+      }
+      speech.restarts = 0;
+      speech.stopped = false;
+      rec.lang = state.lang === 'ar' ? 'ar-EG' : 'en-US';
+      try { rec.start(); } catch (e) {
+        $('micStatus').textContent = state.lang === 'ar' ? 'مقدرتش أبدأ التسجيل — جرب تاني أو اكتب.' : 'Could not start recording — try again or type.';
+      }
+    });
+  }
+
+  /* ---------- language ---------- */
+  function setLang(lang) {
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (T[lang][k]) el.textContent = T[lang][k];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-placeholder');
+      if (T[lang][k]) el.placeholder = T[lang][k];
+    });
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
+    document.title = lang === 'ar' ? 'بوصلة الفهم — بتقيس فهمك مش إجابتك' : 'Understanding Compass — it measures your understanding';
+    renderSubjects();
+    renderLessons();
+    updateWords();
+    if (speech.rec) {
+      speech.rec.lang = lang === 'ar' ? 'ar-EG' : 'en-US';
+      $('micLabel').textContent = speech.listening ? t('micStop') : t('micStart');
+    }
+    if (state.result) { renderResult(state.result); }
+    if (state.result && state.plan) { renderPlan(state.result, state.plan); }
+  }
+
+  /* ---------- wiring ---------- */
+  function init() {
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
+
+    if (!state.subjectId) state.subjectId = DATA.subjects[0].id;
+    renderSubjects();
+    renderLessons();
+
+    $('explain').addEventListener('input', updateWords);
+
+    $('sampleBtn').addEventListener('click', function () {
+      var l = currentLesson();
+      if (!l) return;
+      $('explain').value = state.lang === 'ar' ? l.sampleAr : l.sampleEn;
+      updateWords();
+    });
+
+    $('clearBtn').addEventListener('click', function () {
+      $('explain').value = '';
+      updateWords();
+      $('resultCard').classList.add('hide');
+      $('planCard').classList.add('hide');
+    });
+
+    $('analyze').addEventListener('click', function () {
+      var l = currentLesson();
+      if (!l) return;
+      var text = $('explain').value.trim();
+      if (!text) {
+        $('wordCount').textContent = t('emptyExplain');
+        $('explain').focus();
+        return;
+      }
+      state.result = analyse(l, text);
+      state.plan = null;
+      renderResult(state.result);
+      $('planCard').classList.remove('hide');
+      $('planOut').classList.add('hide');
+      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    $('buildPlan').addEventListener('click', function () {
+      if (!state.result) return;
+      var h = Number($('hoursWeek').value);
+      state.hours = h;
+      state.plan = buildPlan(state.result, h);
+      renderPlan(state.result, state.plan);
+      $('planOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    $('exportBtn').addEventListener('click', function () {
+      if (!state.result) return;
+      download(t('expFile'), planText(state.result, state.plan));
+    });
+
+    $('againBtn').addEventListener('click', function () {
+      state.lessonId = null;
+      state.result = null;
+      state.plan = null;
+      $('explain').value = '';
+      updateWords();
+      renderLessons();
+      $('explainCard').classList.add('hide');
+      $('resultCard').classList.add('hide');
+      $('planCard').classList.add('hide');
+      $('pickCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    initSpeech();
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { normalize: normalize, tokens: tokens, stem: stem, matchTerm: matchTerm, analyse: analyse, buildPlan: buildPlan, DATA: DATA };
+  }
+})();
+
+</script>
+</body>
+</html>
