@@ -106,8 +106,8 @@ main{padding-bottom:40px}
 .lesson.on .dot{border-color:var(--teal);background:var(--teal)}
 .lesson.on .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
 .lesson .txt{flex:1;min-width:0}
-.lesson .t{font-weight:600;font-size:.97rem}
-.lesson .s{font-size:.78rem;color:var(--ink-faint)}
+.lesson .t{display:block;font-weight:600;font-size:.97rem;line-height:1.5}
+.lesson .s{display:block;font-size:.78rem;color:var(--ink-faint);margin-top:1px}
 
 /* ---------- explanation ---------- */
 .brief{
@@ -377,761 +377,12 @@ footer a{color:var(--teal-dark)}
    كل نقطة: العنوان + وزن (2 أو 3) + مرادفات عربي/إنجليزي بقوة إشارة s + سؤال تختبر بيه نفسك. */
 
 (typeof window !== "undefined" ? window : globalThis).FAHM_DATA = {
-  version: "0.1.0",
+  version: "0.2.0",
   note: "sample",
   subjects: [
     {
-      id: "physics",
-      ar: "الفيزياء",
-      en: "Physics",
-      icon: "atom",
-      lessons: [
-        {
-          id: "motion",
-          ar: "الحركة في خط مستقيم",
-          en: "Motion in a straight line",
-          points: [
-            {
-              ar: "الفرق بين المسافة والإزاحة",
-              en: "Distance vs. displacement",
-              w: 3,
-              askAr: "اشرح الفرق بمثال: مشيت ٣ متر ورجعت لنفس النقطة.",
-              askEn: "Explain with an example: you walk 3 m and return to the same spot.",
-              terms: [
-                { t: "المسافة والإزاحة", s: 1 },
-                { t: "الإزاحة كمية متجهة", s: 0.9 },
-                { t: "المسافة كمية قياسية", s: 0.9 },
-                { t: "اتجاه الإزاحة", s: 0.7 },
-                { t: "كمية متجهة", s: 0.5 },
-                { t: "كمية قياسية", s: 0.5 }
-              ],
-              termsEn: [
-                { t: "distance and displacement", s: 1 },
-                { t: "displacement is a vector", s: 0.9 },
-                { t: "distance is a scalar", s: 0.9 },
-                { t: "scalar", s: 0.45 },
-                { t: "vector", s: 0.45 }
-              ]
-            },
-            {
-              ar: "السرعة المتوسطة = الإزاحة ÷ الزمن",
-              en: "Average velocity = displacement ÷ time",
-              w: 3,
-              askAr: "احسب سرعة متوسطة لقطار قطع ١٢٠ كم في ساعتين.",
-              askEn: "Compute the average velocity of a train covering 120 km in 2 hours.",
-              terms: [
-                { t: "السرعة المتوسطة", s: 0.95 },
-                { t: "الإزاحة على الزمن", s: 1 },
-                { t: "معدل التغير في الإزاحة", s: 1 },
-                { t: "المسافة على الزمن", s: 0.6 },
-                { t: "كمية الحركة", s: 0.4 }
-              ],
-              termsEn: [
-                { t: "average velocity", s: 0.95 },
-                { t: "displacement over time", s: 1 },
-                { t: "rate of change of displacement", s: 1 },
-                { t: "distance over time", s: 0.55 }
-              ]
-            },
-            {
-              ar: "السرعة اللحظية والفرق بينها وبين المتوسطة",
-              en: "Instantaneous vs. average velocity",
-              w: 2,
-              askAr: "إيه الفرق بين قراءة عدّاد العربية وسرعتك المتوسطة في الرحلة؟",
-              askEn: "What is the difference between a car's speedometer reading and average velocity for a trip?",
-              terms: [
-                { t: "السرعة اللحظية", s: 1 },
-                { t: "السرعة في لحظة", s: 0.95 },
-                { t: "عدّاد السرعة", s: 0.8 },
-                { t: "سرعة لحظية", s: 0.95 }
-              ],
-              termsEn: [
-                { t: "instantaneous velocity", s: 1 },
-                { t: "speedometer", s: 0.8 },
-                { t: "at a moment", s: 0.7 }
-              ]
-            },
-            {
-              ar: "التسارع = التغير في السرعة ÷ الزمن",
-              en: "Acceleration = change in velocity ÷ time",
-              w: 3,
-              askAr: "عربية سرعتها زادت من ٥ لـ ١٥ م/ث في ٥ ثواني، احسب تسارعها.",
-              askEn: "A car speeds up from 5 to 15 m/s in 5 s. Find its acceleration.",
-              terms: [
-                { t: "التسارع", s: 0.95 },
-                { t: "التغير في السرعة على الزمن", s: 1 },
-                { t: "معدل التغير في السرعة", s: 1 },
-                { t: "متر لكل ثانية تربيع", s: 0.85 },
-                { t: "م/ث2", s: 0.8 }
-              ],
-              termsEn: [
-                { t: "acceleration", s: 0.95 },
-                { t: "change in velocity over time", s: 1 },
-                { t: "rate of change of velocity", s: 1 },
-                { t: "m/s2", s: 0.8 }
-              ]
-            },
-            {
-              ar: "التسارع المنتظم ومعادلات الحركة",
-              en: "Uniform acceleration and the equations of motion",
-              w: 2,
-              askAr: "امتى نستخدم معادلات الحركة؟ وإيه معنى التسارع المنتظم؟",
-              askEn: "When do we use the equations of motion? What does uniform acceleration mean?",
-              terms: [
-                { t: "تسارع منتظم", s: 1 },
-                { t: "معادلات الحركة", s: 1 },
-                { t: "عجلة منتظمة", s: 0.9 },
-                { t: "تسارع ثابت", s: 0.9 }
-              ],
-              termsEn: [
-                { t: "uniform acceleration", s: 1 },
-                { t: "equations of motion", s: 1 },
-                { t: "constant acceleration", s: 0.9 }
-              ]
-            },
-            {
-              ar: "قراءة التمثيل البياني للحركة",
-              en: "Reading motion graphs",
-              w: 2,
-              askAr: "في منحنى السرعة والزمن، إيه اللي بيمثله الميل والمساحة تحت المنحنى؟",
-              askEn: "On a velocity-time graph, what do the slope and the area under the line represent?",
-              terms: [
-                { t: "التمثيل البياني", s: 0.8 },
-                { t: "منحنى السرعة والزمن", s: 1 },
-                { t: "الميل", s: 0.7 },
-                { t: "المساحة تحت المنحنى", s: 0.95 }
-              ],
-              termsEn: [
-                { t: "velocity-time graph", s: 1 },
-                { t: "slope", s: 0.7 },
-                { t: "area under the curve", s: 0.95 }
-              ]
-            }
-          ],
-          sampleAr: "المسافة هي طول المسار اللي مشيته، أما الإزاحة فهي التغير في الموضع وممكن تكون صفر لو رجعت لنفس النقطة. والسرعة المتوسطة بنحسبها بقسمة الإزاحة على الزمن. والتسارع هو التغير في السرعة على الزمن.",
-          sampleEn: "Distance is the length of the path you moved, while displacement is the change in position and can be zero if you return to the start. Average velocity is displacement over time. Acceleration is the change in velocity over time."
-        },
-        {
-          id: "newton",
-          ar: "قوانين نيوتن للحركة",
-          en: "Newton's laws of motion",
-          points: [
-            {
-              ar: "القانون الأول: القصور الذاتي",
-              en: "First law: inertia",
-              w: 3,
-              askAr: "ليه راكب العربية بيتقدم لقدام لما السواق يفرمل فجأة؟",
-              askEn: "Why does a passenger lean forward when the driver brakes suddenly?",
-              terms: [
-                { t: "القانون الأول", s: 0.9 },
-                { t: "القصور الذاتي", s: 1 },
-                { t: "تستمر في حالتها", s: 0.9 },
-                { t: "قوة محصلة تساوي صفر", s: 0.9 },
-                { t: "الاتزان", s: 0.5 }
-              ],
-              termsEn: [
-                { t: "first law", s: 0.9 },
-                { t: "inertia", s: 1 },
-                { t: "net force is zero", s: 0.9 },
-                { t: "remains at rest or in uniform motion", s: 1 }
-              ]
-            },
-            {
-              ar: "القانون الثاني: القوة = الكتلة × التسارع",
-              en: "Second law: force = mass × acceleration",
-              w: 3,
-              askAr: "لو زوّدت القوة على نفس الكتلة، إيه اللي بيحصل للتسارع؟",
-              askEn: "If you double the force on the same mass, what happens to the acceleration?",
-              terms: [
-                { t: "القانون الثاني", s: 0.9 },
-                { t: "القوة تساوي الكتلة في التسارع", s: 1 },
-                { t: "القوة المؤثرة", s: 0.7 },
-                { t: "الكتلة والتسارع", s: 0.9 },
-                { t: "ق = ك × ت", s: 0.9 }
-              ],
-              termsEn: [
-                { t: "second law", s: 0.9 },
-                { t: "force equals mass times acceleration", s: 1 },
-                { t: "f=ma", s: 1 },
-                { t: "net force", s: 0.7 }
-              ]
-            },
-            {
-              ar: "القانون الثالث: لكل فعل رد فعل",
-              en: "Third law: action and reaction",
-              w: 3,
-              askAr: "ليه الصاروخ بيطلع لفوق وهو بيقذف غاز لتحت؟",
-              askEn: "Why does a rocket rise while it pushes gas downward?",
-              terms: [
-                { t: "القانون الثالث", s: 0.9 },
-                { t: "الفعل ورد الفعل", s: 1 },
-                { t: "رد الفعل", s: 0.95 },
-                { t: "متساويتان في المقدار ومتعاكستان في الاتجاه", s: 1 }
-              ],
-              termsEn: [
-                { t: "third law", s: 0.9 },
-                { t: "action and reaction", s: 1 },
-                { t: "equal and opposite", s: 1 }
-              ]
-            },
-            {
-              ar: "الفرق بين الوزن والكتلة",
-              en: "Weight vs. mass",
-              w: 2,
-              askAr: "إيه اللي بيتغير لو رحت القمر: الوزن ولا الكتلة؟",
-              askEn: "What changes on the Moon: weight or mass?",
-              terms: [
-                { t: "الوزن", s: 0.75 },
-                { t: "الكتلة", s: 0.7 },
-                { t: "عجلة الجاذبية", s: 0.85 },
-                { t: "الوزن قوة", s: 0.95 },
-                { t: "الكتلة مقدار المادة", s: 0.95 }
-              ],
-              termsEn: [
-                { t: "weight", s: 0.75 },
-                { t: "mass", s: 0.7 },
-                { t: "gravity", s: 0.85 },
-                { t: "weight is a force", s: 0.95 }
-              ]
-            },
-            {
-              ar: "قوة الاحتكاك",
-              en: "Friction",
-              w: 2,
-              askAr: "إمتى الاحتكاك بيفيد وإمتى بيضر؟ وإيه اللي بيحدده؟",
-              askEn: "When does friction help and when does it hurt? What sets its size?",
-              terms: [
-                { t: "الاحتكاك", s: 1 },
-                { t: "قوة الاحتكاك", s: 0.95 },
-                { t: "معامل الاحتكاك", s: 0.95 },
-                { t: "خشونة السطح", s: 0.9 }
-              ],
-              termsEn: [
-                { t: "friction", s: 1 },
-                { t: "coefficient of friction", s: 0.95 },
-                { t: "roughness", s: 0.8 }
-              ]
-            },
-            {
-              ar: "المحصلة والقوى المتزنة",
-              en: "Resultant and balanced forces",
-              w: 2,
-              askAr: "قوتين ٦ و ٤ نيوتن على نفس الجسم في اتجاهين متعاكسين، المحصلة كام؟",
-              askEn: "Two forces of 6 N and 4 N act in opposite directions. What is the resultant?",
-              terms: [
-                { t: "المحصلة", s: 0.95 },
-                { t: "القوى المتزنة", s: 1 },
-                { t: "جمع القوى", s: 0.9 },
-                { t: "اتجاهين متعاكسين", s: 0.85 }
-              ],
-              termsEn: [
-                { t: "resultant", s: 0.95 },
-                { t: "balanced forces", s: 1 },
-                { t: "opposite directions", s: 0.85 }
-              ]
-            }
-          ],
-          sampleAr: "القانون الأول بيقول إن الجسم يفضل على حاله لو القوة المحصلة عليه صفر، وده اللي اسمه القصور الذاتي. والقانون الثاني بيقول إن القوة بتساوي الكتلة في التسارع. والاحتكاك قوة بتقاوم الحركة بين السطحين.",
-          sampleEn: "The first law says an object keeps its state when the net force is zero, and that is inertia. The second law says force equals mass times acceleration. Friction is a force that opposes motion between two surfaces."
-        },
-        {
-          id: "energy",
-          ar: "الشغل والطاقة والقدرة",
-          en: "Work, energy and power",
-          points: [
-            {
-              ar: "الشغل = القوة × الإزاحة في اتجاه القوة",
-              en: "Work = force × displacement along the force",
-              w: 3,
-              askAr: "ليه شايل شنطة وواقف مكانك شغلك صفر؟",
-              askEn: "Why is the work you do holding a bag while standing still zero?",
-              terms: [
-                { t: "الشغل", s: 0.9 },
-                { t: "القوة في الإزاحة", s: 1 },
-                { t: "الجول", s: 0.85 },
-                { t: "قوة عمودية على الإزاحة", s: 0.95 }
-              ],
-              termsEn: [
-                { t: "work", s: 0.9 },
-                { t: "force times displacement", s: 1 },
-                { t: "joule", s: 0.85 },
-                { t: "perpendicular", s: 0.8 }
-              ]
-            },
-            {
-              ar: "القدرة = الشغل ÷ الزمن",
-              en: "Power = work ÷ time",
-              w: 2,
-              askAr: "اتنين طلعوا نفس السلم، واحد في دقيقة والتاني في ٣ دقايق. مين قدرته أكبر؟",
-              askEn: "Two people climb the same stairs, one in 1 minute and one in 3. Who has greater power?",
-              terms: [
-                { t: "القدرة", s: 0.95 },
-                { t: "الوات", s: 0.85 },
-                { t: "الشغل على الزمن", s: 1 },
-                { t: "معدل بذل الشغل", s: 1 }
-              ],
-              termsEn: [
-                { t: "power", s: 0.95 },
-                { t: "watt", s: 0.85 },
-                { t: "work over time", s: 1 },
-                { t: "rate of doing work", s: 1 }
-              ]
-            },
-            {
-              ar: "طاقة الحركة",
-              en: "Kinetic energy",
-              w: 3,
-              askAr: "لو السرعة اتضاعفت، طاقة الحركة بتزيد كام مرة؟",
-              askEn: "If the speed doubles, by what factor does kinetic energy change?",
-              terms: [
-                { t: "طاقة الحركة", s: 1 },
-                { t: "الطاقة الحركية", s: 0.95 },
-                { t: "نصف الكتلة في مربع السرعة", s: 1 },
-                { t: "½ ك ع2", s: 0.9 }
-              ],
-              termsEn: [
-                { t: "kinetic energy", s: 1 },
-                { t: "half mass times velocity squared", s: 1 },
-                { t: "1/2mv2", s: 0.9 }
-              ]
-            },
-            {
-              ar: "طاقة الوضع",
-              en: "Potential energy",
-              w: 3,
-              askAr: "كتاب على رف عالي، إيه اللي بيخلي عنده طاقة وضع؟",
-              askEn: "A book on a high shelf: what gives it potential energy?",
-              terms: [
-                { t: "طاقة الوضع", s: 1 },
-                { t: "الطاقة الكامنة", s: 0.95 },
-                { t: "كتلة في عجلة الجاذبية في الارتفاع", s: 1 },
-                { t: "ك ج ع", s: 0.85 }
-              ],
-              termsEn: [
-                { t: "potential energy", s: 1 },
-                { t: "stored energy", s: 0.9 },
-                { t: "mass times gravity times height", s: 1 },
-                { t: "mgh", s: 0.9 }
-              ]
-            },
-            {
-              ar: "قانون حفظ الطاقة",
-              en: "Conservation of energy",
-              w: 3,
-              askAr: "كرة بتقع من ارتفاع، إزاي الطاقة بتتحول من صورة لصورة؟",
-              askEn: "A ball falls: how does the energy change form along the way?",
-              terms: [
-                { t: "حفظ الطاقة", s: 1 },
-                { t: "الطاقة لا تفنى ولا تستحدث", s: 1 },
-                { t: "تحول الطاقة", s: 0.9 },
-                { t: "من صورة لصورة", s: 0.8 }
-              ],
-              termsEn: [
-                { t: "conservation of energy", s: 1 },
-                { t: "energy cannot be created or destroyed", s: 1 },
-                { t: "transforms", s: 0.85 }
-              ]
-            },
-            {
-              ar: "العلاقة بين الشغل والطاقة",
-              en: "Work-energy relation",
-              w: 2,
-              askAr: "الشغل المبذول على جسم بيروح فين؟",
-              askEn: "Where does the work done on an object go?",
-              terms: [
-                { t: "الشغل المبذول يساوي التغير في الطاقة", s: 1 },
-                { t: "التغير في طاقة الحركة", s: 0.95 },
-                { t: "نظرية الشغل والطاقة", s: 1 }
-              ],
-              termsEn: [
-                { t: "work equals the change in kinetic energy", s: 1 },
-                { t: "work-energy theorem", s: 1 }
-              ]
-            }
-          ],
-          sampleAr: "الشغل بيحصل لما قوة تحرك الجسم مسافة، ووحدته الجول. والقدرة هي الشغل على الزمن. وطاقة الحركة بتعتمد على الكتلة والسرعة.",
-          sampleEn: "Work happens when a force moves an object, measured in joules. Power is work over time. Kinetic energy depends on mass and speed."
-        }
-      ]
-    },
-    {
-      id: "chemistry",
-      ar: "الكيمياء",
-      en: "Chemistry",
-      icon: "flask",
-      lessons: [
-        {
-          id: "atom",
-          ar: "التركيب الذري والتوزيع الإلكتروني",
-          en: "Atomic structure and electron configuration",
-          points: [
-            {
-              ar: "مكونات الذرة",
-              en: "Parts of the atom",
-              w: 3,
-              askAr: "فين مكان كل جسيم جوه الذرة وإيه شحنته؟",
-              askEn: "Where does each particle sit in the atom, and what is its charge?",
-              terms: [
-                { t: "البروتون", s: 0.85 },
-                { t: "النيوترون", s: 0.85 },
-                { t: "الإلكترون", s: 0.85 },
-                { t: "النواة", s: 0.75 },
-                { t: "موجبة الشحنة", s: 0.7 },
-                { t: "سالبة الشحنة", s: 0.7 }
-              ],
-              termsEn: [
-                { t: "proton", s: 0.85 },
-                { t: "neutron", s: 0.85 },
-                { t: "electron", s: 0.85 },
-                { t: "nucleus", s: 0.75 }
-              ]
-            },
-            {
-              ar: "العدد الذري والعدد الكتلي",
-              en: "Atomic number and mass number",
-              w: 3,
-              askAr: "العدد الذري بيرتبط بعدد إيه؟ والكتلي؟",
-              askEn: "The atomic number counts what? And the mass number?",
-              terms: [
-                { t: "العدد الذري", s: 1 },
-                { t: "العدد الكتلي", s: 1 },
-                { t: "عدد البروتونات", s: 0.9 },
-                { t: "عدد النيوترونات", s: 0.8 },
-                { t: "بروتونات ونيوترونات", s: 0.85 }
-              ],
-              termsEn: [
-                { t: "atomic number", s: 1 },
-                { t: "mass number", s: 1 },
-                { t: "number of protons", s: 0.9 },
-                { t: "protons plus neutrons", s: 0.9 }
-              ]
-            },
-            {
-              ar: "النظائر",
-              en: "Isotopes",
-              w: 2,
-              askAr: "إيه اللي بيتشابه وإيه اللي بيختلف بين نظيرين لنفس العنصر؟",
-              askEn: "What is the same and what differs between two isotopes of one element?",
-              terms: [
-                { t: "النظائر", s: 1 },
-                { t: "نفس العدد الذري", s: 0.9 },
-                { t: "اختلاف عدد النيوترونات", s: 1 },
-                { t: "نفس عدد البروتونات", s: 0.85 }
-              ],
-              termsEn: [
-                { t: "isotopes", s: 1 },
-                { t: "same atomic number", s: 0.9 },
-                { t: "different number of neutrons", s: 1 }
-              ]
-            },
-            {
-              ar: "مستويات الطاقة والأغلفة",
-              en: "Energy levels and shells",
-              w: 3,
-              askAr: "ليه الإلكترونات بتدور في مستويات مش أي مكان؟",
-              askEn: "Why do electrons occupy distinct levels rather than any distance?",
-              terms: [
-                { t: "مستويات الطاقة", s: 1 },
-                { t: "الأغلفة", s: 0.85 },
-                { t: "المدارات", s: 0.7 },
-                { t: "طاقة محددة", s: 0.8 }
-              ],
-              termsEn: [
-                { t: "energy levels", s: 1 },
-                { t: "shells", s: 0.85 },
-                { t: "orbitals", s: 0.7 }
-              ]
-            },
-            {
-              ar: "التوزيع الإلكتروني (2, 8, 8)",
-              en: "Electron configuration (2, 8, 8)",
-              w: 3,
-              askAr: "اكتب التوزيع الإلكتروني لعنصر عدده الذري ١١.",
-              askEn: "Write the electron configuration of the element with atomic number 11.",
-              terms: [
-                { t: "التوزيع الإلكتروني", s: 1 },
-                { t: "2 8 8", s: 0.9 },
-                { t: "إلكترونات المستوى الأخير", s: 0.9 },
-                { t: "ثمانية إلكترونات", s: 0.75 }
-              ],
-              termsEn: [
-                { t: "electron configuration", s: 1 },
-                { t: "2,8,8", s: 0.9 },
-                { t: "outermost level", s: 0.85 }
-              ]
-            },
-            {
-              ar: "علاقة التوزيع بالجدول الدوري",
-              en: "Configuration and the periodic table",
-              w: 2,
-              askAr: "عدد إلكترونات المستوى الأخير بيحدد مكان العنصر فين؟",
-              askEn: "How does the number of outer electrons place an element in the table?",
-              terms: [
-                { t: "عدد إلكترونات التكافؤ", s: 1 },
-                { t: "المجموعة", s: 0.8 },
-                { t: "الدورة", s: 0.8 },
-                { t: "مستوى الطاقة الأخير", s: 0.9 }
-              ],
-              termsEn: [
-                { t: "valence electrons", s: 1 },
-                { t: "group", s: 0.8 },
-                { t: "period", s: 0.8 }
-              ]
-            }
-          ],
-          sampleAr: "الذرة فيها نواة فيها بروتونات ونيوترونات، وحواليها إلكترونات سالبة. والعدد الذري هو عدد البروتونات، والعدد الكتلي هو مجموع البروتونات والنيوترونات. والإلكترونات بتتوزع على مستويات الطاقة.",
-          sampleEn: "The atom has a nucleus with protons and neutrons, and negative electrons around it. The atomic number is the number of protons, and the mass number is protons plus neutrons. Electrons are arranged in energy levels."
-        },
-        {
-          id: "periodic",
-          ar: "الجدول الدوري والخواص الدورية",
-          en: "The periodic table and periodic properties",
-          points: [
-            {
-              ar: "أساس ترتيب العناصر: العدد الذري",
-              en: "Elements are ordered by atomic number",
-              w: 2,
-              askAr: "ليه العناصر مرتبة بالعدد الذري مش بالكتلة؟",
-              askEn: "Why are elements ordered by atomic number rather than mass?",
-              terms: [
-                { t: "العدد الذري", s: 0.85 },
-                { t: "ترتيب العناصر", s: 0.95 },
-                { t: "مندليف", s: 0.8 },
-                { t: "موزلي", s: 0.8 },
-                { t: "تصاعدي", s: 0.7 }
-              ],
-              termsEn: [
-                { t: "atomic number", s: 0.85 },
-                { t: "increasing order", s: 0.8 },
-                { t: "mendeleev", s: 0.8 },
-                { t: "moseley", s: 0.8 }
-              ]
-            },
-            {
-              ar: "الدورات والمجموعات",
-              en: "Periods and groups",
-              w: 3,
-              askAr: "إيه الفرق بين الدورة والمجموعة؟",
-              askEn: "What is the difference between a period and a group?",
-              terms: [
-                { t: "الدورة", s: 0.85 },
-                { t: "المجموعة", s: 0.85 },
-                { t: "الصف الأفقي", s: 0.95 },
-                { t: "العمود الرأسي", s: 0.95 },
-                { t: "خواص متشابهة", s: 0.8 }
-              ],
-              termsEn: [
-                { t: "period", s: 0.85 },
-                { t: "group", s: 0.85 },
-                { t: "horizontal row", s: 0.95 },
-                { t: "vertical column", s: 0.95 }
-              ]
-            },
-            {
-              ar: "الفلزات واللافلزات وأشباه الفلزات",
-              en: "Metals, non-metals and metalloids",
-              w: 3,
-              askAr: "إيه الفرق في التوصيل واللمعان بين الفلز واللافلز؟",
-              askEn: "How do metals and non-metals differ in conduction and shine?",
-              terms: [
-                { t: "الفلزات", s: 0.9 },
-                { t: "اللافلزات", s: 0.9 },
-                { t: "أشباه الفلزات", s: 0.95 },
-                { t: "توصيل الكهرباء", s: 0.75 },
-                { t: "قابلية الطرق", s: 0.8 }
-              ],
-              termsEn: [
-                { t: "metals", s: 0.9 },
-                { t: "non-metals", s: 0.9 },
-                { t: "metalloids", s: 0.95 },
-                { t: "conduct", s: 0.7 }
-              ]
-            },
-            {
-              ar: "نصف قطر الذرة",
-              en: "Atomic radius",
-              w: 2,
-              askAr: "نصف القطر بيصغر ولا بيكبر لما نمشي في الدورة من الشمال لليمين؟",
-              askEn: "Does atomic radius grow or shrink across a period?",
-              terms: [
-                { t: "نصف القطر", s: 1 },
-                { t: "الحجم الذري", s: 0.85 },
-                { t: "نصف قطر الذرة", s: 1 }
-              ],
-              termsEn: [
-                { t: "atomic radius", s: 1 },
-                { t: "atomic size", s: 0.85 }
-              ]
-            },
-            {
-              ar: "جهد التأين والكهروسالبية",
-              en: "Ionization energy and electronegativity",
-              w: 2,
-              askAr: "إيه اللي بيحصل لجهد التأين كل ما نقرب من الغاز النبيل؟",
-              askEn: "What happens to ionization energy as you approach a noble gas?",
-              terms: [
-                { t: "جهد التأين", s: 0.95 },
-                { t: "الكهروسالبية", s: 1 },
-                { t: "الميل الإلكتروني", s: 0.95 },
-                { t: "جذب الإلكترونات", s: 0.8 }
-              ],
-              termsEn: [
-                { t: "ionization energy", s: 0.95 },
-                { t: "electronegativity", s: 1 },
-                { t: "electron affinity", s: 0.9 }
-              ]
-            },
-            {
-              ar: "خواص المجموعات: القلويات والهالوجينات والغازات النبيلة",
-              en: "Group families: alkali metals, halogens, noble gases",
-              w: 2,
-              askAr: "ليه الغازات النبيلة ما بتتفاعلش؟",
-              askEn: "Why are noble gases unreactive?",
-              terms: [
-                { t: "القلويات", s: 0.85 },
-                { t: "الهالوجينات", s: 0.85 },
-                { t: "الغازات النبيلة", s: 0.9 },
-                { t: "خاملة", s: 0.9 },
-                { t: "مستوى مكتمل", s: 0.85 }
-              ],
-              termsEn: [
-                { t: "alkali metals", s: 0.85 },
-                { t: "halogens", s: 0.85 },
-                { t: "noble gases", s: 0.9 },
-                { t: "inert", s: 0.85 }
-              ]
-            }
-          ],
-          sampleAr: "الجدول الدوري بيرتب العناصر بالعدد الذري. والصف الأفقي اسمه دورة، والعمود الرأسي اسمه مجموعة. وفيه فلزات ولافلزات وأشباه فلزات.",
-          sampleEn: "The periodic table orders elements by atomic number. A horizontal row is a period and a vertical column is a group. There are metals, non-metals and metalloids."
-        },
-        {
-          id: "bonding",
-          ar: "الروابط الكيميائية",
-          en: "Chemical bonding",
-          points: [
-            {
-              ar: "سبب تكوّن الرابطة: الوصول للاستقرار",
-              en: "Why bonds form: reaching stability",
-              w: 2,
-              askAr: "ليه الذرات بتدخل في روابط أصلًا؟",
-              askEn: "Why do atoms bond at all?",
-              terms: [
-                { t: "قاعدة الثمانية", s: 1 },
-                { t: "ثمانية إلكترونات", s: 0.9 },
-                { t: "استقرار", s: 0.85 },
-                { t: "تكوين رابطة", s: 0.8 }
-              ],
-              termsEn: [
-                { t: "octet rule", s: 1 },
-                { t: "eight electrons", s: 0.9 },
-                { t: "stability", s: 0.85 }
-              ]
-            },
-            {
-              ar: "الرابطة الأيونية",
-              en: "Ionic bond",
-              w: 3,
-              askAr: "إزاي بتتكون رابطة أيونية بين فلز ولافلز؟",
-              askEn: "How does an ionic bond form between a metal and a non-metal?",
-              terms: [
-                { t: "الرابطة الأيونية", s: 1 },
-                { t: "انتقال إلكترونات", s: 0.95 },
-                { t: "كاتيون", s: 0.9 },
-                { t: "أنيون", s: 0.9 },
-                { t: "فلز ولا فلز", s: 0.9 }
-              ],
-              termsEn: [
-                { t: "ionic bond", s: 1 },
-                { t: "transfer of electrons", s: 0.95 },
-                { t: "cation", s: 0.9 },
-                { t: "anion", s: 0.9 }
-              ]
-            },
-            {
-              ar: "الرابطة التساهمية",
-              en: "Covalent bond",
-              w: 3,
-              askAr: "إيه الفرق بين رابطة أحادية ورابطة ثنائية؟",
-              askEn: "What is the difference between a single and a double covalent bond?",
-              terms: [
-                { t: "الرابطة التساهمية", s: 1 },
-                { t: "مشاركة إلكترونات", s: 1 },
-                { t: "رابطة أحادية", s: 0.85 },
-                { t: "رابطة ثنائية", s: 0.85 }
-              ],
-              termsEn: [
-                { t: "covalent bond", s: 1 },
-                { t: "sharing electrons", s: 1 },
-                { t: "single bond", s: 0.85 },
-                { t: "double bond", s: 0.85 }
-              ]
-            },
-            {
-              ar: "الرابطة الفلزية",
-              en: "Metallic bond",
-              w: 2,
-              askAr: "ليه الفلزات بتوصل الكهرباء؟",
-              askEn: "Why do metals conduct electricity?",
-              terms: [
-                { t: "الرابطة الفلزية", s: 1 },
-                { t: "بحر الإلكترونات", s: 0.95 },
-                { t: "إلكترونات حرة", s: 0.95 },
-                { t: "توصيل الكهرباء", s: 0.8 }
-              ],
-              termsEn: [
-                { t: "metallic bond", s: 1 },
-                { t: "sea of electrons", s: 0.95 },
-                { t: "free electrons", s: 0.95 }
-              ]
-            },
-            {
-              ar: "القطبية",
-              en: "Polarity",
-              w: 2,
-              askAr: "إمتى الرابطة التساهمية تبقى قطبية؟",
-              askEn: "When is a covalent bond polar?",
-              terms: [
-                { t: "القطبية", s: 1 },
-                { t: "رابطة قطبية", s: 0.95 },
-                { t: "فرق الكهروسالبية", s: 0.95 },
-                { t: "غير قطبية", s: 0.8 }
-              ],
-              termsEn: [
-                { t: "polar", s: 1 },
-                { t: "electronegativity difference", s: 0.95 },
-                { t: "nonpolar", s: 0.8 }
-              ]
-            },
-            {
-              ar: "خواص المركبات الأيونية والتساهمية",
-              en: "Properties of ionic and covalent compounds",
-              w: 2,
-              askAr: "ليه ملح الطعام بيدوب في الماء وبيوصل الكهرباء في المحلول؟",
-              askEn: "Why does salt dissolve in water and conduct in solution?",
-              terms: [
-                { t: "درجة الانصهار", s: 0.85 },
-                { t: "توصيل المحلول", s: 0.9 },
-                { t: "شبكة أيونية", s: 0.95 },
-                { t: "جزيئات", s: 0.7 },
-                { t: "أيونات حرة", s: 0.9 }
-              ],
-              termsEn: [
-                { t: "melting point", s: 0.85 },
-                { t: "conducts in solution", s: 0.9 },
-                { t: "ionic lattice", s: 0.95 },
-                { t: "molecules", s: 0.7 }
-              ]
-            }
-          ],
-          sampleAr: "الذرات بتدخل في روابط عشان توصل للاستقرار وقاعدة الثمانية. والرابطة الأيونية بتحصل بين فلز ولافلز عن طريق انتقال إلكترونات. والرابطة التساهمية بتحصل بالمشاركة بين إلكترونات الذرتين.",
-          sampleEn: "Atoms bond to reach stability and the octet rule. An ionic bond forms between a metal and a non-metal through transfer of electrons. A covalent bond forms by sharing electrons."
-        }
-      ]
-    },
-    {
       id: "biology",
-      ar: "الأحياء",
+      ar: "بيولوجي",
       en: "Biology",
       icon: "cell",
       lessons: [
@@ -1507,6 +758,1560 @@ footer a{color:var(--teal-dark)}
           ],
           sampleAr: "مندل درس الوراثة على نبات البازلاء. والجين هو المسؤول عن الصفة، والأليل هو الشكل البديل للجين. والصفة السائدة بتظهر لو موجود أليل واحد سائد، والمتنحية محتاجة أليلين متنحيين.",
           sampleEn: "Mendel studied inheritance in pea plants. A gene controls a trait and an allele is one form of the gene. A dominant trait shows with one dominant allele, and a recessive trait needs two."
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "ar": "ماث",
+      "en": "Math",
+      "icon": "math",
+      "lessons": [
+        {
+          "id": "quadratic",
+          "ar": "حل المعادلات التربيعية",
+          "en": "Solving quadratic equations",
+          "points": [
+            {
+              "ar": "الصورة العامة للمعادلة التربيعية",
+              "en": "Standard form of a quadratic equation",
+              "w": 3,
+              "askAr": "إيه شكل المعادلة التربيعية؟ وإيه الشرط على معامل س تربيع؟",
+              "askEn": "What is the standard form, and what condition must the x-squared coefficient meet?",
+              "terms": [
+                {
+                  "t": "الصورة العامة",
+                  "s": 0.8
+                },
+                {
+                  "t": "أ س تربيع",
+                  "s": 1
+                },
+                {
+                  "t": "معامل س تربيع",
+                  "s": 0.9
+                },
+                {
+                  "t": "أ لا تساوي صفر",
+                  "s": 1
+                },
+                {
+                  "t": "معادلة من الدرجة الثانية",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "standard form",
+                  "s": 0.85
+                },
+                {
+                  "t": "ax2 + bx + c = 0",
+                  "s": 1
+                },
+                {
+                  "t": "a is not zero",
+                  "s": 0.95
+                },
+                {
+                  "t": "second degree",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "الحل بالتحليل إلى العوامل",
+              "en": "Solving by factoring",
+              "w": 3,
+              "askAr": "إزاي تحل معادلة تربيعية بالتحليل؟",
+              "askEn": "How do you solve a quadratic by factoring?",
+              "terms": [
+                {
+                  "t": "التحليل",
+                  "s": 0.9
+                },
+                {
+                  "t": "قانون الضرب الصفري",
+                  "s": 1
+                },
+                {
+                  "t": "حاصل ضرب عاملين يساوي صفر",
+                  "s": 1
+                },
+                {
+                  "t": "عامل مشترك",
+                  "s": 0.8
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "factoring",
+                  "s": 0.9
+                },
+                {
+                  "t": "zero product property",
+                  "s": 1
+                },
+                {
+                  "t": "common factor",
+                  "s": 0.8
+                }
+              ]
+            },
+            {
+              "ar": "الحل بالقانون العام",
+              "en": "The quadratic formula",
+              "w": 3,
+              "askAr": "اكتب القانون العام لحل المعادلة التربيعية.",
+              "askEn": "Write the quadratic formula.",
+              "terms": [
+                {
+                  "t": "القانون العام",
+                  "s": 1
+                },
+                {
+                  "t": "س يساوي سالب ب",
+                  "s": 1
+                },
+                {
+                  "t": "جذر ب تربيع ناقص ٤ أ ج",
+                  "s": 0.95
+                },
+                {
+                  "t": "على ٢ أ",
+                  "s": 0.8
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "quadratic formula",
+                  "s": 1
+                },
+                {
+                  "t": "minus b plus or minus",
+                  "s": 0.95
+                },
+                {
+                  "t": "over 2a",
+                  "s": 0.8
+                }
+              ]
+            },
+            {
+              "ar": "المميز وعدد الحلول",
+              "en": "The discriminant and the number of roots",
+              "w": 3,
+              "askAr": "المميز بيقولك إيه عن عدد الحلول؟",
+              "askEn": "What does the discriminant tell you about the number of roots?",
+              "terms": [
+                {
+                  "t": "المميز",
+                  "s": 1
+                },
+                {
+                  "t": "ب تربيع ناقص ٤ أ ج",
+                  "s": 1
+                },
+                {
+                  "t": "حلين حقيقيين مختلفين",
+                  "s": 0.9
+                },
+                {
+                  "t": "حل وحيد",
+                  "s": 0.85
+                },
+                {
+                  "t": "جذرين متساويين",
+                  "s": 0.9
+                },
+                {
+                  "t": "لا يوجد حل حقيقي",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "discriminant",
+                  "s": 1
+                },
+                {
+                  "t": "two real roots",
+                  "s": 0.9
+                },
+                {
+                  "t": "one repeated root",
+                  "s": 0.85
+                },
+                {
+                  "t": "no real roots",
+                  "s": 0.9
+                }
+              ]
+            },
+            {
+              "ar": "إكمال المربع",
+              "en": "Completing the square",
+              "w": 2,
+              "askAr": "إمتى نستخدم إكمال المربع؟",
+              "askEn": "When do you use completing the square?",
+              "terms": [
+                {
+                  "t": "إكمال المربع",
+                  "s": 1
+                },
+                {
+                  "t": "مربع كامل",
+                  "s": 0.9
+                },
+                {
+                  "t": "نضيف ونطرح نفس المقدار",
+                  "s": 0.85
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "completing the square",
+                  "s": 1
+                },
+                {
+                  "t": "perfect square",
+                  "s": 0.9
+                }
+              ]
+            },
+            {
+              "ar": "مجموعة الحل والتحقق",
+              "en": "Solution set and checking",
+              "w": 2,
+              "askAr": "إزاي تتأكد إن الحل صح؟",
+              "askEn": "How do you check your solutions?",
+              "terms": [
+                {
+                  "t": "مجموعة الحل",
+                  "s": 0.95
+                },
+                {
+                  "t": "التحقق بالتعويض",
+                  "s": 1
+                },
+                {
+                  "t": "جذري المعادلة",
+                  "s": 0.9
+                },
+                {
+                  "t": "التعويض في المعادلة الأصلية",
+                  "s": 1
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "solution set",
+                  "s": 0.95
+                },
+                {
+                  "t": "check by substitution",
+                  "s": 1
+                },
+                {
+                  "t": "roots of the equation",
+                  "s": 0.9
+                }
+              ]
+            }
+          ],
+          "sampleAr": "المعادلة التربيعية صورتها العامة أ س تربيع + ب س + ج = صفر، وشرطها إن أ لا تساوي صفر. وبنحلها بالتحليل أو بالقانون العام، والمميز ب تربيع ناقص ٤ أ ج بيقولنا عدد الحلول.",
+          "sampleEn": "A quadratic equation in standard form is ax2 + bx + c = 0 with a not equal to zero. We solve it by factoring or with the quadratic formula, and the discriminant b2 - 4ac tells us how many roots there are."
+        },
+        {
+          "id": "vectors",
+          "ar": "المتجهات",
+          "en": "Vectors",
+          "points": [
+            {
+              "ar": "المتجه والفرق بينه وبين الكمية القياسية",
+              "en": "Vectors vs. scalars",
+              "w": 3,
+              "askAr": "إيه الفرق بين كمية متجهة وكمية قياسية؟ ادّي مثال.",
+              "askEn": "What is the difference between a vector and a scalar? Give an example.",
+              "terms": [
+                {
+                  "t": "المتجه",
+                  "s": 0.9
+                },
+                {
+                  "t": "مقدار واتجاه",
+                  "s": 1
+                },
+                {
+                  "t": "كمية قياسية",
+                  "s": 0.85
+                },
+                {
+                  "t": "المسافة كمية قياسية",
+                  "s": 0.9
+                },
+                {
+                  "t": "الإزاحة كمية متجهة",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "vector",
+                  "s": 0.9
+                },
+                {
+                  "t": "magnitude and direction",
+                  "s": 1
+                },
+                {
+                  "t": "scalar",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "تمثيل المتجه وطوله واتجاهه",
+              "en": "Representing a vector",
+              "w": 2,
+              "askAr": "إزاي بتمثل متجه؟ وإيه اللي بيحدد طوله؟",
+              "askEn": "How do you draw a vector, and what sets its length?",
+              "terms": [
+                {
+                  "t": "طول المتجه",
+                  "s": 0.95
+                },
+                {
+                  "t": "معيار المتجه",
+                  "s": 0.95
+                },
+                {
+                  "t": "اتجاه المتجه",
+                  "s": 0.9
+                },
+                {
+                  "t": "سهم",
+                  "s": 0.6
+                },
+                {
+                  "t": "مكونات المتجه",
+                  "s": 0.85
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "magnitude of the vector",
+                  "s": 0.95
+                },
+                {
+                  "t": "direction",
+                  "s": 0.85
+                },
+                {
+                  "t": "arrow",
+                  "s": 0.6
+                },
+                {
+                  "t": "components",
+                  "s": 0.8
+                }
+              ]
+            },
+            {
+              "ar": "جمع المتجهات والمحصلة",
+              "en": "Adding vectors and the resultant",
+              "w": 3,
+              "askAr": "إزاي تجمع متجهين هندسيًا؟",
+              "askEn": "How do you add two vectors geometrically?",
+              "terms": [
+                {
+                  "t": "جمع المتجهات",
+                  "s": 1
+                },
+                {
+                  "t": "قاعدة المثلث",
+                  "s": 0.95
+                },
+                {
+                  "t": "متوازي الأضلاع",
+                  "s": 0.95
+                },
+                {
+                  "t": "المحصلة",
+                  "s": 0.85
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "adding vectors",
+                  "s": 1
+                },
+                {
+                  "t": "triangle rule",
+                  "s": 0.95
+                },
+                {
+                  "t": "parallelogram rule",
+                  "s": 0.95
+                },
+                {
+                  "t": "resultant",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "الضرب القياسي",
+              "en": "The dot product",
+              "w": 3,
+              "askAr": "الضرب القياسي بيتحسب إزاي؟ وإيه نوع الناتج؟",
+              "askEn": "How is the dot product computed, and what kind of result does it give?",
+              "terms": [
+                {
+                  "t": "الضرب القياسي",
+                  "s": 1
+                },
+                {
+                  "t": "حاصل الضرب القياسي",
+                  "s": 0.95
+                },
+                {
+                  "t": "جيب تمام الزاوية",
+                  "s": 0.9
+                },
+                {
+                  "t": "عدد قياسي",
+                  "s": 0.85
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "dot product",
+                  "s": 1
+                },
+                {
+                  "t": "cosine of the angle",
+                  "s": 0.9
+                },
+                {
+                  "t": "scalar",
+                  "s": 0.8
+                }
+              ]
+            },
+            {
+              "ar": "تعامد وتوازي المتجهات",
+              "en": "Perpendicular and parallel vectors",
+              "w": 2,
+              "askAr": "إزاي تعرف من الضرب القياسي إن المتجهين متعامدين؟",
+              "askEn": "How does the dot product show two vectors are perpendicular?",
+              "terms": [
+                {
+                  "t": "متعامدان",
+                  "s": 0.95
+                },
+                {
+                  "t": "متوازيان",
+                  "s": 0.95
+                },
+                {
+                  "t": "الضرب القياسي يساوي صفر",
+                  "s": 1
+                },
+                {
+                  "t": "أحدهم مضاعف للآخر",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "perpendicular",
+                  "s": 0.95
+                },
+                {
+                  "t": "parallel",
+                  "s": 0.95
+                },
+                {
+                  "t": "dot product is zero",
+                  "s": 1
+                }
+              ]
+            },
+            {
+              "ar": "تطبيقات المتجهات",
+              "en": "Applications of vectors",
+              "w": 2,
+              "askAr": "فين بنستخدم المتجهات في الفيزياء؟",
+              "askEn": "Where do we use vectors in physics?",
+              "terms": [
+                {
+                  "t": "السرعة المتجهة",
+                  "s": 0.9
+                },
+                {
+                  "t": "القوة",
+                  "s": 0.8
+                },
+                {
+                  "t": "الإزاحة",
+                  "s": 0.8
+                },
+                {
+                  "t": "المجال الكهربي",
+                  "s": 0.75
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "velocity",
+                  "s": 0.9
+                },
+                {
+                  "t": "force",
+                  "s": 0.8
+                },
+                {
+                  "t": "displacement",
+                  "s": 0.8
+                },
+                {
+                  "t": "electric field",
+                  "s": 0.75
+                }
+              ]
+            }
+          ],
+          "sampleAr": "المتجه كمية ليها مقدار واتجاه، زي الإزاحة والسرعة المتجهة. وبنمثله بسهم طوله المقدار واتجاهه اتجاه المتجه. وبنجمع المتجهات بقاعدة المثلث أو قاعدة متوازي الأضلاع.",
+          "sampleEn": "A vector is a quantity with magnitude and direction, like displacement and velocity. We draw it as an arrow whose length is the magnitude. We add vectors with the triangle rule or the parallelogram rule."
+        },
+        {
+          "id": "trig",
+          "ar": "حساب المثلثات",
+          "en": "Trigonometry",
+          "points": [
+            {
+              "ar": "النسب المثلثية في المثلث القائم",
+              "en": "Trigonometric ratios",
+              "w": 3,
+              "askAr": "اكتب النسب المثلثية التلاتة في المثلث القائم.",
+              "askEn": "Write the three trigonometric ratios in a right triangle.",
+              "terms": [
+                {
+                  "t": "الجيب",
+                  "s": 0.9
+                },
+                {
+                  "t": "جيب التمام",
+                  "s": 0.9
+                },
+                {
+                  "t": "الظل",
+                  "s": 0.9
+                },
+                {
+                  "t": "المقابل على الوتر",
+                  "s": 1
+                },
+                {
+                  "t": "المجاور على الوتر",
+                  "s": 1
+                },
+                {
+                  "t": "المقابل على المجاور",
+                  "s": 1
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "sine",
+                  "s": 0.9
+                },
+                {
+                  "t": "cosine",
+                  "s": 0.9
+                },
+                {
+                  "t": "tangent",
+                  "s": 0.9
+                },
+                {
+                  "t": "opposite over hypotenuse",
+                  "s": 1
+                },
+                {
+                  "t": "adjacent over hypotenuse",
+                  "s": 1
+                }
+              ]
+            },
+            {
+              "ar": "الدائرة المثلثية",
+              "en": "The unit circle",
+              "w": 2,
+              "askAr": "إيه فايدة الدائرة المثلثية؟",
+              "askEn": "What is the unit circle useful for?",
+              "terms": [
+                {
+                  "t": "الدائرة المثلثية",
+                  "s": 1
+                },
+                {
+                  "t": "نصف قطرها واحد",
+                  "s": 0.95
+                },
+                {
+                  "t": "الربع الأول",
+                  "s": 0.7
+                },
+                {
+                  "t": "الزاوية الموجهة",
+                  "s": 0.85
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "unit circle",
+                  "s": 1
+                },
+                {
+                  "t": "radius of one",
+                  "s": 0.95
+                },
+                {
+                  "t": "directed angle",
+                  "s": 0.8
+                }
+              ]
+            },
+            {
+              "ar": "قيم الزوايا الخاصة",
+              "en": "Special angle values",
+              "w": 2,
+              "askAr": "إيه قيمة جا ٣٠ وجتا ٦٠؟",
+              "askEn": "What are the sine of 30 and the cosine of 60?",
+              "terms": [
+                {
+                  "t": "الزوايا الخاصة",
+                  "s": 0.95
+                },
+                {
+                  "t": "30 و 45 و 60",
+                  "s": 0.9
+                },
+                {
+                  "t": "جيب ٣٠",
+                  "s": 0.9
+                },
+                {
+                  "t": "جتا ٦٠",
+                  "s": 0.85
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "special angles",
+                  "s": 0.95
+                },
+                {
+                  "t": "30, 45 and 60",
+                  "s": 0.9
+                },
+                {
+                  "t": "sin 30",
+                  "s": 0.9
+                },
+                {
+                  "t": "cos 60",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "المتطابقات المثلثية الأساسية",
+              "en": "Basic trigonometric identities",
+              "w": 3,
+              "askAr": "اذكر المتطابقة الأساسية بين جا وجتا.",
+              "askEn": "State the basic identity linking sine and cosine.",
+              "terms": [
+                {
+                  "t": "المتطابقة",
+                  "s": 0.85
+                },
+                {
+                  "t": "جا تربيع زائد جتا تربيع",
+                  "s": 1
+                },
+                {
+                  "t": "يساوي واحد",
+                  "s": 0.8
+                },
+                {
+                  "t": "ظا يساوي جا على جتا",
+                  "s": 0.95
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "identity",
+                  "s": 0.85
+                },
+                {
+                  "t": "sine squared plus cosine squared",
+                  "s": 1
+                },
+                {
+                  "t": "equals one",
+                  "s": 0.8
+                },
+                {
+                  "t": "tan equals sin over cos",
+                  "s": 0.95
+                }
+              ]
+            },
+            {
+              "ar": "قانون الجيب",
+              "en": "The law of sines",
+              "w": 3,
+              "askAr": "إمتى نستخدم قانون الجيب؟",
+              "askEn": "When do we use the law of sines?",
+              "terms": [
+                {
+                  "t": "قانون الجيب",
+                  "s": 1
+                },
+                {
+                  "t": "أ على جا أ",
+                  "s": 0.95
+                },
+                {
+                  "t": "نسبة الضلع لجيب الزاوية المقابلة",
+                  "s": 1
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "law of sines",
+                  "s": 1
+                },
+                {
+                  "t": "a over sin a",
+                  "s": 0.95
+                }
+              ]
+            },
+            {
+              "ar": "قانون جيب التمام",
+              "en": "The law of cosines",
+              "w": 3,
+              "askAr": "إمتى نستخدم قانون جيب التمام بدل قانون الجيب؟",
+              "askEn": "When do we use the law of cosines instead of the law of sines?",
+              "terms": [
+                {
+                  "t": "قانون جيب التمام",
+                  "s": 1
+                },
+                {
+                  "t": "الضلع المقابل للزاوية",
+                  "s": 0.9
+                },
+                {
+                  "t": "ب تربيع زائد ج تربيع",
+                  "s": 0.9
+                },
+                {
+                  "t": "ناقص ٢ ب ج جتا أ",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "law of cosines",
+                  "s": 1
+                },
+                {
+                  "t": "b squared plus c squared",
+                  "s": 0.9
+                },
+                {
+                  "t": "minus 2bc cos a",
+                  "s": 0.9
+                }
+              ]
+            }
+          ],
+          "sampleAr": "في المثلث القائم، جا الزاوية = المقابل على الوتر، وجتا = المجاور على الوتر، وظا = المقابل على المجاور. وفيه متطابقة إن جا تربيع + جتا تربيع = 1.",
+          "sampleEn": "In a right triangle, sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent. Also sine squared plus cosine squared equals 1."
+        }
+      ]
+    },
+    {
+      "id": "arabic",
+      "ar": "عربي",
+      "en": "Arabic",
+      "icon": "book",
+      "lessons": [
+        {
+          "id": "imagery",
+          "ar": "الصورة البيانية: التشبيه والاستعارة والكناية",
+          "en": "Figurative imagery: simile, metaphor and metonymy",
+          "points": [
+            {
+              "ar": "التشبيه وأركانه",
+              "en": "The simile and its parts",
+              "w": 3,
+              "askAr": "اذكر أركان التشبيه الأربعة بمثال.",
+              "askEn": "Name the four parts of a simile with an example.",
+              "terms": [
+                {
+                  "t": "التشبيه",
+                  "s": 0.9
+                },
+                {
+                  "t": "المشبه والمشبه به",
+                  "s": 1
+                },
+                {
+                  "t": "أداة التشبيه",
+                  "s": 0.95
+                },
+                {
+                  "t": "وجه الشبه",
+                  "s": 0.95
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "simile",
+                  "s": 0.9
+                },
+                {
+                  "t": "the two things compared",
+                  "s": 1
+                },
+                {
+                  "t": "tool of comparison",
+                  "s": 0.9
+                },
+                {
+                  "t": "point of similarity",
+                  "s": 0.95
+                }
+              ]
+            },
+            {
+              "ar": "أنواع التشبيه",
+              "en": "Types of simile",
+              "w": 2,
+              "askAr": "إيه الفرق بين التشبيه المرسل والمؤكد والبليغ؟",
+              "askEn": "What separates the plain, the emphatic and the eloquent simile?",
+              "terms": [
+                {
+                  "t": "تشبيه مرسل",
+                  "s": 0.95
+                },
+                {
+                  "t": "تشبيه مؤكد",
+                  "s": 0.95
+                },
+                {
+                  "t": "تشبيه مجمل",
+                  "s": 0.9
+                },
+                {
+                  "t": "تشبيه بليغ",
+                  "s": 1
+                },
+                {
+                  "t": "حذف الأداة ووجه الشبه",
+                  "s": 0.95
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "plain simile",
+                  "s": 0.9
+                },
+                {
+                  "t": "emphatic simile",
+                  "s": 0.9
+                },
+                {
+                  "t": "eloquent simile",
+                  "s": 0.95
+                }
+              ]
+            },
+            {
+              "ar": "الاستعارة التصريحية",
+              "en": "The declarative metaphor",
+              "w": 3,
+              "askAr": "إزاي تعرف الاستعارة التصريحية؟",
+              "askEn": "How do you recognise a declarative metaphor?",
+              "terms": [
+                {
+                  "t": "الاستعارة",
+                  "s": 0.85
+                },
+                {
+                  "t": "التصريحية",
+                  "s": 1
+                },
+                {
+                  "t": "حذف المشبه",
+                  "s": 1
+                },
+                {
+                  "t": "صرح بالمشبه به",
+                  "s": 1
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "metaphor",
+                  "s": 0.85
+                },
+                {
+                  "t": "declarative",
+                  "s": 0.9
+                },
+                {
+                  "t": "drops the thing described",
+                  "s": 0.95
+                }
+              ]
+            },
+            {
+              "ar": "الاستعارة المكنية",
+              "en": "The implied metaphor",
+              "w": 3,
+              "askAr": "إيه اللي بيتحذف في الاستعارة المكنية؟",
+              "askEn": "What gets dropped in an implied metaphor?",
+              "terms": [
+                {
+                  "t": "المكنية",
+                  "s": 1
+                },
+                {
+                  "t": "حذف المشبه به",
+                  "s": 1
+                },
+                {
+                  "t": "قرينة تدل عليه",
+                  "s": 0.9
+                },
+                {
+                  "t": "شبه محذوف",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "implied metaphor",
+                  "s": 1
+                },
+                {
+                  "t": "drops the image",
+                  "s": 0.95
+                },
+                {
+                  "t": "clue",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "الكناية",
+              "en": "Metonymy",
+              "w": 3,
+              "askAr": "إيه الفرق بين الكناية والاستعارة؟",
+              "askEn": "What is the difference between metonymy and metaphor?",
+              "terms": [
+                {
+                  "t": "الكناية",
+                  "s": 1
+                },
+                {
+                  "t": "لازم المعنى",
+                  "s": 0.95
+                },
+                {
+                  "t": "المعنى القريب",
+                  "s": 0.9
+                },
+                {
+                  "t": "المعنى البعيد",
+                  "s": 0.9
+                },
+                {
+                  "t": "طويل اليد",
+                  "s": 0.85
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "metonymy",
+                  "s": 1
+                },
+                {
+                  "t": "implied meaning",
+                  "s": 0.9
+                },
+                {
+                  "t": "near meaning",
+                  "s": 0.85
+                },
+                {
+                  "t": "far meaning",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "قيمة الصورة الفنية وأثرها",
+              "en": "The value of imagery",
+              "w": 2,
+              "askAr": "إيه اللي بتضيفه الصورة الفنية للمعنى؟",
+              "askEn": "What does imagery add to the meaning?",
+              "terms": [
+                {
+                  "t": "الصورة الفنية",
+                  "s": 0.9
+                },
+                {
+                  "t": "تثبيت المعنى",
+                  "s": 0.9
+                },
+                {
+                  "t": "إثارة الانفعال",
+                  "s": 0.85
+                },
+                {
+                  "t": "تشخيص المعنوي",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "imagery",
+                  "s": 0.9
+                },
+                {
+                  "t": "fixes the meaning",
+                  "s": 0.85
+                },
+                {
+                  "t": "stirs emotion",
+                  "s": 0.85
+                }
+              ]
+            }
+          ],
+          "sampleAr": "التشبيه فيه مشبه ومشبه به وأداة ووجه شبه. والاستعارة التصريحية بتحذف المشبه وتصرح بالمشبه به. والاستعارة المكنية بتحذف المشبه به وتسيب قرينة تدل عليه.",
+          "sampleEn": "A simile has the thing described, the image, the tool of comparison and the point of similarity. A declarative metaphor drops the thing described and names the image. An implied metaphor drops the image and keeps a clue."
+        },
+        {
+          "id": "mamnoo",
+          "ar": "الممنوع من الصرف",
+          "en": "Nouns that take no tanween",
+          "points": [
+            {
+              "ar": "تعريف الممنوع من الصرف",
+              "en": "What a mamnoo noun is",
+              "w": 3,
+              "askAr": "إيه علامة إعراب الممنوع من الصرف؟",
+              "askEn": "What case marker does a mamnoo noun take?",
+              "terms": [
+                {
+                  "t": "الممنوع من الصرف",
+                  "s": 1
+                },
+                {
+                  "t": "لا ينون",
+                  "s": 1
+                },
+                {
+                  "t": "الجر بالفتحة",
+                  "s": 1
+                },
+                {
+                  "t": "التنوين",
+                  "s": 0.8
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "no tanween",
+                  "s": 1
+                },
+                {
+                  "t": "genitive with a fatha",
+                  "s": 1
+                },
+                {
+                  "t": "tanween",
+                  "s": 0.8
+                }
+              ]
+            },
+            {
+              "ar": "العلم المؤنث",
+              "en": "Feminine proper nouns",
+              "w": 3,
+              "askAr": "ليه فاطمة ومكة ممنوعين من الصرف؟",
+              "askEn": "Why are Fatima and Mecca mamnoo?",
+              "terms": [
+                {
+                  "t": "العلم المؤنث",
+                  "s": 1
+                },
+                {
+                  "t": "فاطمة",
+                  "s": 0.9
+                },
+                {
+                  "t": "مكة",
+                  "s": 0.85
+                },
+                {
+                  "t": "تاء التأنيث",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "feminine proper noun",
+                  "s": 1
+                },
+                {
+                  "t": "fatima",
+                  "s": 0.9
+                },
+                {
+                  "t": "mecca",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "صيغة منتهى الجموع",
+              "en": "The ultimate plural pattern",
+              "w": 3,
+              "askAr": "ادّي مثال على صيغة منتهى الجموع.",
+              "askEn": "Give an example of the ultimate plural pattern.",
+              "terms": [
+                {
+                  "t": "صيغة منتهى الجموع",
+                  "s": 1
+                },
+                {
+                  "t": "مفاعل",
+                  "s": 0.95
+                },
+                {
+                  "t": "مفاعيل",
+                  "s": 0.95
+                },
+                {
+                  "t": "مساجد",
+                  "s": 0.85
+                },
+                {
+                  "t": "مصابيح",
+                  "s": 0.85
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "ultimate plural",
+                  "s": 1
+                },
+                {
+                  "t": "mafa'il",
+                  "s": 0.95
+                },
+                {
+                  "t": "masaajid",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "الوصف على وزن أفعل",
+              "en": "Adjectives on the af'al pattern",
+              "w": 2,
+              "askAr": "إمتى الوصف على وزن أفعل يبقى ممنوع من الصرف؟",
+              "askEn": "When is an af'al-pattern adjective mamnoo?",
+              "terms": [
+                {
+                  "t": "أفعل التفضيل",
+                  "s": 0.95
+                },
+                {
+                  "t": "وزن أفعل",
+                  "s": 0.9
+                },
+                {
+                  "t": "أحمر",
+                  "s": 0.85
+                },
+                {
+                  "t": "أفضل",
+                  "s": 0.8
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "comparative pattern",
+                  "s": 0.9
+                },
+                {
+                  "t": "af'al pattern",
+                  "s": 0.9
+                },
+                {
+                  "t": "ahmar",
+                  "s": 0.8
+                }
+              ]
+            },
+            {
+              "ar": "العلل: العلمية والعدل والتركيب",
+              "en": "The reasons: properness, deviation and compounding",
+              "w": 2,
+              "askAr": "اذكر علتين من علل منع الصرف.",
+              "askEn": "Name two reasons a noun is mamnoo.",
+              "terms": [
+                {
+                  "t": "العلمية",
+                  "s": 0.9
+                },
+                {
+                  "t": "العدل",
+                  "s": 0.9
+                },
+                {
+                  "t": "التركيب",
+                  "s": 0.85
+                },
+                {
+                  "t": "أحمد",
+                  "s": 0.7
+                },
+                {
+                  "t": "عمر",
+                  "s": 0.7
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "proper noun",
+                  "s": 0.9
+                },
+                {
+                  "t": "deviation",
+                  "s": 0.85
+                },
+                {
+                  "t": "compounding",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "إعرابه وإضافته أو دخول أل",
+              "en": "Its case markers with idafa or al-",
+              "w": 2,
+              "askAr": "إمتى الممنوع من الصرف يجر بالكسرة؟",
+              "askEn": "When is a mamnoo noun put in the genitive with a kasra?",
+              "terms": [
+                {
+                  "t": "يجر بالكسرة",
+                  "s": 1
+                },
+                {
+                  "t": "مضاف",
+                  "s": 0.9
+                },
+                {
+                  "t": "دخلت عليه أل",
+                  "s": 0.95
+                },
+                {
+                  "t": "علامة الجر الفتحة",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "kasra",
+                  "s": 0.9
+                },
+                {
+                  "t": "idafa",
+                  "s": 0.85
+                },
+                {
+                  "t": "with al-",
+                  "s": 0.85
+                }
+              ]
+            }
+          ],
+          "sampleAr": "الممنوع من الصرف هو الاسم اللي ما بينونش وبيجر بالفتحة. ومنه العلم المؤنث زي فاطمة، وصيغة منتهى الجموع زي مساجد.",
+          "sampleEn": "A mamnoo noun takes no tanween and is put in the genitive with a fatha. Examples are feminine proper nouns like Fatima and the plural pattern like masaajid."
+        },
+        {
+          "id": "ihyaa",
+          "ar": "مدرسة الإحياء والبعث",
+          "en": "The Revival school of poetry",
+          "points": [
+            {
+              "ar": "نشأة المدرسة وظروفها",
+              "en": "How the school began",
+              "w": 2,
+              "askAr": "إمتى ظهرت مدرسة الإحياء والبعث؟",
+              "askEn": "When did the Revival school appear?",
+              "terms": [
+                {
+                  "t": "الإحياء والبعث",
+                  "s": 0.95
+                },
+                {
+                  "t": "الكلاسيكية",
+                  "s": 0.9
+                },
+                {
+                  "t": "القرن التاسع عشر",
+                  "s": 0.85
+                },
+                {
+                  "t": "عصر النهضة",
+                  "s": 0.85
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "revival school",
+                  "s": 0.95
+                },
+                {
+                  "t": "classicism",
+                  "s": 0.9
+                },
+                {
+                  "t": "nineteenth century",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "البارودي رائد المدرسة",
+              "en": "al-Barudi as its leader",
+              "w": 2,
+              "askAr": "مين رائد مدرسة الإحياء والبعث؟",
+              "askEn": "Who led the Revival school?",
+              "terms": [
+                {
+                  "t": "البارودي",
+                  "s": 1
+                },
+                {
+                  "t": "رائد المدرسة",
+                  "s": 0.9
+                },
+                {
+                  "t": "بعث الشعر العربي",
+                  "s": 1
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "al-barudi",
+                  "s": 1
+                },
+                {
+                  "t": "leader of the school",
+                  "s": 0.9
+                },
+                {
+                  "t": "revived arabic poetry",
+                  "s": 1
+                }
+              ]
+            },
+            {
+              "ar": "المضمون: الأغراض القديمة",
+              "en": "Content: the classical themes",
+              "w": 3,
+              "askAr": "إيه الأغراض الشعرية اللي كتبوا فيها؟",
+              "askEn": "Which classical themes did they write about?",
+              "terms": [
+                {
+                  "t": "الأغراض القديمة",
+                  "s": 1
+                },
+                {
+                  "t": "المدح",
+                  "s": 0.8
+                },
+                {
+                  "t": "الرثاء",
+                  "s": 0.8
+                },
+                {
+                  "t": "الغزل",
+                  "s": 0.8
+                },
+                {
+                  "t": "الحكمة",
+                  "s": 0.8
+                },
+                {
+                  "t": "الفخر",
+                  "s": 0.8
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "classical themes",
+                  "s": 1
+                },
+                {
+                  "t": "praise",
+                  "s": 0.8
+                },
+                {
+                  "t": "elegy",
+                  "s": 0.8
+                },
+                {
+                  "t": "love poetry",
+                  "s": 0.8
+                },
+                {
+                  "t": "wisdom",
+                  "s": 0.8
+                }
+              ]
+            },
+            {
+              "ar": "الأسلوب: الجزالة والمحافظة على اللغة",
+              "en": "Style: vigour and classical language",
+              "w": 3,
+              "askAr": "إيه سمات أسلوب شعراء المدرسة؟",
+              "askEn": "What marks the style of the school's poets?",
+              "terms": [
+                {
+                  "t": "الجزالة",
+                  "s": 1
+                },
+                {
+                  "t": "فصاحة الألفاظ",
+                  "s": 0.95
+                },
+                {
+                  "t": "قوة العبارة",
+                  "s": 0.9
+                },
+                {
+                  "t": "المحافظة على اللغة",
+                  "s": 0.95
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "vigour",
+                  "s": 0.9
+                },
+                {
+                  "t": "classical vocabulary",
+                  "s": 0.9
+                },
+                {
+                  "t": "strong phrasing",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "الخيال الجزئي",
+              "en": "Partial imagery",
+              "w": 2,
+              "askAr": "إيه نوع الخيال عند شعراء الإحياء؟",
+              "askEn": "What kind of imagery did they use?",
+              "terms": [
+                {
+                  "t": "الخيال الجزئي",
+                  "s": 1
+                },
+                {
+                  "t": "التشبيه",
+                  "s": 0.8
+                },
+                {
+                  "t": "الصورة الجزئية",
+                  "s": 0.9
+                },
+                {
+                  "t": "الخيال الكلي",
+                  "s": 0.6
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "partial imagery",
+                  "s": 1
+                },
+                {
+                  "t": "simile",
+                  "s": 0.8
+                },
+                {
+                  "t": "single image",
+                  "s": 0.85
+                }
+              ]
+            },
+            {
+              "ar": "شعراء المدرسة",
+              "en": "The school's poets",
+              "w": 2,
+              "askAr": "اذكر شاعرين من مدرسة الإحياء.",
+              "askEn": "Name two poets of the Revival school.",
+              "terms": [
+                {
+                  "t": "حافظ إبراهيم",
+                  "s": 1
+                },
+                {
+                  "t": "أحمد شوقي",
+                  "s": 1
+                },
+                {
+                  "t": "أمير الشعراء",
+                  "s": 0.9
+                },
+                {
+                  "t": "شاعر النيل",
+                  "s": 0.9
+                }
+              ],
+              "termsEn": [
+                {
+                  "t": "hafez ibrahim",
+                  "s": 1
+                },
+                {
+                  "t": "ahmed shawqi",
+                  "s": 1
+                }
+              ]
+            }
+          ],
+          "sampleAr": "مدرسة الإحياء والبعث ظهرت في القرن التاسع عشر، ورائدها البارودي اللي بعت الشعر العربي من جديد. واتبعوا الأغراض القديمة زي المدح والرثاء والغزل.",
+          "sampleEn": "The Revival school appeared in the nineteenth century and al-Barudi led it by reviving Arabic poetry. Its poets kept the classical themes such as praise, elegy and love poetry."
         }
       ]
     }
@@ -1985,6 +2790,8 @@ if (typeof module !== "undefined" && module.exports) { module.exports = (typeof 
     var base = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
     if (name === 'atom') return '<svg viewBox="0 0 24 24" ' + base + '><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(120 12 12)"/></svg>';
     if (name === 'flask') return '<svg viewBox="0 0 24 24" ' + base + '><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.4 17.4A2.3 2.3 0 0 0 7.4 21h9.2a2.3 2.3 0 0 0 2-3.6L13.5 8.2V3"/><path d="M7.6 14.5h8.8"/></svg>';
+    if (name === 'math') return '<svg viewBox="0 0 24 24" ' + base + '><path d="M17.5 5.5H7.8l5.4 6.5-5.4 6.5h9.7"/><path d="M18.5 15.5v4"/><path d="M16.5 17.5h4"/></svg>';
+    if (name === 'book') return '<svg viewBox="0 0 24 24" ' + base + '><path d="M12 6.6C10 5.1 7.6 4.6 5 4.6v13c2.6 0 5 .5 7 2 2-1.5 4.4-2 7-2v-13c-2.6 0-5 .5-7 2z"/><path d="M12 6.6v13"/></svg>';
     return '<svg viewBox="0 0 24 24" ' + base + '><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>';
   }
 
@@ -2409,4 +3216,4 @@ if (typeof module !== "undefined" && module.exports) { module.exports = (typeof 
 
 </script>
 </body>
-</html>
+           </html>
