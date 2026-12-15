@@ -47,10 +47,10 @@ window.I18N = {
     hoursCellFmt: "{h} ساعة",
     dataError: "ملفات البيانات مش محمّلة. اتأكد إن فولدر data موجود جانب index.html.",
     langLabel: "اللغة",
-    fahmBannerTitle: "جديد: بوصلة الفهم",
+    fahmBannerTitle: "جديد: Study GPS",
     fahmBannerText: "اشرح الدرس بكلامك (كتابة أو صوت)، والأداة تقولك الناقص بالاسم وتعملك خطة على قد وقتك.",
     fahmBannerBtn: "جرّبها",
-    fahmLink: "بوصلة الفهم"
+    fahmLink: "Study GPS"
   },
   en: {
     title: "Study Compass — what do I study first?",
@@ -98,9 +98,9 @@ window.I18N = {
     hoursCellFmt: "{h} h",
     dataError: "Data files did not load. Make sure the data folder sits next to index.html.",
     langLabel: "Language",
-    fahmBannerTitle: "New: Understanding Compass",
+    fahmBannerTitle: "New: Study GPS",
     fahmBannerText: "Explain the lesson in your own words (typed or spoken); the tool names what is missing and builds a plan that fits your time.",
     fahmBannerBtn: "Try it",
-    fahmLink: "Understanding Compass"
+    fahmLink: "Study GPS"
   }
 };
